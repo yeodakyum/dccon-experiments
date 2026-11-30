@@ -1,0 +1,40 @@
+{
+  "api_protocol": "OpenAI-compatible chat completions",
+  "model_id": "iq3_s",
+  "reported_label": "Qwen3.8-Flash-Next IQ3_S",
+  "context_length": 204800,
+  "architecture": {
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ]
+  },
+  "model_weight_sha256": null,
+  "note": "Model metadata is API-reported; no independent weight hash was captured.",
+  "settings_by_sha256": {
+    "44a0e2a637807607da080671b552e8d4ec7e139729768c9b3a5dd48658e0e650": {
+      "model": "iq3_s",
+      "temperature": 0,
+      "max_tokens": 3000,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "6d1864712ca072711f5decb4e440e4d33761bc3277d631d30c7c1738304c0c9a": {
+      "model": "iq3_s",
+      "temperature": 0,
+      "max_tokens": 3000,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "reasoning_effort": "none"
+    }
+  },
+  "prompt_reference": "generation.prompt_sha256 joins prompts.jsonl",
+  "settings_reference": "generation.settings_sha256 joins settings_by_sha256"
+}

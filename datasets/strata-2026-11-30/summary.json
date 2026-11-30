@@ -1,0 +1,22 @@
+{
+  "schema_version": "dccon.annotation.v1",
+  "snapshot_date": "2026-11-30",
+  "exported_at": "2026-11-30T12:30:49.081081+00:00",
+  "source_snapshot_url": "https://pub-f4a951017f0947809066cb604e7fdb81.r2.dev/dccon/week/20261112T112907Z/",
+  "source_combined_sha256": "09fdaceaca13ec41086b229e763c32f0889ae478fb99e3050298787fd45a3339",
+  "target": 8218,
+  "successful": 6504,
+  "failed": 105,
+  "pending": 1609,
+  "examples": 65040,
+  "static": 3953,
+  "animated": 2551,
+  "unique_image_hashes": 6369,
+  "distinct_prompts": 246,
+  "distinct_settings": 2,
+  "original_crawl_failed_images": 27,
+  "review_status": "unreviewed",
+  "release_ready": false,
+  "original_images": "Referenced by public image_url; original image bytes are not copied into Git.",
+  "last_saved_progress_at": "2026-11-29T23:52:12.701195+00:00"
+}

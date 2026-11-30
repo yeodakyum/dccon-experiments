@@ -334,3 +334,8 @@ All emoticons belong to their creators. This data is only for non-commercial res
 - J. Lee, "KcBERT: Korean Comments BERT," 2020.
 - S. Park et al., "KLUE: Korean Language Understanding Evaluation," NeurIPS Datasets and Benchmarks, 2021.
 - Y. Zhang et al., "Qwen3 Embedding," arXiv:2506.05176, 2025.
+
+
+## Generated annotation snapshot (2026-11-30)
+
+[Download and read the generated annotations](datasets/strata-2026-11-30/README.md): 6,504 image records, 65,040 synthetic Korean chat examples, exact prompts/settings, coverage and a quality audit. Source images are available through per-row public URLs. This is an unreviewed partial snapshot, not evaluation ground truth.

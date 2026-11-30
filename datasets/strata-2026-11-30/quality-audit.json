@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-30",
+  "reviewer": "assistant_visual_review",
+  "human_expert_review": false,
+  "sampling": {
+    "seed": 20261130,
+    "candidate_successful_rows": 5087,
+    "static": 4,
+    "animated": 4,
+    "distinct_packages": 8,
+    "procedure": "Shuffle successful-row snapshot with fixed seed; take four static and then four animated from distinct packages. No selection based on known failures."
+  },
+  "limitations": [
+    "Eight samples cannot estimate dataset-wide accuracy.",
+    "Only structurally successful rows were sampled; API/schema failures are excluded.",
+    "Interpretations are qualitative assistant judgments, not measured inter-rater ground truth.",
+    "Review uses the exact model PNG inputs; sparse GIF frame sampling can miss events."
+  ],
+  "counts": {
+    "schema_valid": 8,
+    "sampled": 8,
+    "usable_for_exploratory_retrieval": 1,
+    "edit": 3,
+    "reannotate": 4,
+    "static_caption_transcription_problems": 2,
+    "static_images_with_text": 2,
+    "material_visual_errors": 3
+  },
+  "reviews": [
+    {
+      "id": "175289-7718444",
+      "decision": "reannotate",
+      "ocr": "incorrect_or_unverifiable",
+      "visual": "mostly_correct",
+      "emotion": "uncertain",
+      "examples": "too_aggressive_and_repetitive",
+      "issues": [
+        "Generated OCR 대기 구만! is not faithful to the visible cropped ...끼구만! caption; leading cropped text should remain uncertain.",
+        "Interprets its own questionable OCR as evidence of negative intent.",
+        "Examples escalate to 닥쳐/꺼져/미쳤냐; intensity is not reliably established from this single frame."
+      ],
+      "next_step": "Manual OCR and intent review before regenerating examples."
+    },
+    {
+      "id": "174452-7747989",
+      "decision": "edit",
+      "ocr": "incorrect",
+      "visual": "mostly_correct",
+      "emotion": "plausible_but_overconfident",
+      "examples": "generic_complaint",
+      "issues": [
+        "Stylized 마따끄.. is transcribed as 마따고.. with no uncertainty.",
+        "Mild exasperation is plausible; some examples escalate to direct hostility.",
+        "Examples share a narrow complaint pattern and often lack distinct concrete contexts."
+      ],
+      "next_step": "Correct OCR, soften examples and diversify concrete contexts."
+    },
+    {
+      "id": "176562-7694137",
+      "decision": "reannotate",
+      "ocr": "not_applicable",
+      "visual": "material_error",
+      "emotion": "unsupported_tag",
+      "examples": "inherits_error_and_near_duplicates",
+      "issues": [
+        "Hand holds the body/waist, not squeezing the cheeks as described.",
+        "Being held does not establish sender superiority or contempt; 우쭐댐/무시함 is unsupported.",
+        "Cheek-touch examples inherit the observation error; 귀여워 죽겠네/귀여워 미치겠네 are near duplicates."
+      ],
+      "next_step": "Reannotate visual action; remove unsupported emotion and rewrite examples."
+    },
+    {
+      "id": "171686-6203565",
+      "decision": "usable_for_exploratory_retrieval",
+      "ocr": "not_applicable",
+      "visual": "correct_core",
+      "emotion": "supported_broadly",
+      "examples": "mostly_aligned",
+      "issues": [
+        "Crowned purple ghost with white eyes and open mouth supports broad shock/surprise.",
+        "Some generic examples and fear-specific wording still need review before treating as ground truth."
+      ],
+      "next_step": "Keep for exploratory retrieval; optional example tightening."
+    },
+    {
+      "id": "170728-7401707",
+      "decision": "reannotate",
+      "ocr": "not_applicable",
+      "visual": "material_error",
+      "emotion": "inherits_error",
+      "examples": "inherits_invented_event",
+      "issues": [
+        "Sampled frames show a thinking/uncertain pose, dots and later exclamation marks; visible tears are absent.",
+        "Red eye coloration is present across the frames, not evidence of becoming bloodshot.",
+        "Examples about crying then laughing derive from invented tears; thinking/sudden realization is an alternative interpretation."
+      ],
+      "next_step": "Describe observed changes without tears or a definite emotional narrative; regenerate tags/examples."
+    },
+    {
+      "id": "139837-4325205",
+      "decision": "edit",
+      "ocr": "core_phrase_correct_redundant_variants",
+      "visual": "correct_core",
+      "emotion": "partly_unsupported",
+      "examples": "mostly_pleading_with_bad_outliers",
+      "issues": [
+        "제발 is correctly captured; repeated concatenated OCR variants should be consolidated.",
+        "Anxiety/pleading is plausible; fatigue is not established by 제발 or the motion alone.",
+        "제발 나 안 죽었어 is awkward as a request; 살려줘 examples are near duplicates."
+      ],
+      "next_step": "Keep pleading intent; remove weak fatigue tag and rewrite outliers."
+    },
+    {
+      "id": "171367-6223160",
+      "decision": "edit",
+      "ocr": "not_applicable",
+      "visual": "minor_timing_error",
+      "emotion": "partly_unsupported",
+      "examples": "mixed_intents",
+      "issues": [
+        "Eye/face enlargement is observed, but the 25% sample does not show narrowed eyes as claimed.",
+        "Persistent cheek color does not independently establish embarrassment or a response to praise.",
+        "칭찬 고마워요 and 나도 데려가줘 introduce gratitude/pleading not clearly supported by the observed expression."
+      ],
+      "next_step": "Correct timeline and keep only grounded wonder/interest examples."
+    },
+    {
+      "id": "176232-7502967",
+      "decision": "reannotate",
+      "ocr": "not_applicable",
+      "visual": "material_error",
+      "emotion": "unsupported_inference",
+      "examples": "literal_and_inherits_error",
+      "issues": [
+        "The frames show legs viewed from above near a desk and then crossing/position changes; legs resting on the desktop are not shown.",
+        "Superiority and specific study/work/rest context are inferred rather than observed.",
+        "Examples explicitly describe legs on a desk, lying down or fatigue; several inherit missing evidence."
+      ],
+      "next_step": "Reannotate posture and movement, abstain on weak emotion, regenerate sender-intent examples."
+    }
+  ]
+}

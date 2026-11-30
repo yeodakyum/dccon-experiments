@@ -1,0 +1,249 @@
+{
+  "captured_at": "2026-11-30T10:39:00.448732+00:00",
+  "live_check": {
+    "worker_present": false,
+    "local_api_available": false,
+    "note": "Saved status says running but process IDs absent and localhost API refused connection."
+  },
+  "runs": [
+    {
+      "name": "strata_1000_v1",
+      "selected": 1000,
+      "successful_checkpoints": 793,
+      "failure_checkpoints": 56,
+      "settings": {
+        "model": "iq3_s",
+        "temperature": 0,
+        "max_tokens": 3000,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "sessions": [
+        {
+          "start": "2026-11-27T08:32:55.647996+00:00",
+          "latest_checkpoint": "2026-11-27T12:37:42.136126+00:00",
+          "successful": 793,
+          "successful_item_seconds": 12650.910000000003,
+          "observed_span_seconds": 14686.48813
+        }
+      ],
+      "failure_categories": {
+        "example count/duplicate": 43,
+        "output truncated": 2,
+        "caption repeated in examples": 11
+      },
+      "successful_item_seconds": 12650.910000000003,
+      "observed_span_seconds": 14686.48813
+    },
+    {
+      "name": "strata_1000_no_thinking_remaining_v1",
+      "selected": 207,
+      "successful_checkpoints": 170,
+      "failure_checkpoints": 37,
+      "settings": {
+        "model": "iq3_s",
+        "temperature": 0,
+        "max_tokens": 3000,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "reasoning_effort": "none"
+      },
+      "sessions": [
+        {
+          "start": "2026-11-27T13:02:02.250546+00:00",
+          "latest_checkpoint": "2026-11-27T14:36:54.977407+00:00",
+          "successful": 170,
+          "successful_item_seconds": 3987.499999999996,
+          "observed_span_seconds": 5692.726861
+        }
+      ],
+      "failure_categories": {
+        "output truncated": 2,
+        "example count/duplicate": 26,
+        "caption repeated in examples": 8,
+        "emotion vocabulary": 1
+      },
+      "successful_item_seconds": 3987.499999999996,
+      "observed_span_seconds": 5692.726861
+    },
+    {
+      "name": "strata_additional_2000_no_thinking_v1",
+      "selected": 2000,
+      "successful_checkpoints": 1545,
+      "failure_checkpoints": 34,
+      "settings": {
+        "model": "iq3_s",
+        "temperature": 0,
+        "max_tokens": 3000,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "reasoning_effort": "none"
+      },
+      "sessions": [
+        {
+          "start": "2026-11-28T02:15:42.143301+00:00",
+          "latest_checkpoint": "2026-11-28T03:53:13.447325+00:00",
+          "successful": 353,
+          "successful_item_seconds": 5431.390000000002,
+          "observed_span_seconds": 5851.304024
+        },
+        {
+          "start": "2026-11-28T06:52:17.170325+00:00",
+          "latest_checkpoint": "2026-11-28T06:52:55.021916+00:00",
+          "successful": 3,
+          "successful_item_seconds": 37.59,
+          "observed_span_seconds": 37.851591
+        },
+        {
+          "start": "2026-11-28T08:53:42.870460+00:00",
+          "latest_checkpoint": "2026-11-28T14:17:06.505866+00:00",
+          "successful": 1189,
+          "successful_item_seconds": 18292.94000000001,
+          "observed_span_seconds": 19403.635406
+        }
+      ],
+      "failure_categories": {
+        "output truncated": 4,
+        "caption repeated in examples": 7,
+        "example count/duplicate": 21,
+        "emotion vocabulary": 2
+      },
+      "successful_item_seconds": 23761.920000000013,
+      "observed_span_seconds": 25292.791021
+    },
+    {
+      "name": "strata_full_no_thinking_v1",
+      "selected": 5710,
+      "successful_checkpoints": 3996,
+      "failure_checkpoints": 105,
+      "settings": {
+        "model": "iq3_s",
+        "temperature": 0,
+        "max_tokens": 3000,
+        "stream": false,
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        },
+        "reasoning_effort": "none"
+      },
+      "sessions": [
+        {
+          "start": "2026-11-29T02:35:55.804778+00:00",
+          "latest_checkpoint": "2026-11-29T11:43:41.919066+00:00",
+          "successful": 1935,
+          "successful_item_seconds": 29685.01999999995,
+          "observed_span_seconds": 32866.114288
+        },
+        {
+          "start": "2026-11-29T12:17:18.699471+00:00",
+          "latest_checkpoint": "2026-11-29T23:52:11.091637+00:00",
+          "successful": 2061,
+          "successful_item_seconds": 37168.36999999996,
+          "observed_span_seconds": 41692.392166
+        }
+      ],
+      "failure_categories": {
+        "example count/duplicate": 63,
+        "caption repeated in examples": 35,
+        "emotion vocabulary": 3,
+        "HTTP/API": 2,
+        "output truncated": 1,
+        "other": 1
+      },
+      "successful_item_seconds": 66853.38999999991,
+      "observed_span_seconds": 74558.50645399999
+    }
+  ],
+  "combined_summary": {
+    "status": "running",
+    "complete": false,
+    "target": 8218,
+    "baseline_successful": 2508,
+    "new_successful": 3996,
+    "successful": 6504,
+    "failed": 105,
+    "remaining": 1609,
+    "examples": 65040,
+    "release_ready": false,
+    "updated_at": "2026-11-29T23:52:12.701195+00:00"
+  },
+  "combined_rows": 6504,
+  "examples": 65040,
+  "animated_rows": 2551,
+  "static_rows": 3953,
+  "unique_image_hashes": 6369,
+  "observed_session_span_seconds": 120230.512466,
+  "successful_item_processing_seconds": 107253.7199999999,
+  "final_success_response_token_totals": {
+    "prompt_tokens": 8805942,
+    "completion_tokens": 4103888,
+    "total_tokens": 12909830
+  },
+  "successful_row_attempt_counts": {
+    "2": 855,
+    "3": 218,
+    "1": 5431
+  },
+  "reasoning_token_check": {
+    "zero": 6504
+  },
+  "model_info": {
+    "model_id": "iq3_s",
+    "reported_label": "Qwen3.8-Flash-Next IQ3_S",
+    "context_length": 204800,
+    "architecture": {
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ]
+    }
+  },
+  "successful_item_latency": {
+    "mean_seconds": 16.490424354243544,
+    "median_seconds": 14.01,
+    "maximum_seconds": 107.11,
+    "note": "Includes download/preprocessing and per-image retries; excludes separate final-failure items."
+  },
+  "hardware_snapshot": {
+    "os": "Windows 11",
+    "cpu": "AMD Ryzen 9 5950X 16-Core Processor",
+    "ram_gb": 63.9,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3090",
+        "vram_gb": 24,
+        "driver": "591.86"
+      }
+    ],
+    "engine_info": {
+      "version": "0.1.70",
+      "source": null
+    },
+    "source": "data/strata_additional_2000_no_thinking_v1/native-startup.json; historical startup snapshot"
+  },
+  "source_summary": {
+    "schema_version": 1,
+    "period": "week",
+    "requested_packages": 100,
+    "ranking_fetched_at": "2026-11-12T11:29:07+00:00",
+    "started_at": "2026-11-12T12:20:46+00:00",
+    "updated_at": "2026-11-12T13:49:58+00:00",
+    "complete": false,
+    "metadata_only": false,
+    "packages": 100,
+    "sticker_rows": 8245,
+    "images": 8218,
+    "errors": 27
+  },
+  "source_available_unique_hashes": 8052
+}
