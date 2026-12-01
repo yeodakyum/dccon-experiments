@@ -37,3 +37,17 @@ Server notes:
 - GPU 0 shows `ERR!` in `nvidia-smi` and breaks `docker run --gpus` (NVML error). `bash experiments/env/make_cdi_spec.sh` writes a CDI spec for GPUs 1–3 (`~/.config/cdi/nvidia-gpu123.yaml`), and `docker.sh` attaches one of them. The default is GPU 1; pick another with `GPU=2` or `GPU=3`.
 - The HF cache is on NFS at `/mnt/main/nsu102/hf`, mounted at `/hf`, because `/` is shared and 92% full. `OFFLINE=1` blocks Hub access during runs.
 - Results go to `runs/`. Copy them to the Mac with `bash experiments/scripts/sync.sh pull`.
+
+## Stage 1 embeddings
+
+`scripts/embed.py` embeds an annotation snapshot (`datasets/strata-2026-11-30` by default) with every embedder in `configs/embedders.yaml`. Each model gets two document sets: `examples` (one vector per distinct example message; a sticker's score is the max over its examples) and `reaction` (one vector per sticker, built from sender intent, suitable contexts, tone, and emotion labels).
+
+```bash
+# Server
+OFFLINE=1 bash experiments/env/docker.sh run main   python3 experiments/scripts/embed.py --model all
+OFFLINE=1 bash experiments/env/docker.sh run pylate python3 experiments/scripts/embed.py --model all --env pylate
+# Mac
+bash experiments/scripts/sync.sh pull                    # runs/embeddings/<snapshot>/
+```
+
+Vectors are float16 and L2-normalized; the file layout is in the script's docstring. They are not in Git (`runs/` is ignored, about 1.3 GB). Per-model settings, timings, and sizes are in `results/embeddings/<snapshot>/`. The 2026-11-30 run has nine models; `embeddinggemma-300m` is missing because the gated weights were not downloaded. Encoding times were measured on a GPU shared with other jobs.

@@ -1,0 +1,29 @@
+{
+  "model": "snowflake-ko",
+  "hub_id": "dragonkue/snowflake-arctic-embed-l-v2.0-ko",
+  "doc_prefix": "",
+  "pooling": "cls",
+  "dtype": "float16",
+  "max_tokens": 512,
+  "load_seconds": 2.94,
+  "sets": {
+    "examples": {
+      "documents": 46999,
+      "vectors": 46999,
+      "dim": 1024,
+      "encode_seconds": 8.13,
+      "docs_per_second": 5778.1,
+      "bytes": 96254080,
+      "peak_vram_mb": 1184
+    },
+    "reaction": {
+      "documents": 6504,
+      "vectors": 6504,
+      "dim": 1024,
+      "encode_seconds": 7.19,
+      "docs_per_second": 904.6,
+      "bytes": 13320320,
+      "peak_vram_mb": 1535
+    }
+  }
+}

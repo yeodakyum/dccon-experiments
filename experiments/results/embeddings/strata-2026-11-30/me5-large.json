@@ -1,0 +1,29 @@
+{
+  "model": "me5-large",
+  "hub_id": "intfloat/multilingual-e5-large",
+  "doc_prefix": "passage: ",
+  "pooling": "mean",
+  "dtype": "float16",
+  "max_tokens": 512,
+  "load_seconds": 3.29,
+  "sets": {
+    "examples": {
+      "documents": 46999,
+      "vectors": 46999,
+      "dim": 1024,
+      "encode_seconds": 11.33,
+      "docs_per_second": 4149.8,
+      "bytes": 96254080,
+      "peak_vram_mb": 1176
+    },
+    "reaction": {
+      "documents": 6504,
+      "vectors": 6504,
+      "dim": 1024,
+      "encode_seconds": 8.57,
+      "docs_per_second": 758.7,
+      "bytes": 13320320,
+      "peak_vram_mb": 1526
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "bge-m3",
+  "hub_id": "BAAI/bge-m3",
+  "doc_prefix": "",
+  "pooling": "cls",
+  "dtype": "float16",
+  "max_tokens": 512,
+  "load_seconds": 3.33,
+  "sets": {
+    "examples": {
+      "documents": 46999,
+      "vectors": 46999,
+      "dim": 1024,
+      "encode_seconds": 11.63,
+      "docs_per_second": 4042.9,
+      "bytes": 96254080,
+      "peak_vram_mb": 1182
+    },
+    "reaction": {
+      "documents": 6504,
+      "vectors": 6504,
+      "dim": 1024,
+      "encode_seconds": 9.06,
+      "docs_per_second": 718.2,
+      "bytes": 13320320,
+      "peak_vram_mb": 1535
+    }
+  }
+}

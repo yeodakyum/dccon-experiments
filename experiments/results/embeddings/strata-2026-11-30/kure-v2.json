@@ -1,0 +1,29 @@
+{
+  "model": "kure-v2",
+  "hub_id": "nlpai-lab/KURE-v2",
+  "doc_prefix": "",
+  "pooling": "late_interaction",
+  "dtype": "float16",
+  "max_tokens": 512,
+  "load_seconds": 7.52,
+  "sets": {
+    "examples": {
+      "documents": 46999,
+      "vectors": 484082,
+      "dim": 128,
+      "encode_seconds": 16.24,
+      "docs_per_second": 2894.7,
+      "bytes": 123925120,
+      "peak_vram_mb": 401
+    },
+    "reaction": {
+      "documents": 6504,
+      "vectors": 446363,
+      "dim": 128,
+      "encode_seconds": 6.85,
+      "docs_per_second": 949.3,
+      "bytes": 114269056,
+      "peak_vram_mb": 696
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "kanana2-1.3b",
+  "hub_id": "kakaocorp/kanana-2-1.3b-embedding",
+  "doc_prefix": "",
+  "pooling": "mean",
+  "dtype": "float16",
+  "max_tokens": 512,
+  "load_seconds": 2.3,
+  "sets": {
+    "examples": {
+      "documents": 46999,
+      "vectors": 46999,
+      "dim": 1280,
+      "encode_seconds": 35.34,
+      "docs_per_second": 1329.7,
+      "bytes": 120317568,
+      "peak_vram_mb": 3706
+    },
+    "reaction": {
+      "documents": 6504,
+      "vectors": 6504,
+      "dim": 1280,
+      "encode_seconds": 30.57,
+      "docs_per_second": 212.8,
+      "bytes": 16650368,
+      "peak_vram_mb": 4262
+    }
+  }
+}

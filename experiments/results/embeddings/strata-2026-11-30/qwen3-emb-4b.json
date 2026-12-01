@@ -1,0 +1,29 @@
+{
+  "model": "qwen3-emb-4b",
+  "hub_id": "Qwen/Qwen3-Embedding-4B",
+  "doc_prefix": "",
+  "pooling": "lasttoken",
+  "dtype": "float16",
+  "max_tokens": 512,
+  "load_seconds": 4.08,
+  "sets": {
+    "examples": {
+      "documents": 46999,
+      "vectors": 46999,
+      "dim": 2560,
+      "encode_seconds": 162.13,
+      "docs_per_second": 289.9,
+      "bytes": 240635008,
+      "peak_vram_mb": 8129
+    },
+    "reaction": {
+      "documents": 6504,
+      "vectors": 6504,
+      "dim": 2560,
+      "encode_seconds": 104.85,
+      "docs_per_second": 62.0,
+      "bytes": 33300608,
+      "peak_vram_mb": 9595
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "model": "harrier-0.6b",
+  "hub_id": "microsoft/harrier-oss-v1-0.6b",
+  "doc_prefix": "",
+  "pooling": "lasttoken",
+  "dtype": "float16",
+  "max_tokens": 512,
+  "load_seconds": 1.26,
+  "sets": {
+    "examples": {
+      "documents": 46999,
+      "vectors": 46999,
+      "dim": 1024,
+      "encode_seconds": 29.56,
+      "docs_per_second": 1589.9,
+      "bytes": 96254080,
+      "peak_vram_mb": 2350
+    },
+    "reaction": {
+      "documents": 6504,
+      "vectors": 6504,
+      "dim": 1024,
+      "encode_seconds": 28.1,
+      "docs_per_second": 231.5,
+      "bytes": 13320320,
+      "peak_vram_mb": 1789
+    }
+  }
+}
