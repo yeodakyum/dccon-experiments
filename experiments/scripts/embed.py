@@ -118,9 +118,10 @@ def load_single_vector(config, common, device):
     if pooling != expected:
         print(f"[warn] pooling is {pooling!r}, embedders.yaml says {config['pooling']!r}")
 
-    def encode(texts):
+    def encode(texts, query_task=None):
         # prompt= is passed explicitly so a repo default prompt can never be applied.
-        vectors = model.encode(texts, prompt=config["doc_prefix"], normalize_embeddings=True,
+        prefix = config["doc_prefix"] if query_task is None else config["query_prefix"].replace("{task}", query_task)
+        vectors = model.encode(texts, prompt=prefix, normalize_embeddings=True,
                                batch_size=common["encoding"]["batch_size"], show_progress_bar=False)
         return np.asarray(vectors, dtype=np.float32), None
 
@@ -132,8 +133,8 @@ def load_late_interaction(config, common, device):
 
     model = models.ColBERT(config["hub_id"], device=device)
 
-    def encode(texts):
-        vectors = model.encode(texts, is_query=False, show_progress_bar=False,
+    def encode(texts, query_task=None):
+        vectors = model.encode(texts, is_query=query_task is not None, show_progress_bar=False,
                                batch_size=common["encoding"]["batch_size"])
         offsets = np.cumsum([0] + [len(v) for v in vectors])
         return np.concatenate([np.asarray(v, dtype=np.float32) for v in vectors]), offsets
