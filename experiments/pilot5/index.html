@@ -75,7 +75,7 @@
       <output id="input-emotion-cutoff-value" for="input-emotion-cutoff">0.50</output>
     </div>
   </div>
-  <div class="table" id="table" hidden tabindex="0" aria-label="320개 디시콘 순위">
+  <div class="table" id="table" hidden tabindex="0" aria-label="디시콘 순위">
     <table><thead><tr id="head"></tr></thead><tbody id="ranking"></tbody></table>
   </div>
 </main>
@@ -185,7 +185,8 @@ function render() {
   rows.sort((a, b) => (a.ranks[sortKey] ?? Infinity) - (b.ranks[sortKey] ?? Infinity)
     || a.item.id.localeCompare(b.item.id));
   const fragment = document.createDocumentFragment();
-  for (const {item, raw, scores, sum, count, matched, ranks} of rows) {
+  const shownRows = rows.length > 1000 ? rows.slice(0, 100) : rows;
+  for (const {item, raw, scores, sum, count, matched, ranks} of shownRows) {
     const row = document.createElement("tr");
     const sticker = document.createElement("div");
     sticker.className = "sticker";
@@ -221,7 +222,7 @@ function render() {
   $("ranking").replaceChildren(fragment);
   renderInputEmotions();
   $("table").hidden = false;
-  $("status").textContent = rows.length + "개 전체";
+  $("status").textContent = rows.length + "개 검색 · " + shownRows.length + "개 표시";
 }
 
 function renderInputEmotions() {

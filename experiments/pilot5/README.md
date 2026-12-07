@@ -1,5 +1,16 @@
 # Pilot 5 · 디시콘 320개 순위 비교
 
+## 새 모델 생성 주석 시험
+
+전체 생성 주석의 현재 저장본으로 시험하려면 원본 이미지가 `data/week/`에 있어야 합니다. 아래 명령은 주석 행에 포함된 예문 10개와 0~3개의 감정 태그를 사용합니다. 기존 320개 실험과 임베딩 캐시는 별도로 유지됩니다.
+
+```powershell
+$env:PYTHONUTF8 = '1'
+.\.venv\Scripts\python.exe experiments/pilot5/app.py --annotations data/strata_full_no_thinking_v1/combined-dataset.jsonl --cache data/pilot5_strata --port 8773
+```
+
+첫 검색은 전체 예문과 주석을 임베딩하므로 오래 걸릴 수 있습니다. 모든 항목을 채점하고 큰 데이터셋은 선택한 순서의 상위 100개만 표시합니다. 이 데이터는 미검수 모델 생성 초안이며 원본 처리도 미완료 상태입니다. [품질 점검](../../docs/quality-audit-2026-11-30.md)
+
 Pilot 2의 [320개 주석](../pilot2/results/annotations-320.jsonl), 기존 KOTE 감정 태그, [Terra 예문 9,600개](../pilot2/results/terra-examples-320.jsonl)를 사용합니다.
 
 ## 실행

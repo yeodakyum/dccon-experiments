@@ -43,24 +43,26 @@ def cluster_representatives(similarities, merges, limit):
 
 
 class Comparison:
-    def __init__(self, dataset, cache):
+    def __init__(self, dataset, cache, annotations_path=None):
         from pilot2.compare import load_annotations
 
-        annotations = RESULTS / "annotations-320.jsonl"
-        examples_path = RESULTS / "terra-examples-320.jsonl"
+        annotations = annotations_path or RESULTS / "annotations-320.jsonl"
         self.rows, self.images = load_annotations(annotations, dataset)
-        examples = json_rows(examples_path)
-        by_id = {record["id"]: record["examples"] for record in examples}
-        if len(self.rows) != 320 or len(examples) != 320 or by_id.keys() != self.images.keys():
-            raise ValueError("320개 주석과 예문의 ID를 확인해 주세요.")
+        if annotations_path is None:
+            examples = json_rows(RESULTS / "terra-examples-320.jsonl")
+            by_id = {record["id"]: record["examples"] for record in examples}
+            if len(self.rows) != 320 or len(examples) != 320 or by_id.keys() != self.images.keys():
+                raise ValueError("320개 주석과 예문의 ID를 확인해 주세요.")
+        else:
+            by_id = {row["id"]: row["examples"] for row in self.rows}
         self.passages = []
         self.groups = []
         self.metadata = []
         for row in self.rows:
             texts = by_id[row["id"]]
-            if (len(texts) != EXAMPLES_PER_STICKER
-                    or len(set(texts)) != EXAMPLES_PER_STICKER
-                    or len(row["kote_emotions"]) != 3):
+            if not texts or len(set(texts)) != len(texts):
+                raise ValueError(f"예문이 없거나 중복되었습니다 ({row['id']}).")
+            if annotations_path is None and (len(texts) != EXAMPLES_PER_STICKER or len(row["kote_emotions"]) != 3):
                 raise ValueError(f"예문 30개와 감정 3개가 필요합니다 ({row['id']}).")
             fields = [texts, row["image_text"], [r["intent"] for r in row["reactions"]], [row["visual"]]]
             slices = []
@@ -105,13 +107,13 @@ class Comparison:
             from scipy.cluster.hierarchy import linkage
 
             clusters = []
-            upper = np.triu_indices(EXAMPLES_PER_STICKER, k=1)
             for examples, *_ in self.groups:
                 vectors = self.vectors[examples]
                 similarities = (vectors @ vectors.T).clip(-1, 1)
                 np.fill_diagonal(similarities, 1)
+                upper = np.triu_indices(len(vectors), k=1)
                 distances = 1 - similarities[upper]
-                clusters.append((similarities, linkage(distances, method="complete")))
+                clusters.append((similarities, linkage(distances, method="complete") if len(vectors) > 1 else []))
             self.example_clusters = clusters
         if limit not in self.example_representatives:
             self.example_representatives[limit] = [
@@ -170,6 +172,7 @@ class Comparison:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=ROOT / "data/week")
+    parser.add_argument("--annotations", type=Path, help="JSONL annotations containing examples (default: original 320-item pilot)")
     parser.add_argument("--cache", type=Path, default=ROOT / "data/pilot5")
     parser.add_argument("--port", type=int, default=8772)
     parser.add_argument("--ollama-model", default="qwen3.5:2b")
@@ -180,7 +183,7 @@ def main():
     if local_hf.is_dir():
         os.environ.setdefault("HF_HOME", str(local_hf))
 
-    comparison = Comparison(args.dataset.resolve(), args.cache)
+    comparison = Comparison(args.dataset.resolve(), args.cache, args.annotations)
     page = (HERE / "index.html").read_bytes()
     handlers = {}
     handler_locks = {pilot: Lock() for pilot in PILOTS}

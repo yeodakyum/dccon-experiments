@@ -1,6 +1,7 @@
 """Text-to-sticker search using the two SigLIP 2 encoders."""
 
 from itertools import islice
+from search_stickers import inference_device
 
 MODEL = "google/siglip2-base-patch16-224"
 BATCH_SIZE = 16
@@ -13,7 +14,7 @@ class ImageSearch:
         from transformers import AutoModel, AutoProcessor
 
         self.processor = AutoProcessor.from_pretrained(MODEL)
-        self.model = AutoModel.from_pretrained(MODEL).eval()
+        self.model = AutoModel.from_pretrained(MODEL).to(inference_device()).eval()
         self.stickers = []
         self.skipped = []
         self.index = faiss.IndexFlatIP(self.model.config.vision_config.hidden_size)
@@ -44,14 +45,13 @@ class ImageSearch:
         if not self.stickers:
             raise ValueError(f"No decodable sticker images in {dataset}")
 
-    @staticmethod
-    def embeddings(encode, inputs):
+    def embeddings(self, encode, inputs):
         import torch
 
         with torch.inference_mode():
-            output = encode(**inputs)
+            output = encode(**inputs.to(self.model.device))
             vectors = output if isinstance(output, torch.Tensor) else output.pooler_output
-            return torch.nn.functional.normalize(vectors.float()).numpy()
+            return torch.nn.functional.normalize(vectors.float()).cpu().numpy()
 
     def search(self, queries, top_k=5):
         inputs = self.processor(

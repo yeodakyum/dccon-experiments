@@ -17,7 +17,7 @@ ROOT = EXPERIMENTS.parent
 sys.path[:0] = [str(EXPERIMENTS / name) for name in ("pilot1", "pilot2", "tagging")]
 
 from compare import load_annotations
-from search_stickers import index_passages
+from search_stickers import index_passages, inference_device
 from tagging_gui import MODEL, validate_examples
 
 STICKER_COUNT = 32
@@ -32,7 +32,7 @@ def make_encoder():
     import torch
     from sentence_transformers import SentenceTransformer
 
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    device = inference_device()
     return SentenceTransformer(
         EMBEDDING_MODEL, device=device, truncate_dim=EMBEDDING_DIM,
         model_kwargs={

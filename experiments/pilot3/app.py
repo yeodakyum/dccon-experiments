@@ -26,7 +26,7 @@ sys.path[:0] = [str(EXPERIMENTS / folder) for folder in ("pilot1", "pilot2", "ta
 
 import compare as mixed
 from image_search import ImageSearch
-from search_stickers import DEFAULT_PILOT, MODEL, index_passages, load_stickers, search
+from search_stickers import DEFAULT_PILOT, MODEL, index_passages, load_stickers, search, inference_device
 from sticker_gui import fuse_results, rewrite_query
 from tagging_gui import MODEL as GROQ_MODEL, make_handler
 
@@ -128,10 +128,10 @@ class EmotionClassifier:
         with self.lock, torch.inference_mode():
             if self.emotion_model is None:
                 tokenizer = AutoTokenizer.from_pretrained(KOTE_MODEL)
-                classifier = AutoModelForSequenceClassification.from_pretrained(KOTE_MODEL).eval()
+                classifier = AutoModelForSequenceClassification.from_pretrained(KOTE_MODEL).to(inference_device()).eval()
                 self.emotion_model = tokenizer, classifier
             tokenizer, classifier = self.emotion_model
-            inputs = tokenizer(draft, truncation=True, max_length=512, return_tensors="pt")
+            inputs = tokenizer(draft, truncation=True, max_length=512, return_tensors="pt").to(classifier.device)
             scores = classifier(**inputs).logits[0].sigmoid().tolist()
             labels = classifier.config.id2label
         ranked = sorted(
@@ -240,13 +240,11 @@ class Workbench:
             grouped = collection in self.passages or collection == EMOTION_SEARCH
             key = model, collection
             if model not in self.encoders:
-                device = "cpu"
+                device = inference_device()
                 options = {}
                 if model == "kure":
                     import torch
 
-                    if torch.backends.mps.is_available():
-                        device = "mps"
                     options = {
                         "truncate_dim": 1024,
                         "model_kwargs": {

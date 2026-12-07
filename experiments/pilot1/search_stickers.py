@@ -60,10 +60,19 @@ def load_stickers(directory, include_examples=False):
     return stickers
 
 
+def inference_device():
+    import torch
+    if torch.cuda.is_available():
+        return "cuda"
+    if torch.backends.mps.is_available():
+        return "mps"
+    return "cpu"
+
+
 def build_index(directory, include_examples=False):
     from sentence_transformers import SentenceTransformer
     stickers = load_stickers(directory, include_examples)
-    model = SentenceTransformer(MODEL, device="cpu")
+    model = SentenceTransformer(MODEL, device=inference_device())
     return model, index_passages(model, stickers), stickers
 
 

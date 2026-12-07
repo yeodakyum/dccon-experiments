@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent / "pilot1"))
 
-from search_stickers import MODEL, index_passages, search
+from search_stickers import MODEL, index_passages, search, inference_device
 
 CANDIDATE_COUNT = 10
 DISPLAY_COUNT = 5
@@ -192,7 +192,7 @@ def make_pilot_handler(args):
     from sentence_transformers import SentenceTransformer
 
     rows, images = load_annotations(args.annotations, args.dataset.resolve())
-    encoder = SentenceTransformer(args.embedding_model, device="cpu")
+    encoder = SentenceTransformer(args.embedding_model, device=inference_device())
     index = index_passages(encoder, rows)
     lock = Lock()
     html = (HERE / "compare.html").read_bytes()
