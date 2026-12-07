@@ -1,19 +1,13 @@
-# Read the Room: Context-Aware and Personalized Emoticon Recommendation from Chat History
+# Read the Room: Building and Evaluating Korean Meme Sticker Retrieval
 
-**English** · [한국어](README.ko.md)
-
-![Read the Room](docs/blog/en/cover.png)
+**English** · [한국어 (earlier project draft)](README.ko.md)
 
 **Members**
 
 - Shin Yunsu, Department of Information Systems, Hanyang University, ynsu102@gmail.com
 - Yeo Dakyum, Department of Information Systems, Hanyang University, yeodakyum@gmail.com
 
-**Video:** will be added here before the final presentation (Dec. 9)
-
-> This is our blog in progress for ITE351 AI & Applications. Sections I to III are mostly written. Section IV has our pilot experiments, but the main results aren't in yet.
-
-## Table of Contents
+## Table of contents
 
 - [I. Introduction](#i-introduction)
 - [II. Datasets](#ii-datasets)
@@ -22,320 +16,461 @@
 - [V. Related Work](#v-related-work)
 - [VI. Conclusion: Discussion](#vi-conclusion-discussion)
 - [References](#references)
+- [Technical appendices](docs/final/appendices.tex)
 
----
+**Video or audio** · Recording link pending.
+
+[IEEE-format PDF](docs/submission/read-the-room.pdf) · [LaTeX source](docs/final/final-blog-structure.tex) · [Dataset access](docs/PUBLIC_DATASET_ACCESS.md)
+
+<details>
+<summary>Build the PDF</summary>
+
+Use a TeX installation with XeLaTeX, IEEEtran, xeCJK, and the TeX Gyre fonts. Install Noto Sans CJK KR for the Korean text. The source also supports Apple SD Gothic Neo on macOS.
+
+```sh
+cd docs/final
+latexmk -xelatex final-blog-structure.tex
+```
+
+</details>
+
+We built a sticker recommender for Korean chats using DCCON, the meme stickers people make for DCInside. We collected 8,218 images from the site’s weekly top 100 packages, then ran five pilots to figure out how to describe each sticker and search for it. A local vision language model annotated 6,504 stickers and wrote ten example replies for each. We tested nine embedding models on 20 Kakao conversations. Some models found a good sticker in 17 of the 20 chats, but even the best scoring model returned more bad suggestions than good ones. That led us to build a set of conversations where context can change the meaning of a reply. On that set, we plan to compare random choice, reply-only search, search with context, and two versions that use a small language model to write a search query or choose a sticker.
 
 ## I. Introduction
 
-### Motivation
+Consider two conversations. In one, a friend announces that they received a scholarship. In the other, they say their assignment file disappeared shortly before the deadline. A reply such as “미쳤다 ㅋㅋ”—roughly “that’s insane”—could appear in either conversation. A celebratory sticker might fit the first exchange, while a shocked or sympathetic sticker would be more appropriate for the second.
 
-This started with a pretty ordinary chat. One friend says they got a scholarship, and you reply "미쳤다 ㅋㅋ" (roughly "that's insane lol") with a clapping emoticon. Another friend says their file got deleted five minutes before a deadline, and you type the exact same "미쳤다 ㅋㅋ". If you attach the same clapping emoticon there, that's a problem.
+![The same Korean reply conveys celebration in one chat and sympathy or shock in the other](docs/blog/en/same_message.png)
 
-![Same last message, opposite reaction](docs/blog/en/same_message.png)
+The previous message tells us how to read the reply. In the scholarship chat, “미쳤다 ㅋㅋ” is a way to celebrate with a friend. In the lost-file chat, it can show shock or sympathy.
 
-The emoticon suggestions in messenger apps don't really handle this. As far as we can tell, most of them take the sentence you just typed and match keywords (or sentence similarity) against tags that the creator attached to each image. So the earlier part of the conversation is basically ignored. Sarcasm, teasing and self-deprecating jokes are even harder, because the words and the actual intent go in different directions. And one or two tags per image don't say much about how people actually use an emoticon.
+Text search based on tags works when artists label individual stickers with useful descriptions of their reactions. DCCON’s public listings give us package-level tags and sticker titles, but they do not consistently tell us how each image is meant to be used. A caption or a smile can still leave us guessing whether the sticker is sincere or sarcastic. We therefore needed to describe the stickers ourselves before we could search them by reaction.
 
-Our idea is to change what gets matched. Instead of "message text vs. image tags":
+Our goal is to recommend a sticker that fits a message within its conversation. The input is the other person’s message together with the reply the user intends to send. The output is a sticker from a fixed catalog. Several stickers may be suitable, and a recommendation can be topically related while still expressing the wrong reaction.
 
-- the conversation becomes **what kind of reaction is needed right now**, and
-- each emoticon becomes **the situations where it would be used**.
+We started by downloading the stickers and running small pilots to see what made them easier to search. We used a local vision language model to write the annotations, compared nine embedding models, and rated the results by hand. The results helped us design a final comparison that tests how much context and a small language model can help.
 
-Both of these are written by models, so we don't have to hand-label thousands of images, and then we match them in the same embedding space.
+The project asks four main questions:
 
-### What we want to see at the end
+1. How should we describe meme stickers so we can find one that fits a conversation?
 
-1. A small demo where you paste a few chat messages and get 5 emoticons that actually fit the mood. For the "미쳤다 ㅋㅋ" example, the two chats should get different results.
-2. Numbers showing this beats the keyword approach (Recall@5, MRR), and a test where we only change one earlier turn and check if the ranking flips the right way.
-3. A comparison of a few Korean BERT-style models as the reranker, to see whether a model trained on comments (closer to how people actually chat) does better than ones trained on cleaner text.
-4. Some personalization, so that two users with different taste get a different order.
+2. What useful information and errors emerge from synthetic annotation?
 
----
+3. How well do different embedding models retrieve suitable stickers?
+
+4. Can an SLM improve recommendations by interpreting the conversation before retrieval or selecting among retrieved candidates?
 
 ## II. Datasets
 
-### Where the data comes from
+### A. Collecting the Original Sticker Catalog
 
-We collect emoticons from the user-made emoticon market of a big Korean online community. Our crawler (`crawler/crawl_dccon.py`) takes the **weekly top 100 packages** from the popularity ranking and downloads every emoticon in each package. A package is a set of emoticons from one creator, usually with the same character and drawing style.
+We wrote a [Python crawler](crawler/crawl_dccon.py) that reads DCInside’s weekly DCCON ranking API, takes the top 100 packages, and fetches the full sticker list for each package. It then downloads each listed image from DCInside’s image server.
 
-What the crawler does, roughly:
+For each package, we saved its title, description, creator name, and tags when available. For each sticker, we saved the original image and a record with its title, package ID, source URL, and image properties. We used Pillow to identify the image format and record GIF frame timings, and SHA-256 hashes to find identical files.
 
-1. Gets the ranking from the site's JSON API and saves the raw response with the time it was fetched.
-2. For each package, requests the detail page data, saves it as is, and goes through every emoticon listed there.
-3. Downloads each image as the original bytes. We don't trust the file extension. We open the file with Pillow to find the real format, and we record the size, transparency, number of frames, how long each frame plays, and a SHA-256 hash.
+The [November 12, 2026 snapshot](docs/PUBLIC_DATASET_ACCESS.md) contains the following:
 
-It waits 0.35 s between requests and can resume if it stops halfway. We uploaded the snapshot to Cloudflare R2 so anyone can download it (see [PUBLIC_DATASET_ACCESS.md](docs/PUBLIC_DATASET_ACCESS.md)).
-
-![Catalog statistics](docs/blog/en/catalog.png)
-
-<!-- Samples: docs/blog/en/samples.png (add once images are available) -->
-
-| | Count |
-|---|---|
+| Property | Count |
+| --- | ---: |
 | Packages | 100 |
-| Emoticon rows | 8,245 |
-| Images downloaded | 8,218 (27 failed) |
-| Unique images (by SHA-256) | 8,052 |
-| Animated GIFs | 3,060 (37.2%) |
-| Titles that are only a number | 4,891 (59.5%) |
+| Sticker records | 8,245 |
+| Successful image downloads | 8,218 |
+| Failed image downloads | 27 |
+| Unique image hashes among successful downloads | 8,052 |
 
-The ranking snapshot is from Nov. 12, 2026.
+The downloaded catalog provided the source material, but its metadata was insufficient for conversational recommendation. Package names and individual sticker titles often identify a collection or act as internal labels. They do not consistently explain what a sticker means or when someone would send it.
 
-Two things surprised us once we looked at the data:
+### B. Turning the Images into Searchable Text
 
-- **Most titles are useless.** About 60% of the emoticons are just called "1", "2", "3" and so on. So any approach that searches by title or tag can't even see more than half of the catalog. This pretty much decided our direction.
-- **A lot of them are GIFs.** Around 37% move, and sometimes the text only shows up in the middle of the animation.
+We used a vision model to describe what each sticker shows and suggest what someone might mean by sending it. This gave us a way to search the image collection using Korean chat text.
 
-### Format
+Each sticker’s record links back to the original image and holds its visible caption, visual description, likely reactions, usage contexts, and example messages. The retrieval system can embed these text fields and return the corresponding image.
 
-| File | What's in it |
-|---|---|
-| `packages.jsonl` | one row per package (rank, title, description, creator, tags, price, ...) |
-| `stickers.jsonl` | one row per emoticon (package id, emoticon id, image path, format, size, frame info, SHA-256) |
-| `images/<package_id>/` | the original image files |
-| `raw/packages/*.json` | raw API responses |
-| `errors.jsonl`, `summary.json` | what failed, and whether the crawl finished |
+We wanted those documents to describe more than appearance. A description such as “a character holding out its arms” identifies visible content, while “comforting a friend” describes a possible conversational use. An example message such as “I’ll be here for you” connects that use to the kind of language someone might actually send. Keeping these fields separate allowed us to investigate which representation worked better for retrieval.
 
-We tried not to pick the format randomly, so we looked at what other datasets did first:
+The pilots helped us develop this distinction. Searches based on descriptions or similar words sometimes returned stickers expressing the wrong reaction. Emotion matching also proved insufficient: expressing one’s own sadness and comforting another person can involve similar emotional vocabulary while requiring different stickers. These observations motivated explicit sender intent, suitable and unsuitable contexts, tone, and sender-perspective examples.
 
-- One JSON line per image plus an image folder is the same layout as Hugging Face's [ImageFolder](https://huggingface.co/docs/hub/datasets-image) (`metadata.jsonl`). That makes uploading to the Hub easy later.
-- Keeping a package id and an emoticon id separately is how [SRS](https://github.com/gsh199449/stickerchat), the first sticker-reply dataset, did it (`sticker_set_id`, `sticker_id`).
-- When we split into train/test, we split **by package, not by emoticon**. Emoticons in the same package share a style, and if they end up in both train and test, a model can just memorize the style.
-- We remove exact duplicates with SHA-256. There really were duplicates across packages (8,218 images, but only 8,052 unique). [PEPE](https://github.com/xingyaoww/gif-reply) also grouped identical GIFs by hash.
+Annotation also moved image interpretation into an offline preparation stage. Once generated, the textual records could be cached and reused across embedding models and conversations. Runtime retrieval could search these records without asking a vision model to inspect the entire catalog for every query. The original images remained linked to the records for display and evaluation.
 
-### Synthetic annotations (pilot)
+We did not use these annotations to train the embedding models. We encoded them as searchable documents using pretrained models. The synthetic messages describe possible uses of each sticker; they are not observed conversation–sticker pairs or evaluation ground truth.
 
-The images alone aren't enough for a text model, and the titles are mostly empty, so we have a vision-language model (VLM) look at each image and write down:
+This approach introduces its own dependency: retrieval can only use the meaning preserved in the annotation. An OCR error, incorrect visual interpretation, or unsupported usage assumption can propagate into the generated examples and influence later recommendations. We therefore retained the original images, generation provenance, and uncertainty fields, and evaluated recommendations against the images themselves.
 
-1. what it sees (who is doing what, eyes, mouth, blush, tears...)
-2. about 5 visual tags, as specific as possible ("half-closed eyes" instead of "face")
-3. the text inside the image, copied exactly, typos and meme spelling included
-4. a note if the image could be read as sincere or sarcastic depending on context
-5. **5 short chats where this emoticon would be a natural reply**: a situation, a few turns between A and B, the last message sent with the emoticon, intent tags, and one sentence on why it fits
+The annotation prompt, preprocessing procedure, and generation settings are provided in [Appendices A and B](docs/final/appendices.tex).
 
-![Annotation example](docs/blog/en/annotation.png)
+### C. Exploratory Pilots
 
-The example above is one of our favorites. The emoticon is basically screaming "What an amazing one! The best!". In four of its five chats it's a real compliment. In the fifth, a friend replaced perfectly fine earphones because the case didn't match their water bottle, and the same emoticon becomes a joke. A tag like "praise" wouldn't catch that.
+The pilots were used to develop the dataset and experiment design. They involved different sticker subsets and retrieval procedures, so their individual results should be read as exploratory observations.
 
-We keep visual tags and intent tags separate on purpose. "Tears" is something you can see. "Self-deprecation" is what the tears mean in that specific chat.
+| Pilot | Data | Main investigation |
+| --- | --- | --- |
+| 1 | 378 annotated stickers | Descriptions, examples, situations, conversational context, image retrieval, and generated queries |
+| 2 | 32-image trial, expanded to 320 stickers | Image-grounded annotations, direct retrieval, query generation, and candidate selection |
+| 3 | 320 stickers with 9,600 example messages | Example-based retrieval, encoder comparison, and emotion signals |
+| 4 | 32 individually inspected stickers with 960 examples | Example diversity, aggregation, and similarity cutoffs |
+| 5 | 320 stickers with several annotation fields | Weighted signals, rank fusion, and example clustering |
 
-So far we've run this on **378 emoticons from 91 packages, which gave 1,890 chats.**
+#### Pilot 1: deciding what to search
 
-![usage_tags distribution](docs/blog/en/usage_tags.png)
+We initially used multilingual E5-small to embed image descriptions, caption text, and usage tags. We then indexed individual example replies and usage situations separately. Each of those collections contained 1,890 entries.
 
-- 45% of the emoticons have text in the image, so reading that text matters a lot.
-- Tags like self-deprecation (49), friendly teasing (32) and irony (18) show up regularly. That's the kind of reaction we wanted to capture, so this was good to see.
-- The bad part: we let the model write intent tags freely, and it came up with **867 different tags**. We'll have to map them to a fixed set, probably the 43 emotions from [KOTE](https://github.com/searle-j/KOTE).
-- We asked for 2 to 5 turns per chat, but it almost always wrote 2 or 3. We'll need a filter for that in the real run.
+We also explored SigLIP 2 image retrieval, adding preceding conversation text to queries, and generating reaction or visual descriptions with a local Qwen3.5-2B model. The interface displayed the text responsible for a match, making it possible to inspect why different routes returned different stickers.
 
-All of our training and test data will be generated like this. We don't plan to use any human-written chats.
+One case illustrated the representation problem. A message expressing surprise at someone’s success retrieved an apologetic sticker first. When the query was manually rewritten as admiration and congratulations, a praising sticker became the top result. This suggested that a description of the intended reaction could be a useful search input.
 
----
+#### Pilot 2: grounding annotations in images
+
+We next generated annotations from the original images, beginning with 32 stickers and expanding to 320 across 100 packages. The larger subset contained 160 static images and 160 GIFs.
+
+The annotation separated visible text, visual description, reaction intent, supporting evidence, and uncertainty. GIFs were represented by five frames sampled across playback time. This gave the model access to changes that a first-frame preview could miss.
+
+Using the same annotation index, we compared direct conversation retrieval, SLM-generated queries, and SLM selection from the ten retrieved candidates. These trials exposed both useful behavior and substantial errors. In a comfort example, a generated query retrieved a hugging sticker that direct retrieval had missed. Candidate selection could nevertheless choose an inappropriate sticker, and the model sometimes selected something even when the input was an informational announcement.
+
+A separate 24-query comparison tested multilingual E5-small against a Korean-tuned version. The rankings changed, but the outcomes on slang and contextual examples were mixed.
+
+#### Pilot 3: examples and emotion signals
+
+We brought the earlier routes into one interface and generated 30 Korean example messages for each of 320 stickers, producing 9,600 examples. We compared E5-small and KURE-v3 and explored aggregating example similarities.
+
+An additional route used a KOTE emotion classifier on the input and rewarded overlap with sticker emotion tags. This made emotion contributions visible, but also exposed a limitation: two messages can share an emotion while requiring different reactions. Expressing one’s own sadness and comforting another person are different conversational acts.
+
+#### Pilot 4: repetition and cutoffs
+
+For 16 static stickers and 16 GIFs inspected individually, we prepared 960 example messages. The interface displayed all 32 sticker ranks, each sticker’s closest example, and the number of examples contributing to its score.
+
+Similarity cutoffs behaved differently across encoders. In one recorded trial, a cutoff of 0.85 counted 53 example matches with E5 and none with KURE-v3. This showed why raw similarity thresholds should be interpreted within the encoder that produced them.
+
+A separate attempt to generate 30 examples per sticker with a vision model stopped after two saved checkpoints because of validation problems, including repeated examples.
+
+#### Pilot 5: combining signals
+
+We combined example similarity, emotion overlap, image text, reaction intent, and visual description. The interface exposed weighted sums, weighted reciprocal-rank fusion, per-signal cutoffs, and clustering of similar examples.
+
+These tools helped explain how particular signals affected a ranking. They did not establish optimal weights. For example, an emotion match could raise a sticker whose specific situation was inappropriate for the reply.
+
+Together, the pilots motivated a dataset that preserved several kinds of information independently, made sender intent explicit, and recorded uncertainty and generation provenance.
+
+See the [Pilot 1 panels and follow-up trials](docs/pilot-comparison.md#pilot-1--search-over-synthetic-annotations).
+
+### D. Annotation Schema
+
+The final annotation format contains the following fields:
+
+| Field | Purpose |
+| --- | --- |
+| image_text | Text visibly present in the image |
+| visual | Observable appearance and sampled animation changes |
+| reactions | Reaction intents and supporting evidence |
+| emotions | Optional emotion labels with evidence |
+| usage | Sender intent, suitable contexts, unsuitable contexts, and tone |
+| examples | Ten synthetic messages from the sticker sender’s perspective |
+| uncertain | Ambiguous observations or interpretations |
+
+The distinction between observation and interpretation was important. A visible caption or object belongs to the image evidence. Sarcasm, affection, or frustration is an interpretation that should be supported by that evidence.
+
+We also made the sender’s perspective explicit. A comforting sticker should receive examples that convey comfort, rather than examples describing the recipient’s distress.
+
+The final prompt allowed zero to three emotion labels instead of forcing every sticker to receive three. Labels were selected by the vision model from a 43-label KOTE vocabulary. They were not KOTE classifier probabilities.
+
+We reduced the production example count from 30 to ten and added instructions and checks against repetition. This was a generation-design decision; we did not establish that ten examples outperform thirty.
+
+### E. Generating the Annotations Locally
+
+We ran SC117’s abliterated IQ3_S build of Qwen3.8-Flash-Next. DCCONs often rely on rough slang, teasing, and strong reactions, so we chose this build in the hope that it would write examples closer to how people actually talk online. [SC117 model card](https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF)
+
+We used Strata to run the quantized vision model on our desktop and give our Python scripts a local API for sending images and saving the responses.
+
+The generation machine used an AMD Ryzen 9 5950X, approximately 64 GB of RAM, and an NVIDIA RTX 3090 with 24 GB of VRAM. Static images were converted into RGB PNG inputs with transparency composited onto white. Animated inputs were five-frame strips sampled at 0%, 25%, 50%, 75%, and 100% of playback time.
+
+Before scaling, we ran small schema trials and revised the prompt based on observed errors. Separate high- and low-thinking tests examined three images. Additional reasoning did not resolve every recognition error: RAM modules continued to be interpreted as banknotes, which then led to money-related usage examples. We subsequently continued the main generation with thinking disabled.
+
+The production procedure used sequential requests, temperature zero, and a 3,000-token output limit. Validation checked JSON structure, permitted emotion labels, field counts, the required ten examples, and certain forms of repetition. Failed outputs could be retried, with original responses and errors retained.
+
+The main annotation runs took about 33 hours and 24 minutes of recorded worker time across multiple sessions. About 63 hours elapsed from the start of the first run to the last saved result, including pauses and restarts. The median time per successful image was 14 seconds, including preparation and retries. [Generation run report](datasets/strata-2026-11-30/run-report.md#how-long-did-it-take)
+
+We planned to annotate all 8,218 downloaded images, but the computer running the model failed before the batch finished. We used the 6,504 completed records as the catalog for the retrieval experiments.
+
+| Property | Count |
+| --- | ---: |
+| Annotated sticker records | 6,504 |
+| Static records | 3,953 |
+| Animated records | 2,551 |
+| Unique image hashes | 6,369 |
+| Synthetic example-message occurrences | 65,040 |
+| Distinct example strings | 46,999 |
+
+The [published annotation snapshot](datasets/strata-2026-11-30) contains the original prompts, settings, and provenance. The records passed format checks. We discuss examples of incorrect captions, visual descriptions, and suggested uses in Section IV.B.
+
+### F. Conversation Data
+
+Evaluation conversations came from the [KakaoChatData repository](https://github.com/Ludobico/KakaoChatData). The pinned source contains 73,384 message–reply pairs. Our scripts treat req as the other person’s message and res as the user’s reply.
+
+We first used a small random sample for model selection. We later screened the source for cases where the preceding message changes the interpretation of the reply. These two conversation sets serve different purposes: the first supports development, while the second targets the central context question.
 
 ## III. Methodology
 
-![Pipeline](docs/blog/en/pipeline.png)
+### A. Embedding Models and Representations
 
-The system has an offline part, which prepares the emoticons, and an online part, which runs when someone is chatting.
+We compared nine embedding models:
 
-### Offline: describing emoticons by how they're used
+- KURE-v1.
 
-For every emoticon we generate the JSON description above plus 5 to 10 usage chats. For the VLM we're planning to use an open model like Qwen2.5-VL, but we haven't fully decided. We might switch depending on how well it reads Korean text in images.
+- Korean Snowflake Arctic Embed.
 
-Since no human checks every sample, we filter automatically:
+- Kanana-2-1.3B.
 
-- **format check**: valid JSON, number of turns in range, no "(sends sticker)" style notes inside the message
-- **near-duplicates**: if two chats for the same emoticon have very similar embeddings, keep only one
-- **grounding check**: a second LLM checks whether the "why it fits" sentence actually points to something in both the chat and the image
+- BGE-M3.
 
-The chats that survive get embedded with **Qwen3-Embedding-0.6B** and stored in a **FAISS** index.
+- Multilingual E5-large.
 
-### Online: what reaction does this chat need?
+- Harrier-0.6B.
 
-1. **Reaction extraction.** We give the last ~6 messages to an LLM and ask what emotion, intent and tone the next reply should have. For the scholarship chat we'd expect something like "celebrate, excited, playful". For the deleted-file chat, "sympathize, shocked, comfort".
-2. **Retrieval.** We search the index with that description and take the top 50 emoticons. Each emoticon has several chats in the index, and we use its best-matching one as its score. That way an emoticon that's used in very different situations can still be found from any of them.
-3. **Reranking.** A cross-encoder reads the chat and the emoticon description together and re-scores the 50. Our guess is that telling sincere from sarcastic needs both sides read together, which a plain embedding search doesn't do.
-4. **Personalization**, then the final top 5.
+- Qwen3-Embedding-0.6B.
 
-### Comparing BERT models
+- Qwen3-Embedding-4B.
 
-The reranker is where we compare models. We fine-tune each one the same way and only swap the backbone:
+- KURE-v2.
 
-| Type | Model | Why we picked it |
-|---|---|---|
-| comment-style Korean | `beomi/kcbert-base`, `beomi/KcELECTRA-base` | trained on news comments, so it's used to "ㅋㅋ", emoji and slang |
-| standard Korean | `klue/roberta-large`, `monologg/koelectra-base-v3` | trained on cleaner text (Modu corpus, wiki, news) |
-| multilingual | `FacebookAI/xlm-roberta-large` | baseline |
-| newer encoder | `skt/A.X-Encoder-base` | Korean encoder based on ModernBERT |
+The models were used without task-specific fine-tuning. Eight followed a single-vector retrieval route, while KURE-v2 used token-level late interaction.
 
-We'll also try a few embedding models for the retrieval step: Qwen3-Embedding-0.6B, KURE-v1 and BGE-M3. On the Korean retrieval benchmark the KURE authors published, KURE-v1 scored 0.7616, BGE-M3 0.7509 and Qwen3-Embedding-0.6B 0.7140. That's a different order from the multilingual benchmarks, which is why we want to check all three on our own data. Those benchmarks are about document search anyway, not chats.
+We prepared two document representations. The example representation indexed each distinct synthetic message separately and assigned a sticker the score of its best-matching example. The reaction representation created one document per sticker from sender intent, suitable contexts, tone, and emotion labels.
 
-### Personalization
+Model-specific prefixes and pooling were preserved. The pipeline used a 512-token limit and stored float16 vectors. Dense retrieval used normalized vectors and inner-product scoring.
 
-Each user's liked or hidden packages, preferred tones and recent picks become features for a **LightGBM** ranker (LambdaRank). Until there's enough data we'll just use a weighted sum with weights we set by hand. To be honest, we won't have real user logs this semester, so we'll test it with simulated users who have fixed preferences. That only shows the ranker uses the features correctly, not that real people like the results.
+The initial search conditions were:
 
-### Code and libraries
+| Condition | Query | Indexed representation |
+| --- | --- | --- |
+| A | Reply only | Examples |
+| B | Preceding message and reply | Examples |
+| C | Preceding message and reply | Reaction document |
 
-- `crawler/crawl_dccon.py`: crawler (Python standard library + Pillow, truststore)
-- `crawler/upload_r2.py`: uploads the snapshot to Cloudflare R2 (boto3, python-dotenv)
-- `experiments/pilot1/metadata_probe.py`: the title-search experiment in Section IV
-- `experiments/pilot1/gif_coverage.py`: the GIF frame experiment in Section IV
-- planned: Hugging Face Transformers, sentence-transformers, FAISS, LightGBM
+We also included BM25 using reply text against the examples grouped under each sticker.
 
----
+### B. Development Sample and Human Evaluation
+
+The initial sample contained 20 conversation pairs selected with seed 1113. Eligible replies contained between two and 40 characters and did not include the slash delimiter used in some source rows.
+
+Each system returned five stickers from the full annotated catalog. The completed main evaluation covered condition B for all nine embedding models and the reply-only BM25 baseline.
+
+A local blind evaluator displayed the conversation and original sticker images. Model identities, similarity scores, generated descriptions, and synthetic examples were hidden during rating. GIFs could be played before judgment.
+
+The rubric was:
+
+- Good (+1): naturally fits the reply in context.
+
+- Neutral (0): neither clearly fitting nor clearly wrong.
+
+- Bad (−1): awkward, conflicting, or inappropriate.
+
+The same conversation and byte-identical image reused one rating for the same evaluator. Each retrieved position still contributed to its system’s score.
+
+The primary score was:
+
+$$
+\text{Mean rating}=\frac{\text{Good}-\text{Bad}}{\text{Rated sticker positions}}.
+$$
+
+We also reported Bad rate and Success@5, the fraction of fully rated conversations with at least one Good result among five. This is distinct from Recall@5 because we did not label every relevant sticker in the catalog.
+
+The completed comparison contains 1,000 rated positions from one evaluator. Since these conversations were used to select models, they form a development set.
+
+### C. Selecting Context-Sensitive Conversations
+
+A random sample can contain many replies whose meaning is already clear. Such examples provide limited evidence about whether a system benefits from context.
+
+We therefore screened eligible Kakao pairs through two stages. First, a judge interpreted the reply alone. Second, it interpreted the reply with the preceding message and assessed whether the appropriate reaction changed.
+
+The labels were:
+
+- Strong: the reply-only interpretation would lead to an unsuitable reaction in context.
+
+- Weak: context clarifies an ambiguous reaction or changes its tone or intensity.
+
+- Same: context does not materially change the appropriate reaction.
+
+- None: the judge finds no suitable sticker use in the exchange.
+
+The final screening run used the recorded Claude Haiku 5.5 model with reasoning effort set to none. Potential retained cases received repeated judgments, with the stored majority determining the final label.
+
+| Label | Pairs |
+| --- | ---: |
+| Strong | 753 |
+| Weak | 6,885 |
+| Same | 38,840 |
+| None | 14,266 |
+| Total screened | 60,744 |
+| Retained: Strong + Weak | 7,638 |
+
+The retained pool represents 12.57% of screened pairs. It compares the interpretation of a reply without and with context. It does not generally contain deliberately constructed pairs where an identical reply is placed under two alternative preceding messages.
+
+These labels remain model judgments. Inspection found questionable retained cases, including unsupported interpretations and disconnected message–reply pairs. The pool therefore requires review when fixing the final evaluation subset.
+
+### D. Final Five-Condition Comparison
+
+The final experiment is designed to compare five recommendation strategies on the same context-sensitive conversations.
+
+| Method | Procedure | Final output |
+| --- | --- | --- |
+| Random | Sample from the fixed catalog using a recorded seed | One sampled sticker |
+| Reply-only embedding | Embed the reply and retrieve against sticker example texts | Highest-ranked sticker |
+| Context-aware embedding | Embed the preceding message and reply against the same index | Highest-ranked sticker |
+| Generated query + embedding | Use an SLM to generate reaction/context text, then retrieve | Highest-ranked sticker |
+| Generated query + embedding + SLM selection | Reuse the generated query and retrieved candidates, then ask the SLM to choose | One selected candidate |
+
+Here, sticker example texts are the synthetic usage messages attached to each sticker. The evaluation reply is the message from the Kakao conversation.
+
+The comparisons address successive questions. Random selection establishes a basic reference. Reply-only retrieval tests semantic matching. Adding context tests whether the preceding message helps. Generated queries test explicit interpretation of the intended reaction. The final selection stage tests whether the SLM can improve the choice among retrieved candidates.
+
+For the last two methods, the generated query and top-ten candidate list will be shared. One method returns the retrieval top one; the other lets the SLM choose from those candidates. This keeps query generation fixed when evaluating selection.
+
+The local prototype uses BGE-M3 and Qwen3.5-4B. It currently supports a richer record index as well as generated-record retrieval. The controlled final comparison is specified with a common index across embedding conditions so that query construction and candidate selection can be interpreted separately. A richer record representation, if evaluated, will be identified as an additional condition.
+
+The fifth method extends the prototype by applying selection to candidates retrieved from the generated query.
+
+### E. Model-Based and Human Evaluation
+
+The final comparison will use both an LLM judge and human ratings.
+
+The model-based judge will receive the original conversation and recommended sticker, using image input or a documented GIF frame policy. It will use the same Good/Neutral/Bad rubric. Method identity, retrieval scores, screening labels, and screening rationales will be hidden.
+
+Judging the original image is important because the generated annotation may itself be wrong. Evaluating only that annotation could reward a recommendation for reproducing an earlier error.
+
+Human evaluation will cover all five methods on the same preselected subset of strong and weak examples. Results will be shuffled and system identities hidden. Human and model-based judgments will be reported separately, together with their agreement.
+
+The primary comparison uses one final recommendation per method. Measures will include Good rate, Bad rate, mean signed rating, output failures, and end-to-end latency. Strong and weak cases will be reported separately.
+
+For the selection method, we will also inspect whether a suitable sticker existed in the retrieved top ten. This separates retrieval failures from failures to choose a suitable available candidate.
 
 ## IV. Evaluation & Analysis
 
-The main experiments aren't done yet. This section has the three small experiments we ran to decide the design, plus how we plan to evaluate.
+### A. What the Pilots Revealed
 
-### 1. Can we just search by title? No.
+The pilots repeatedly exposed a gap between textual similarity and conversational suitability.
 
-`experiments/pilot1/metadata_probe.py`. We searched the titles and tags of all 8,052 unique images using Korean 2- and 3-character n-grams. As queries we wrote four pairs of chats where the last message is identical and only the turn before it changes:
+A description search could retrieve an apology for a message expressing admiration. Example search could match similar phrases used in different situations. Emotion overlap could promote a sticker whose specific meaning did not fit the exchange.
 
-| Previous turn | Last message | Reaction needed |
-|---|---|---|
-| I got the scholarship! | 미쳤다 ㅋㅋ | celebrate |
-| My file got deleted 5 minutes before the deadline. | 미쳤다 ㅋㅋ | comfort |
-| What you said earlier hurt me. | 와 진짜? ("wait, really?") | apologize |
-| I bought you the thing you wanted. | 와 진짜? | thank |
+Generated queries sometimes helped by describing the required reaction explicitly. They also introduced errors, including omitted intent, speaker confusion, invented visual details, and repetition of prompt examples.
 
-For one pair, both chats returned the exact same three results, so the earlier turn made no difference at all. When we typed the intent directly, "celebrate" found some matches, but "comfort" found nothing.
+Candidate selection had a different limitation. It could only choose among retrieved candidates, and it sometimes chose an inappropriate sticker even when the prompt allowed no selection.
 
-Nobody graded the results, so this isn't a real benchmark. But it was enough to convince us that title search won't work here.
+### B. Annotation Quality
 
-### 2. How many GIF frames do we need?
+A saved assistant-led visual audit examined eight successful records from an earlier generation snapshot. All eight passed structural validation. One was considered broadly usable for exploratory retrieval, three required edits, and four required reannotation.
 
-`experiments/pilot1/gif_coverage.py`. We took 36 GIFs (one per package, seed 1113) and checked how well different sets of frames represent the whole animation. Every frame is shrunk to 24×24, and we measure how far each frame is from the closest frame we picked, weighted by how long it plays.
+The sample is too small to estimate dataset-wide accuracy, and it was not a human expert evaluation. Its value lies in the concrete error patterns:
 
-![Reconstruction error by sampling policy](docs/blog/en/frame_coverage.png)
+- Stylized or cropped text was transcribed incorrectly.
 
-Picking 4 frames evenly over the playback time cut the error from 6.77% (first frame only) to 3.08%. With 8 frames it goes down to 1.46%, but that doubles the VLM cost.
+- Objects and actions were misidentified.
 
-We spent some time on this, but we decided **not to make GIF handling a main part of the project**. This metric only says how much of the animation we "covered". It doesn't show that recommendations get better, and proving that would be a whole separate study. For now each GIF is represented by one frame, and we'll list it as a limitation.
+- Animation changes were invented from sparse frames.
 
-### 3. OCR doesn't read these captions
+- Emotion labels exceeded the visible evidence.
 
-We tried an off-the-shelf OCR tool on six Korean captions that we had checked by eye. It got zero of six. Meme fonts and weird spellings are probably the reason. So we let the VLM read the text instead of running a separate OCR step.
+- Synthetic examples repeated one meaning or inherited an incorrect interpretation.
 
-### Evaluation plan
+One mistaken observation could propagate through the entire record. If an object was interpreted as money, the reaction labels, suitable contexts, and ten examples could all become money-related. A valid JSON record could therefore encode a coherent but incorrect interpretation.
 
-Our test data is synthetic too, and that has an obvious problem: if the same kind of model writes both the index chats and the test chats, the system might just find a near-copy of the test chat in the index. We try to block that in three ways:
+### C. Initial Embedding Results
 
-![Evaluation design](docs/blog/en/eval.png)
+The [saved development leaderboard](experiments/results/human-eval/queries-20/top3-selection.json) contains the following results. Each row contains 100 rated positions across 20 conversations.
 
-1. Split **by package** 70/10/20 (train/dev/test). Test packages are never used for training, but the search still runs over all 8,052 emoticons.
-2. Test chats are written by a **different model with a different prompt**, and that model only sees the image (not the JSON or tags).
-3. Throw away test chats that are too similar to anything in the index, and use fewer chats that just copy the caption.
+| System | Good | Neutral | Bad | Mean rating | Success@5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen3-Embedding-0.6B | 29 | 19 | 52 | −0.23 | 75% |
+| Multilingual E5-large | 29 | 17 | 54 | −0.25 | 85% |
+| BGE-M3 | 25 | 18 | 57 | −0.32 | 85% |
+| Kanana-2-1.3B | 24 | 18 | 58 | −0.34 | 70% |
+| Qwen3-Embedding-4B | 21 | 21 | 58 | −0.37 | 55% |
+| Korean Snowflake Arctic Embed | 22 | 15 | 63 | −0.41 | 75% |
+| BM25 | 21 | 16 | 63 | −0.42 | 70% |
+| KURE-v1 | 20 | 13 | 67 | −0.47 | 75% |
+| Harrier-0.6B | 16 | 20 | 64 | −0.48 | 55% |
+| KURE-v2 | 19 | 9 | 72 | −0.53 | 60% |
 
-For labels, the simplest option is "the emoticon the chat was generated from is the answer" (we call this *strict*). But with 8,000 candidates there are usually several good answers, so we also make *pooled* labels: we take the top 10 from every system, an LLM judge grades each one 0/1/2, and grade 2 also counts as correct.
+![Good, Neutral, and Bad ratings for each embedding model and BM25](docs/final/figures/development-ratings.png)
 
-Metrics are **Recall@5** and **MRR**. We'll also run **context pairs**: same last message, different previous turn. A system passes only if each chat's own emoticon ranks higher than the other one. Ties count as a fail. (This is the Contrast Sets idea from Gardner et al.)
+Each bar represents 100 rated sticker positions across 20 conversations.
 
-We compare against:
+All embedding rows use context-plus-reply queries against examples. BM25 uses reply-only input, so its comparison with the embedding systems changes both the retrieval method and the query input.
 
-- **B1 keyword**: BM25 over title, package title and tags using the last message. This is close to what messenger apps do now.
-- **B2 sentence similarity**: embedding similarity between the last message and the VLM description.
-- **ours**, plus ablations that remove one step at a time.
+Qwen3-Embedding-0.6B, multilingual E5-large, and BGE-M3 were selected by mean rating. This ordering applies to the development sample and rubric; it does not establish a general ranking of the models.
 
-| System | Recall@5 | MRR | Pair acc. |
-|---|---|---|---|
-| B1 Keyword | – | – | – |
-| B2 Sentence similarity | – | – | – |
-| Ours (no rerank) | – | – | – |
-| Ours + KcELECTRA | – | – | – |
-| Ours + KLUE-RoBERTa | – | – | – |
-| Ours + XLM-R | – | – | – |
+The most useful observation is the difference between candidate availability and list quality. E5-large and BGE-M3 each returned at least one Good result for 17 of 20 conversations. Nevertheless, 54% and 57% of their individual recommendations were Bad.
 
-*(to be filled)*
+A system can therefore find something usable while still presenting a poor recommendation list. This motivated examining both query interpretation and final candidate selection.
 
-One thing we want to be upfront about: since everything is generated, these numbers measure how well we agree with what the generator thinks is a good reply, not how real users behave. We'll read through some of the judge's grades and test chats ourselves to sanity-check them.
+The smaller Qwen embedder also outperformed the larger Qwen embedder in this sample. Model size alone did not determine suitability. The close scores among the leading systems should be interpreted cautiously given the sample size and single evaluator.
 
----
+Ratings for the other retrieval conditions remain incomplete, so the development results do not yet establish whether adding context or changing document representation improves quality.
+
+### D. Final Experiment
+
+The five-condition study is planned, and its results are pending.
+
+| Method | Good rate | Bad rate | Mean rating | End-to-end latency |
+| --- | ---: | ---: | ---: | ---: |
+| Random | — | — | — | — |
+| Reply-only embedding | — | — | — | — |
+| Context-aware embedding | — | — | — | — |
+| Generated query + embedding | — | — | — | — |
+| Generated query + embedding + SLM selection | — | — | — | — |
+
+The dashes indicate unmeasured results. The completed comparison will determine whether contextual input, generated queries, or selection improves final recommendations on the context-sensitive sample once it has been reviewed and fixed.
+
+### E. Limitations
+
+We tested DCCON stickers in conversations drawn from a different setting. KakaoChatData selected replies by women in their twenties from one-to-one chats. DCInside’s 2026 audience report gives a site-wide split of 55% men and 45% women, with the balance varying by forum. The chats and sticker catalog may differ in slang, tone, and references. The site-wide figures do not identify the people who made or used the specific stickers we collected. [KakaoChatData documentation](https://github.com/Ludobico/KakaoChatData#kakaodata) and [DCInside’s 2026 audience report](https://nstatic.dcinside.com/ad/2026/pptfile/2026_dcinside_ad.pdf#page=6).
+
+The annotations are synthetic and contain semantic errors. Repeated messages and duplicate image records also mean that record counts overstate the amount of independent semantic content.
+
+One person rated the results for 20 chats. We used those ratings to spot common mistakes and pick three models for the next round.
+
+The context-sensitive pool is also model-screened. A strong label does not prove that a human reader would agree that the intended reaction changed.
+
+Finally, generated queries and model-based judges may share difficulties with the original annotation model. Human review remains necessary when evaluating community-specific or nonliteral meanings.
 
 ## V. Related Work
 
-Before starting we looked for anything similar on the Hugging Face Hub, GitHub and Korean paper databases.
+Gao et al. introduced the Sticker Response Selector, which models candidate sticker images together with multi-turn dialogue context. Their work establishes conversational sticker selection as a task requiring both visual and dialogue understanding. Our project explores a different development route using synthetic textual representations and pretrained retrieval models. [Learning to Respond with Stickers](https://arxiv.org/abs/2003.04679).
 
-![Related work](docs/blog/en/related_landscape.png)
+Wang and Jurgens studied GIF replies using a large collection of text–GIF conversation turns and the PEPE model. Their work connects visual replies with conversational use and evaluates how those replies are received. Our project similarly treats conversational appropriateness as an evaluation target, using Korean community stickers and a smaller experimental catalog. [An Animated Picture Says at Least a Thousand Words](https://aclanthology.org/2021.findings-emnlp.276/).
 
-People have worked on sticker replies since about 2020, but **everything we found is Chinese or English.** We couldn't find any public dataset of Korean community emoticons used as replies. On GitHub there were only downloader scripts.
+STICKERCONV uses collaborative agents to construct multimodal empathetic dialogues and introduces a framework for generating text-and-sticker responses. It provides a relevant example of synthetic data construction for sticker communication. Our generated messages serve as retrieval documents associated with an existing sticker catalog. [STICKERCONV](https://aclanthology.org/2024.acl-long.417/).
 
-| Work | Venue | Language | Size | What they did |
-|---|---|---|---|---|
-| [SRS](https://github.com/gsh199449/stickerchat) | WWW 2020 | Chinese | ~340K chat–sticker pairs | first "pick the next sticker" task |
-| PESRS | TOIS 2021 | Chinese | extends SRS | adds the user's past choices |
-| [MOD](https://arxiv.org/abs/2109.01839) | 2021 | Chinese | 45,174 dialogues | dialogues with memes, meme emotions |
-| [PEPE](https://github.com/xingyaoww/gif-reply) | EMNLP Findings 2021 | English | ~1.56M tweet–GIF replies | GIF replies, 4 frames per GIF, OCR + tags |
-| SER30K | ACM MM 2022 | English | 30,739 stickers | sticker emotion classification |
-| [StickerConv](https://arxiv.org/abs/2402.01679) | ACL 2024 | English | 12,931 sessions | LLM agents generate sticker chats |
-| StickerInt | TASLP 2025 | Chinese | 1,025 dialogues | models what a sticker is trying to say |
-| MultiChat | AAAI 2025 | Chinese | 1,542 sessions | multi-session group chats |
-| [PerSRV](https://arxiv.org/abs/2410.21801) | WWW 2025 | Chinese | 12,568 logs | VLM writes sticker descriptions, then text search |
-| [U-Sticker](https://huggingface.co/datasets/metchee/u-sticker) | SIGIR 2025 | multilingual | ~370K stickers | personalized retrieval from user logs |
-| [StickerQueries](https://huggingface.co/datasets/metchee/sticker-queries) | ACM MM 2025 | English, Chinese | 1,731 queries | search queries collected through a game |
+PerSRV combines offline sticker semantic understanding with online retrieval and personalized ranking. It also identifies difficulties general-purpose vision-language models face when interpreting sticker semantics. This is closely related to the annotation problems observed in our project, although our current study focuses on conversational suitability and does not evaluate personalization. [PerSRV](https://arxiv.org/abs/2410.21801).
 
-The ones closest to us:
+### Project tools
 
-- **PerSRV** is the closest to our approach. They also have a VLM describe stickers and then search with text, and they use OCR text heavily. That's part of why we cared so much about reading the captions.
-- **StickerConv** also generates sticker conversations with LLMs, but for a different goal. They make long sessions to train a chatbot, and we make short reply chats to use as search keys.
-- **PEPE** works with GIF replies and samples 4 frames. Our GIF experiment started from there.
-
-We also read that general image models like CLIP struggle with the subtle meaning of stickers. That's one more reason we go through text instead of embedding the images directly.
-
-For the Korean side:
-
-- [KOTE](https://github.com/searle-j/KOTE): 50K online comments labeled with 43 emotions. Labels like "disbelief" or "self-loathing" fit community emoticons well, so we'll use it to clean up our intent tags.
-- [KoCoSa](https://huggingface.co/datasets/YuminKim/KoCoSa): 12,824 Korean dialogues labeled for sarcasm. Their main finding is that you need context to detect sarcasm, which is basically our motivation.
-- There's also a 2018 paper on recommending KakaoTalk emoticons by emotional style, but it doesn't use the conversation.
-
-### Tools, libraries and docs we used
-
-- Hugging Face docs on [image datasets](https://huggingface.co/docs/hub/datasets-image), for the data format
-- Cloudflare R2 docs ([public buckets](https://developers.cloudflare.com/r2/buckets/public-buckets/), [boto3](https://developers.cloudflare.com/r2/examples/aws/boto3/)), for hosting the dataset
-- Pillow (reading images and GIF frames), boto3, python-dotenv, truststore
-- Models we plan to use: Qwen2.5-VL (or a similar VLM), [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B), [KURE-v1](https://huggingface.co/nlpai-lab/KURE-v1), [KcBERT](https://huggingface.co/beomi/kcbert-base), KLUE-RoBERTa, XLM-R
-- Libraries we plan to use: Transformers, sentence-transformers, FAISS, LightGBM
-- Claude helped us with the literature search and with drafting parts of this blog
-
----
+The crawler uses Python and Pillow, and the raw snapshot is hosted on Cloudflare R2. The pilots used sentence embeddings and FAISS. The main dense search scored normalized vectors directly, and the local recommendation prototype serves its SLM through llama.cpp. The [experiment guide](experiments) links to the configurations and scripts.
 
 ## VI. Conclusion: Discussion
 
-What we have so far: a crawled and published dataset of 8,245 emoticons, a working annotation format tested on 378 emoticons, and a design for the whole system. The pilot experiments mostly told us what *not* to do. Title search doesn't work on this data, the OCR we tried can't read these captions, and GIF frame selection is interesting but too big a side project.
+We started with a raw sticker collection and ran five pilots to figure out how to make it searchable. Those pilots shaped the annotation format, from how we sampled GIF frames to how we wrote examples from the sender’s point of view. A local vision language model annotated 6,504 stickers and generated 65,040 example messages for the catalog.
 
-Things we're still not sure about:
+The completed embedding comparison showed that suitable candidates could be retrieved, but many recommendations remained inappropriate. These results motivated a context-sensitive conversation pool and a five-condition experiment that separates direct retrieval, contextual input, generated queries, and SLM selection. Its results will determine whether those additional stages improve the final recommendation.
 
-- Will an LLM-written test set be fair? We tried to block the obvious leaks, but the system and the test still come from similar models. We'll probably look at a sample by hand no matter what.
-- 867 free-form intent tags was a lot more than we expected. Mapping them to KOTE might lose some of the nuance (like "friendly teasing" vs. "teasing").
-- Personalization is the weakest part, since we have no real users. We might scale it down if time runs out.
+Community-specific meme knowledge is one possible explanation for the difficulty. A sticker’s conventional use may depend on references, irony, or shared practices that are not visible in the image. Changing conventions may also make general model knowledge insufficient. However, this project does not measure training-data coverage, knowledge recency, or differences between Korean and Western meme understanding. Those remain hypotheses.
 
-Next steps: run the generation on the whole catalog, build the test set and context pairs, and get the first real numbers for B1, B2 and our system before the presentation.
+The observed failures also have more immediate explanations: incorrect OCR, visual hallucination, unsupported emotion labels, sender-direction errors, and repetitive examples. Improving these representations may be as important as adding a more capable model after retrieval.
 
-### A note on copyright
+Future work should review image observations and usage interpretations separately, incorporate verified community usage examples, improve animation inputs, and evaluate with multiple human reviewers. A reviewed context-sensitive set should be kept separate from development examples, while ordinary conversations should remain available to show how the system behaves outside deliberately ambiguous cases.
 
-All emoticons belong to their creators. This data is only for non-commercial research. The site's terms of service restrict commercial use and redistribution, so if any image should be taken down, please open an issue and we'll remove it.
-
----
+The central lesson is that building a searchable catalog does not by itself establish a reliable recommender. The representation must preserve the reaction a person intends to convey, and the evaluation must check whether the recommended sticker expresses that reaction in context.
 
 ## References
 
-- S. Gao et al., "Learning to Respond with Stickers: A Framework of Unifying Multi-Modality in Multi-Turn Dialog," WWW 2020.
-- S. Gao et al., "Learning to Respond with Your Favorite Stickers," ACM TOIS, 2021.
-- Z. Fei et al., "Towards Expressive Communication with Internet Memes," arXiv:2109.01839, 2021.
-- X. Wang and D. Jurgens, "An Animated Picture Says at Least a Thousand Words: Selecting Gif-based Replies in Multimodal Dialog," Findings of EMNLP 2021.
-- S. Liu, X. Zhang and J. Yang, "SER30K: A Large-Scale Dataset for Sticker Emotion Recognition," ACM MM 2022.
-- Y. Zhang et al., "STICKERCONV: Generating Multimodal Empathetic Responses from Scratch," ACL 2024.
-- B. Liang et al., "Reply with Sticker: New Dataset and Model for Sticker Retrieval," IEEE/ACM TASLP, 2025.
-- B. Wang et al., "A New Formula for Sticker Retrieval: Reply with Stickers in Multi-Modal and Multi-Session Conversation," AAAI 2025.
-- H. E. M. Chee et al., "PerSRV: Personalized Sticker Retrieval with Vision-Language Model," WWW 2025.
-- H. E. M. Chee et al., U-Sticker (SIGIR 2025) and StickerQueries (ACM MM 2025).
-- M. Gardner et al., "Evaluating Models' Local Decision Boundaries via Contrast Sets," Findings of EMNLP 2020.
-- D. Jeon, J. Lee and C. Kim, "User Guide for KOTE: Korean Online That-gul Emotions Dataset," LREC-COLING 2024.
-- Y. Kim et al., "KoCoSa: Korean Context-aware Sarcasm Detection Dataset," LREC-COLING 2024.
-- J. Lee, "KcBERT: Korean Comments BERT," 2020.
-- S. Park et al., "KLUE: Korean Language Understanding Evaluation," NeurIPS Datasets and Benchmarks, 2021.
-- Y. Zhang et al., "Qwen3 Embedding," arXiv:2506.05176, 2025.
+1. S. Gao et al., “Learning to Respond with Stickers: A Framework of Unifying Multi-Modality in Multi-Turn Dialog,” The Web Conference, 2020. [Paper](https://arxiv.org/abs/2003.04679).
 
+2. X. Wang and D. Jurgens, “An Animated Picture Says at Least a Thousand Words: Selecting Gif-based Replies in Multimodal Dialog,” Findings of EMNLP, 2021. [Paper](https://aclanthology.org/2021.findings-emnlp.276/).
 
-## Generated annotation snapshot (2026-11-30)
+3. Y. Zhang et al., “STICKERCONV: Generating Multimodal Empathetic Responses from Scratch,” ACL, 2024. [Paper](https://aclanthology.org/2024.acl-long.417/).
 
-[Download and read the generated annotations](datasets/strata-2026-11-30/README.md): 6,504 image records, 65,040 synthetic Korean chat examples, exact prompts/settings, coverage and a quality audit. Source images are available through per-row public URLs. This is an unreviewed partial snapshot, not evaluation ground truth.
+4. H. E. M. Chee et al., “PerSRV: Personalized Sticker Retrieval with Vision-Language Model,” The Web Conference, 2025. [Paper](https://arxiv.org/abs/2410.21801).
+
+5. Ludobico, “KakaoChatData.” [Source repository](https://github.com/Ludobico/KakaoChatData).
+
+6. DCInside, “2026 Advertising Product Guide,” p. 6. [Audience report](https://nstatic.dcinside.com/ad/2026/pptfile/2026_dcinside_ad.pdf#page=6).
+
+7. “Read the Room: DCCON dataset and experiments.” [Project repository](https://github.com/yeodakyum/dccon-dataset).

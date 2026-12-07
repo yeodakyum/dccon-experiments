@@ -1,165 +1,624 @@
-% Working English draft. Not submission-ready; experiments are pending.
-% Use IEEEtran.cls from the official IEEE conference template.
-\documentclass[conference]{IEEEtran}
-\usepackage{graphicx}
+% Compile from docs/final with XeLaTeX (see the repository README).
+\documentclass[conference,letterpaper]{IEEEtran}
+
+\usepackage{amsmath}
 \usepackage{booktabs}
-\usepackage{url}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{fvextra}
+\usepackage{xeCJK}
+\setmainfont[
+  BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf
+]{texgyretermes-regular.otf}
 \usepackage[hidelinks]{hyperref}
-\title{Read the Room: Local SLM-Based Sticker Recommendation from Chat History}
-\author{\IEEEauthorblockN{Shin Yunsu and Yeo Dakyum}
-\IEEEauthorblockA{Department of Information Systems, Hanyang University\\
-ynsu102@gmail.com, yeodakyum@gmail.com}}
+
+\IfFileExists{NotoSansCJKkr-Regular.otf}{%
+  \setCJKmainfont[BoldFont=NotoSansCJKkr-Bold.otf]{NotoSansCJKkr-Regular.otf}
+  \setCJKmonofont{NotoSansCJKkr-Regular.otf}
+}{%
+  \IfFontExistsTF{Noto Sans CJK KR}
+    {\setCJKmainfont{Noto Sans CJK KR}\setCJKmonofont{Noto Sans CJK KR}}
+    {\setCJKmainfont{Apple SD Gothic Neo}\setCJKmonofont{Apple SD Gothic Neo}}
+}
+\XeTeXgenerateactualtext=1
+
+\hypersetup{
+  pdftitle={Read the Room: Building and Evaluating Korean Meme Sticker Retrieval},
+  pdfauthor={Shin Yunsu and Yeo Dakyum}
+}
+\setlength{\emergencystretch}{1em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\title{Read the Room: Building and Evaluating\\Korean Meme Sticker Retrieval}
+\author{
+  \IEEEauthorblockN{Shin Yunsu}
+  \IEEEauthorblockA{Department of Information Systems\\Hanyang University\\ynsu102@gmail.com}
+  \and
+  \IEEEauthorblockN{Yeo Dakyum}
+  \IEEEauthorblockA{Department of Information Systems\\Hanyang University\\yeodakyum@gmail.com}
+}
+
 \begin{document}
 \maketitle
 \begin{abstract}
-This project began with a collection of Korean community stickers and a practical question: how can we recommend a sticker that fits a conversation, rather than merely matching its words? We first explored small-scale retrieval pilots using image descriptions, usage examples, emotion tags, image embeddings, and context-aware queries. These trials motivated a larger synthetic dataset generated with Qwen3.8-Flash-Next: 6,504 annotation records containing 65,040 example messages. We then explored embedding models and representations for retrieving these stickers. To address the remaining gap between conversational wording and reaction intent, we are developing two local small-language-model workflows: generating a structured query before retrieval and selecting a sticker after retrieval. This draft follows that development process. Pilot observations are available, while final embedding comparisons and end-to-end SLM evaluation remain to be consolidated.
+We built a sticker recommender for Korean chats using DCCON, the meme stickers people make for DCInside. We collected 8,218 images from the site's weekly top 100 packages, then ran five pilots to figure out how to describe each sticker and search for it. A local vision language model annotated 6,504 stickers and wrote ten example replies for each. We tested nine embedding models on 20 Kakao conversations. Some models found a good sticker in 17 of the 20 chats, but even the best scoring model returned more bad suggestions than good ones. That led us to build a set of conversations where context can change the meaning of a reply. On that set, we plan to compare random choice, reply-only search, search with context, and two versions that use a small language model to write a search query or choose a sticker.
 \end{abstract}
 \begin{IEEEkeywords}
-sticker recommendation, conversational context, small language models, synthetic annotations
+sticker recommendation, Korean conversational context, synthetic annotations, embedding retrieval, small language models
 \end{IEEEkeywords}
-\noindent\textbf{Contents:} I. Introduction; II. Datasets; III. Methodology; IV. Evaluation \& Analysis; V. Related Work; VI. Conclusion: Discussion; References.
+
+\noindent\textbf{Contents}\par
+\noindent\hyperref[introduction]{I. Introduction}\par
+\noindent\hyperref[datasets]{II. Datasets}\par
+\noindent\hyperref[methodology]{III. Methodology}\par
+\noindent\hyperref[evaluation-analysis]{IV. Evaluation \& Analysis}\par
+\noindent\hyperref[related-work]{V. Related Work}\par
+\noindent\hyperref[conclusion-discussion]{VI. Conclusion: Discussion}\par
+\noindent\hyperref[references]{References} \enspace
+\hyperref[sticker-annotation-prompt]{Appendices A--F}
+
 \smallskip
-\par\noindent\textbf{Video/audio:} [Pending recording URL.]
-\par\noindent\textbf{Project resources:} [Pending repository and dataset links.]
-\par\noindent\textbf{Working draft:} Final experiment results, figures, references, and the demo recording will be added as they become available.
+\noindent\textbf{Video or audio.} Recording link pending.\par
+\noindent\textbf{Project.}
+\href{https://github.com/yeodakyum/dccon-dataset}{Code, data, and experiment records}.
 
-\section{Introduction}
-\subsection{Motivation and Problem}
-A reply such as ``Wow, impressive'' can be sincere praise after a friend announces a new job, or sarcasm after several turns of boasting. The words alone do not determine the reaction. A suitable sticker has to match what the speaker means in that particular conversation.
+\section{Introduction}\label{introduction}
 
-Our task is to recommend a sticker given a short conversation. Rather than matching only character names or literal image descriptions, we represent stickers through their intended use: the reactions they express, situations where they fit, and example messages. We then test where an SLM should enter the recommendation process.
-\subsection{How the Project Developed}
-We started by collecting the sticker catalog. Small pilots then helped us explore what should be searched: image descriptions, words inside stickers, example replies, or descriptions of the reaction a conversation calls for. We also tried combining signals and introducing an SLM into retrieval. The purpose was to discover useful representations and failure modes before scaling up.
+Consider two conversations. In one, a friend announces that they received a scholarship. In the other, they say their assignment file disappeared shortly before the deadline. A reply such as ``미쳤다 ㅋㅋ''---roughly ``that's insane''---could appear in either conversation. A celebratory sticker might fit the first exchange, while a shocked or sympathetic sticker would be more appropriate for the second.
 
-From those trials, we developed a richer annotation format and used Qwen3.8-Flash-Next to generate a larger synthetic dataset. We then explored multiple embedding models on that data. Finally, we returned to the conversational reasoning problem: even with a searchable catalog, the user's words and the intended reaction may differ. The current local SLM demo investigates that gap.
-\subsection{Questions We Investigate}
-Our questions follow this progression. What information is missing from the original catalog? Do synthetic descriptions and usage examples make stickers easier to retrieve? How do embedding models and document representations change the retrieved candidates? Can an SLM improve the match by interpreting the conversation before retrieval or selecting among candidates afterward?
-
-The SLM is introduced with the aim of improving recommendations; whether it actually does so must be established by the final evaluation. Personalized ranking and image-embedding conditions beyond the earlier exploratory pilots remain future work.
-
-\section{Datasets}
-\subsection{Source Collection}
-The crawler selects the first 100 packages from DCInside's weekly popularity ranking in API order. A package is a sticker set. It saves the complete ranking response and fetch time, requests each package's detail data, and downloads each item returned in the detail list. Original bytes, decoded image properties, animation metadata, and SHA-256 hashes are retained. Requests use a default 0.35-second interval and retry handling.
-
-The existing blog reports 8,245 sticker rows and 8,218 downloaded images from 100 packages in the November 12, 2026 snapshot. The annotation target excludes the 27 failed image downloads. Package IDs preserve set membership, while hashes identify byte-identical images.
-\subsection{From Raw Images to Searchable Meaning}
-The raw catalog tells us where an image belongs, but does not fully explain when someone would send it. A sticker can express praise, frustration, teasing, or sarcasm, sometimes using the same caption. We therefore needed representations that connect an image to possible conversational uses. Before generating annotations at scale, we explored this idea through several smaller pilots, described next.
-
-\subsection{Frozen Annotation Snapshot}
-The November 30 snapshot contains 6,504 successful annotation records and 65,040 synthetic Korean example messages. It includes 3,953 static images and 2,551 animated images, with 6,369 unique image hashes. The snapshot is partial: 105 target items had failed and 1,609 remained queued. These counts describe that frozen export, not current generation progress.
-
-The dataset documentation identifies the generation model as API-reported Qwen3.8-Flash-Next IQ3\_S, with thinking disabled. This annotation model is separate from the Qwen3.5-4B model intended for the local demo. Exact prompts, settings and provenance are retained with the export.
-\subsection{Record Representation}
-Each sticker becomes one text document for embedding. According to the handoff, the selected fields are \texttt{usage} (sender intent, suitable contexts, avoid contexts, and tone), \texttt{reactions}, \texttt{emotions}, \texttt{examples}, \texttt{image\_text}, and \texttt{visual}. The separate \texttt{kote\_emotions} field is omitted because the handoff reports that its labels duplicate those in \texttt{emotions}. Identifiers, file paths, source metadata and generation metadata are excluded from the semantic text but retained for lookup and provenance.
-
-This is a record-level index: the 65,040 example messages are included within their parent records rather than treated as 65,040 separately searchable entries. Its target is 6,504 sticker records, including distinct sticker IDs that may share image bytes.
-\subsection{Annotation Quality and Data Use}
-The annotations are unreviewed experimental material, not evaluation ground truth. A saved assistant-led qualitative audit examined eight rows from an earlier 5,087-row generation snapshot. All eight passed schema validation, but four needed reannotation, three needed edits, and one was broadly usable for exploratory retrieval. This small sample does not estimate accuracy across the full dataset. It does show how an incorrect visual or caption interpretation can propagate into intent labels and examples.
-
-Original stickers remain creator-owned. Dataset access, permitted use and redistribution conditions need to be stated accurately in the final release. Evaluation conversations must also have documented provenance and appropriate privacy handling.
-
-\section{Methodology}
-\subsection{First Pilots: What Should We Search?}
-Our first retrieval experiments used 378 synthetic annotations. We embedded combined image descriptions, caption text and usage tags with multilingual E5, then compared that approach with separately embedded reply examples and usage situations. The example and situation collections each contained 1,890 entries. We also explored SigLIP 2 image retrieval and Qwen3.5-2B query generation.
-
-One example made the representation gap concrete. A message expressing surprise at someone's success retrieved an apologetic sticker first in the initial description search. When the query was manually rewritten as a reaction of admiration and celebration, a praising sticker became the top result. This suggested that the intended reaction can be a better search query than the surface wording. It was a motivating observation, not a measured overall improvement.
-
-Context-sensitive examples also exposed limitations. With the same final reply after file recovery or a friend's repeated lateness, context-aware routes produced different rankings. But the SLM sometimes reduced the reply to laughter, omitted its intent, or repeated instructions. A changed ranking alone did not establish a better recommendation.
-\subsection{Expanding the Pilots}
-Pilot 2 explored image-grounded annotations on 32 and then 320 stickers, using equal numbers of static images and GIFs. It compared direct text retrieval, SLM-generated queries, and SLM selection from retrieved candidates. Pilot 3 brought the search routes into one interface so that their inputs, candidates and results could be inspected together.
-
-Pilots 4 and 5 examined richer usage examples and combinations of signals. We tried 30 example messages per sticker, example-similarity aggregation, emotion matching, caption similarity, reaction intent and visual descriptions. Pilot 5 exposed weights and cutoffs, weighted reciprocal-rank fusion, and example clustering so we could inspect how each choice changed the ranking. These were exploratory tools; their initial weights were not learned or validated as optimal.
-
-Together, the pilots helped shape the larger dataset: keep observable image information separate from inferred usage, retain multiple examples per sticker, and preserve generation provenance. They also showed why we needed a more systematic embedding comparison rather than relying on a few appealing examples.
-\subsection{Scaling Synthetic Annotation with Qwen3.8-Flash-Next}
-We next generated the larger annotation snapshot described in Section II. Each sticker received structured visual and usage information plus ten synthetic Korean example messages. The frozen export contains 6,504 records and 65,040 examples, generated with the API-reported Qwen3.8-Flash-Next IQ3\_S model with thinking disabled.
-
-This stage expanded the searchable material beyond the earlier 32-, 320-, and 378-sticker pilots. It did not turn model-generated annotations into verified labels. The saved audit found semantic errors even in structurally valid records, so annotation quality remains part of the interpretation of all later retrieval results.
-\subsection{Comparing Embedding Models and Representations}
-After constructing the synthetic dataset, we explored which embedding models could retrieve its stickers. The stage-one documentation reports a November 30 run with nine models: KURE-v1, Korean Snowflake Arctic Embed, Kanana-2-1.3B, BGE-M3, multilingual E5-large, Harrier-0.6B, Qwen3-Embedding-0.6B, Qwen3-Embedding-4B, and KURE-v2. EmbeddingGemma was configured but omitted from that run because its gated weights had not been downloaded. KURE-v2 uses a separate late-interaction route.
-
-The stage-one pipeline defines two document representations. The first embeds each distinct example message separately and scores a sticker by its best-matching example. The second builds one reaction document per sticker from intent, suitable contexts, tone and emotion labels. Model-specific prefixes and pooling are configured separately. The documentation specifies normalized float16 vectors for the dense-vector pipeline and notes that timing was recorded on a shared GPU.
-
-Earlier saved E5 A/B rankings also show that model choice changes retrieved candidates, but rankings without relevance judgments do not identify a winner. The full stage-one quality results are not available in this checkout. The final version will add the actual comparison table, evaluation queries, relevance procedure and interpretation. BGE-M3 is the working model for the current demo; we do not yet claim that it won the comparison.
-\subsection{Why Add an SLM?}
-Embedding search makes the catalog searchable, but conversational relevance is not identical to textual similarity. A conversation can mention a failure while calling for comfort, or contain praise-like words used sarcastically. We therefore use an SLM to interpret the exchange or assess the retrieved options. This extends ideas tried in the pilots into a larger-catalog demo.
-
-The local demo compares two placements of the same SLM around a shared BGE-M3 index. Unlike the earlier stage-one example and reaction indexes, this demo uses one document containing the selected annotation fields for each sticker. The following subsections describe the two workflows.
-
-\subsection{Shared Catalog and Local Models}
-Both workflows search the same BGE-M3 record index and use the same Qwen3.5-4B SLM. The current design uses the Q4\_K\_M GGUF build served by \texttt{llama-server}, with a context setting of 8,192 tokens, two parallel slots, and reasoning requested off. Structured output and reasoning behavior still require a real-model check.
-
-The demo targets one record per annotated sticker. Both sticker documents and runtime queries are intended to be embedded on this Mac.
-\subsection{Workflow 1: Generate a Record, Then Retrieve}
-In \texttt{features} mode, the SLM receives the conversation and writes a structured record describing an imagined sticker that would fit the exchange. The record follows the catalog annotation structure. The system serializes the selected fields, embeds that text, searches the shared index, and recommends the first-ranked sticker.
-
-The generated record is a search request, not an observation of an actual image. This distinction matters for fields such as visual appearance, caption text, and emotion evidence: the text-only model can invent plausible details that need not occur in the catalog. Such details may help specify a reaction, but they may also steer retrieval toward irrelevant visual content. Their effect remains an experimental question.
-\subsection{Workflow 2: Retrieve, Then Select}
-In \texttt{pick} mode, the conversation text itself becomes the embedding query. Retrieval returns ten candidate stickers, and the SLM chooses one of those candidates. The final recommendation is therefore constrained by the initial candidate set. If none of the ten candidates fits the conversation, selection cannot recover a suitable sticker outside that set.
-
-We will record the candidate fields exposed to the SLM, candidate ordering, output validation and selection failures in the final experiment settings.
-\subsection{What the Comparison Measures}
-The workflows change both the retrieval query and the role of the SLM. A difference between their final recommendations cannot by itself be attributed only to query generation or only to candidate selection. We therefore plan to inspect the generated record, the retrieved candidates, and the final choice separately.
-
-Two simpler controls would help: direct conversation retrieval without SLM selection, and retrieval using the generated record with no additional processing, which is already the output of \texttt{features}. If time permits, selecting from candidates retrieved by the generated record would further separate retrieval quality from selection quality. These additional conditions are proposals, not completed experiments.
-\subsection{Open Field Choices}
-The current representation includes avoid-context text. Embedding similarity may bring a query close to a record because it describes a situation in which that sticker should not be used. Visual fields and associated evidence also risk adding invented specificity to generated queries. We will inspect initial examples before deciding whether to remove these fields. Any change must be applied consistently to catalog and query serialization, followed by rebuilding the index and recording the configuration.
-
-\section{Evaluation \& Analysis}
-\subsection{What the Pilots Establish}
-The pilots provide small-scale observations about representation and context. They show that different query forms and scoring rules can change rankings, and that SLM outputs can both clarify and distort reaction intent. They do not establish dataset-wide superiority, real-user satisfaction, or an optimal combination of fields.
-\subsection{Embedding Comparison}
-The final embedding results table will report the models actually evaluated, the document representation, candidate pool, evaluation sample size, relevance labels and retrieval metrics. Encoding completion and runtime measurements will be reported separately from recommendation quality. Results from a shared server GPU will also be kept separate from local demo latency.
-\subsection{SLM Demo Evaluation}
-The two workflows will be checked with the real model before recommendation evaluation. We will verify structured output, candidate-selection validity and failure handling. The next step is to inspect whether interpreting context before or after retrieval improves the recommendation over direct conversation retrieval.
-
-\subsection{Development Conversations}
-We will use nine invented conversations to inspect generated records and refine prompts. Checks include copying from prompt examples, use of earlier turns, and latency. A paired case will keep the same final praise-like message while changing earlier context from good news to repeated boasting. We want to see whether the inferred reaction changes appropriately, rather than assuming that it will.
-
-Because these conversations guide prompt revisions, they are development examples. Their outcomes should not be reported as held-out test performance. A separate test set and rating procedure remain to be defined.
-\subsection{Candidate Quality and Selection}
-For \texttt{pick}, we will first inspect whether the retrieved top ten contain any usable sticker. We will then inspect whether the SLM chooses a usable option when one is available. Separating candidate availability from selection success will help explain failures that a final top-one score would hide. The relevance rubric, raters and number of evaluation conversations are still undecided.
-\subsection{Results Pending}
-\begin{table}[t]
-\caption{Planned workflow comparison. Dashes mean not measured.}
-\label{tab:results}
+\begin{figure}[t]
 \centering
-\begin{tabular}{lcc}
+\includegraphics[width=\linewidth]{../blog/en/same_message.png}
+\caption{Two constructed conversations with the same reply and different intended reactions.}
+\end{figure}
+
+The previous message tells us how to read the reply. In the scholarship chat, ``미쳤다 ㅋㅋ'' is a way to celebrate with a friend. In the lost-file chat, it can show shock or sympathy.
+
+Text search based on tags works when artists label individual stickers with useful descriptions of their reactions. DCCON's public listings give us package-level tags and sticker titles, but they do not consistently tell us how each image is meant to be used. A caption or a smile can still leave us guessing whether the sticker is sincere or sarcastic. We therefore needed to describe the stickers ourselves before we could search them by reaction.
+
+Our goal is to recommend a sticker that fits a message within its conversation. The input is the other person's message together with the reply the user intends to send. The output is a sticker from a fixed catalog. Several stickers may be suitable, and a recommendation can be topically related while still expressing the wrong reaction.
+
+We started by downloading the stickers and running small pilots to see what made them easier to search. We used a local vision language model to write the annotations, compared nine embedding models, and rated the results by hand. The results helped us design a final comparison that tests how much context and a small language model can help.
+
+The project asks four main questions:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  How should we describe meme stickers so we can find one that fits a conversation?
+\item
+  What useful information and errors emerge from synthetic annotation?
+\item
+  How well do different embedding models retrieve suitable stickers?
+\item
+  Can an SLM improve recommendations by interpreting the conversation before retrieval or selecting among retrieved candidates?
+\end{enumerate}
+
+\section{Datasets}\label{datasets}
+
+\subsection{Collecting the Original Sticker Catalog}\label{collecting-the-original-sticker-catalog}
+
+We wrote a \href{https://github.com/yeodakyum/dccon-dataset/blob/main/crawler/crawl_dccon.py}{Python crawler} that reads DCInside's weekly DCCON ranking API, takes the top 100 packages, and fetches the full sticker list for each package. It then downloads each listed image from DCInside's image server.
+
+For each package, we saved its title, description, creator name, and tags when available. For each sticker, we saved the original image and a record with its title, package ID, source URL, and image properties. We used Pillow to identify the image format and record GIF frame timings, and SHA-256 hashes to find identical files.
+
+The \href{https://github.com/yeodakyum/dccon-dataset/blob/main/docs/PUBLIC_DATASET_ACCESS.md}{November 12, 2026 snapshot} contains the following:
+
+\begin{table}[t]
+\caption{Original DCInside catalog}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lc@{}}
 \toprule
-Measure & \texttt{features} & \texttt{pick}\\
+Property & Count \\
 \midrule
-Valid model output rate & -- & --\\
-Suitable final recommendation rate & -- & --\\
-End-to-end median latency & -- & --\\
-End-to-end 95th-percentile latency & -- & --\\
-Suitable candidate in top ten & -- & --\\
+Packages & 100 \\
+Sticker records & 8,245 \\
+Successful image downloads & 8,218 \\
+Failed image downloads & 27 \\
+Unique image hashes among successful downloads & 8,052 \\
 \bottomrule
 \end{tabular}
 \end{table}
-No recommendation results are available for this draft. Latency has not yet been measured for the final configuration. We will record model-only and end-to-end latency separately, with hardware, warm-up policy, sample counts and generation settings.
 
-Recall@5 and MRR from the earlier project plan require relevance labels and ranked outputs defined for each condition. The current interface returns one final choice per workflow. We will not report those ranking metrics until the evaluated ranking and relevance set are specified.
-\subsection{Demo Presentation}
-The final blog will show a conversation, the generated retrieval record, the retrieved candidates and both final stickers. A paired example with the same last message and different earlier turns will make the role of context visible. We will include unsuccessful cases as well as successful ones, alongside measured response times.
+The downloaded catalog provided the source material, but its metadata was insufficient for conversational recommendation. Package names and individual sticker titles often identify a collection or act as internal labels. They do not consistently explain what a sticker means or when someone would send it.
 
-\subsection{Limitations}
-The catalog is a popularity-ranked snapshot and is not representative of all Korean stickers. Synthetic annotations contain errors and repeated meanings; duplicate images may also inflate apparent diversity. The development conversations are invented, and real-user usefulness has not been measured. GIF interpretation depends on the annotation input policy and may miss motion. Finally, local inference avoids paid runtime calls but still has hardware, memory and latency costs.
+\subsection{Turning the Images into Searchable Text}\label{turning-the-images-into-searchable-text}
 
-\section{Related Work}
-\subsection{Sticker and GIF Recommendation}
-The earlier blog identified sticker-reply retrieval, synthetic sticker dialogue, and VLM-based sticker description as the closest research directions. The final review will focus on SRS, StickerConv, PerSRV and PEPE, explaining how their inputs, representations and evaluation differ from this demo. Bibliographic details and specific claims still need checking before submission.
-\subsection{Tools and Documentation}
-The current project uses a Python crawler, Pillow for image inspection, and JSONL for metadata and annotations. The demo handoff specifies BGE-M3, Qwen3.5-4B in GGUF format, \texttt{llama-server}, a Python chat server, and a browser interface. Exact software versions, model revisions, prompts and inference settings will be added from the working run. Planned libraries and models from the older blog will not be listed as used without implementation evidence.
+We used a vision model to describe what each sticker shows and suggest what someone might mean by sending it. This gave us a way to search the image collection using Korean chat text.
 
-\section{Conclusion: Discussion}
-The project developed from a raw sticker catalog into a sequence of increasingly structured retrieval experiments. Early pilots explored descriptions, examples, image features, emotion signals and context. Those trials informed the larger Qwen3.8-Flash-Next synthetic annotation dataset, which then supported embedding-model experiments. The current SLM demo builds on that work by interpreting the conversation before retrieval or choosing among candidates afterward.
+Each sticker's record links back to the original image and holds its visible caption, visual description, likely reactions, usage contexts, and example messages. The retrieval system can embed these text fields and return the corresponding image.
 
-The main lesson so far is that a sticker needs to be represented by how it can be used, while the query needs to capture the reaction intended in the conversation. Our pilot observations motivate this approach, but the final results must determine how reliably it works. We will complete the embedding comparison and SLM evaluation before drawing conclusions about quality improvements. Annotation errors, ambiguous relevance and limited user evaluation remain central limitations.
+We wanted those documents to describe more than appearance. A description such as ``a character holding out its arms'' identifies visible content, while ``comforting a friend'' describes a possible conversational use. An example message such as ``I'll be here for you'' connects that use to the kind of language someone might actually send. Keeping these fields separate allowed us to investigate which representation worked better for retrieval.
 
-\section*{References}
-\noindent [Pending: verified, numbered IEEE references with citations in the body.]
-% Finalization: add real resource/recording links; resolve status notes; replace
-% result placeholders; verify references; compile and inspect every page.
-% The assignment requires at least four double-column pages. Check the final
-% rendered PDF; source length alone does not establish compliance.
+The pilots helped us develop this distinction. Searches based on descriptions or similar words sometimes returned stickers expressing the wrong reaction. Emotion matching also proved insufficient: expressing one's own sadness and comforting another person can involve similar emotional vocabulary while requiring different stickers. These observations motivated explicit sender intent, suitable and unsuitable contexts, tone, and sender-perspective examples.
+
+Annotation also moved image interpretation into an offline preparation stage. Once generated, the textual records could be cached and reused across embedding models and conversations. Runtime retrieval could search these records without asking a vision model to inspect the entire catalog for every query. The original images remained linked to the records for display and evaluation.
+
+We did not use these annotations to train the embedding models. We encoded them as searchable documents using pretrained models. The synthetic messages describe possible uses of each sticker; they are not observed conversation--sticker pairs or evaluation ground truth.
+
+This approach introduces its own dependency: retrieval can only use the meaning preserved in the annotation. An OCR error, incorrect visual interpretation, or unsupported usage assumption can propagate into the generated examples and influence later recommendations. We therefore retained the original images, generation provenance, and uncertainty fields, and evaluated recommendations against the images themselves.
+
+The annotation prompt, preprocessing procedure, and generation settings are provided in Appendices A and B.
+
+\subsection{Exploratory Pilots}\label{exploratory-pilots}
+
+The pilots were used to develop the dataset and experiment design. They involved different sticker subsets and retrieval procedures, so their individual results should be read as exploratory observations.
+
+\begin{table}[t]
+\caption{Exploratory pilots}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.08\linewidth}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Pilot & Data & Main investigation \\
+\midrule
+1 & 378 annotated stickers & Descriptions, examples, situations, conversational context, image retrieval, and generated queries \\
+2 & 32-image trial, expanded to 320 stickers & Image-grounded annotations, direct retrieval, query generation, and candidate selection \\
+3 & 320 stickers with 9,600 example messages & Example-based retrieval, encoder comparison, and emotion signals \\
+4 & 32 individually inspected stickers with 960 examples & Example diversity, aggregation, and similarity cutoffs \\
+5 & 320 stickers with several annotation fields & Weighted signals, rank fusion, and example clustering \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\smallskip\noindent\textbf{Pilot 1: deciding what to search.}\par\nopagebreak[4]
+
+We initially used multilingual E5-small to embed image descriptions, caption text, and usage tags. We then indexed individual example replies and usage situations separately. Each of those collections contained 1,890 entries.
+
+We also explored SigLIP 2 image retrieval, adding preceding conversation text to queries, and generating reaction or visual descriptions with a local Qwen3.5-2B model. The interface displayed the text responsible for a match, making it possible to inspect why different routes returned different stickers.
+
+One case illustrated the representation problem. A message expressing surprise at someone's success retrieved an apologetic sticker first. When the query was manually rewritten as admiration and congratulations, a praising sticker became the top result. This suggested that a description of the intended reaction could be a useful search input.
+
+\smallskip\noindent\textbf{Pilot 2: grounding annotations in images.}\par\nopagebreak[4]
+
+We next generated annotations from the original images, beginning with 32 stickers and expanding to 320 across 100 packages. The larger subset contained 160 static images and 160 GIFs.
+
+The annotation separated visible text, visual description, reaction intent, supporting evidence, and uncertainty. GIFs were represented by five frames sampled across playback time. This gave the model access to changes that a first-frame preview could miss.
+
+Using the same annotation index, we compared direct conversation retrieval, SLM-generated queries, and SLM selection from the ten retrieved candidates. These trials exposed both useful behavior and substantial errors. In a comfort example, a generated query retrieved a hugging sticker that direct retrieval had missed. Candidate selection could nevertheless choose an inappropriate sticker, and the model sometimes selected something even when the input was an informational announcement.
+
+A separate 24-query comparison tested multilingual E5-small against a Korean-tuned version. The rankings changed, but the outcomes on slang and contextual examples were mixed.
+
+\smallskip\noindent\textbf{Pilot 3: examples and emotion signals.}\par\nopagebreak[4]
+
+We brought the earlier routes into one interface and generated 30 Korean example messages for each of 320 stickers, producing 9,600 examples. We compared E5-small and KURE-v3 and explored aggregating example similarities.
+
+An additional route used a KOTE emotion classifier on the input and rewarded overlap with sticker emotion tags. This made emotion contributions visible, but also exposed a limitation: two messages can share an emotion while requiring different reactions. Expressing one's own sadness and comforting another person are different conversational acts.
+
+\smallskip\noindent\textbf{Pilot 4: repetition and cutoffs.}\par\nopagebreak[4]
+
+For 16 static stickers and 16 GIFs inspected individually, we prepared 960 example messages. The interface displayed all 32 sticker ranks, each sticker's closest example, and the number of examples contributing to its score.
+
+Similarity cutoffs behaved differently across encoders. In one recorded trial, a cutoff of 0.85 counted 53 example matches with E5 and none with KURE-v3. This showed why raw similarity thresholds should be interpreted within the encoder that produced them.
+
+A separate attempt to generate 30 examples per sticker with a vision model stopped after two saved checkpoints because of validation problems, including repeated examples.
+
+\smallskip\noindent\textbf{Pilot 5: combining signals.}\par\nopagebreak[4]
+
+We combined example similarity, emotion overlap, image text, reaction intent, and visual description. The interface exposed weighted sums, weighted reciprocal-rank fusion, per-signal cutoffs, and clustering of similar examples.
+
+These tools helped explain how particular signals affected a ranking. They did not establish optimal weights. For example, an emotion match could raise a sticker whose specific situation was inappropriate for the reply.
+
+Together, the pilots motivated a dataset that preserved several kinds of information independently, made sender intent explicit, and recorded uncertainty and generation provenance.
+
+\subsection{Annotation Schema}\label{annotation-schema}
+
+The final annotation format contains the following fields:
+
+\begin{table}[t]
+\caption{Annotation fields}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Field & Purpose \\
+\midrule
+image\_text & Text visibly present in the image \\
+visual & Observable appearance and sampled animation changes \\
+reactions & Reaction intents and supporting evidence \\
+emotions & Optional emotion labels with evidence \\
+usage & Sender intent, suitable contexts, unsuitable contexts, and tone \\
+examples & Ten synthetic messages from the sticker sender’s perspective \\
+uncertain & Ambiguous observations or interpretations \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The distinction between observation and interpretation was important. A visible caption or object belongs to the image evidence. Sarcasm, affection, or frustration is an interpretation that should be supported by that evidence.
+
+We also made the sender's perspective explicit. A comforting sticker should receive examples that convey comfort, rather than examples describing the recipient's distress.
+
+The final prompt allowed zero to three emotion labels instead of forcing every sticker to receive three. Labels were selected by the vision model from a 43-label KOTE vocabulary. They were not KOTE classifier probabilities.
+
+We reduced the production example count from 30 to ten and added instructions and checks against repetition. This was a generation-design decision; we did not establish that ten examples outperform thirty.
+
+\subsection{Generating the Annotations Locally}\label{generating-the-annotations-locally}
+
+We ran SC117's abliterated IQ3\_S build of Qwen3.8-Flash-Next. DCCONs often rely on rough slang, teasing, and strong reactions, so we chose this build in the hope that it would write examples closer to how people actually talk online \cite{sc117}.
+
+We used Strata to run the quantized vision model on our desktop and give our Python scripts a local API for sending images and saving the responses.
+
+The generation machine used an AMD Ryzen 9 5950X, approximately 64 GB of RAM, and an NVIDIA RTX 3090 with 24 GB of VRAM. Static images were converted into RGB PNG inputs with transparency composited onto white. Animated inputs were five-frame strips sampled at 0\%, 25\%, 50\%, 75\%, and 100\% of playback time.
+
+Before scaling, we ran small schema trials and revised the prompt based on observed errors. Separate high- and low-thinking tests examined three images. Additional reasoning did not resolve every recognition error: RAM modules continued to be interpreted as banknotes, which then led to money-related usage examples. We subsequently continued the main generation with thinking disabled.
+
+The production procedure used sequential requests, temperature zero, and a 3,000-token output limit. Validation checked JSON structure, permitted emotion labels, field counts, the required ten examples, and certain forms of repetition. Failed outputs could be retried, with original responses and errors retained.
+
+The main annotation runs took about 33 hours and 24 minutes of recorded worker time across multiple sessions. About 63 hours elapsed from the start of the first run to the last saved result, including pauses and restarts. The median time per successful image was 14 seconds, including preparation and retries. \href{https://github.com/yeodakyum/dccon-dataset/blob/main/datasets/strata-2026-11-30/run-report.md\#how-long-did-it-take}{Generation run report}
+
+We planned to annotate all 8,218 downloaded images, but the computer running the model failed before the batch finished. We used the 6,504 completed records as the catalog for the retrieval experiments.
+
+\begin{table}[t]
+\caption{Generated annotation catalog}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Property & Count \\
+\midrule
+Annotated sticker records & 6,504 \\
+Static records & 3,953 \\
+Animated records & 2,551 \\
+Unique image hashes & 6,369 \\
+Synthetic example-message occurrences & 65,040 \\
+Distinct example strings & 46,999 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The \href{https://github.com/yeodakyum/dccon-dataset/tree/main/datasets/strata-2026-11-30}{published annotation snapshot} contains the original prompts, settings, and provenance. The records passed format checks. We discuss examples of incorrect captions, visual descriptions, and suggested uses in Section IV.B.
+
+\subsection{Conversation Data}\label{conversation-data}
+
+Evaluation conversations came from the KakaoChatData repository \cite{kakao}. The pinned source contains 73,384 message--reply pairs. Our scripts treat req as the other person's message and res as the user's reply.
+
+We first used a small random sample for model selection. We later screened the source for cases where the preceding message changes the interpretation of the reply. These two conversation sets serve different purposes: the first supports development, while the second targets the central context question.
+
+\section{Methodology}\label{methodology}
+
+\subsection{Embedding Models and Representations}\label{embedding-models-and-representations}
+
+We compared nine embedding models:
+
+\begin{itemize}
+\item
+  KURE-v1.
+\item
+  Korean Snowflake Arctic Embed.
+\item
+  Kanana-2-1.3B.
+\item
+  BGE-M3.
+\item
+  Multilingual E5-large.
+\item
+  Harrier-0.6B.
+\item
+  Qwen3-Embedding-0.6B.
+\item
+  Qwen3-Embedding-4B.
+\item
+  KURE-v2.
+\end{itemize}
+
+The models were used without task-specific fine-tuning. Eight followed a single-vector retrieval route, while KURE-v2 used token-level late interaction.
+
+We prepared two document representations. The example representation indexed each distinct synthetic message separately and assigned a sticker the score of its best-matching example. The reaction representation created one document per sticker from sender intent, suitable contexts, tone, and emotion labels.
+
+Model-specific prefixes and pooling were preserved. The pipeline used a 512-token limit and stored float16 vectors. Dense retrieval used normalized vectors and inner-product scoring.
+
+The initial search conditions were:
+
+\begin{table}[t]
+\caption{Development retrieval conditions}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Condition & Query & Document \\
+\midrule
+A & Reply only & Examples \\
+B & Preceding message and reply & Examples \\
+C & Preceding message and reply & Reaction document \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We also included BM25 using reply text against the examples grouped under each sticker.
+
+\subsection{Development Sample and Human Evaluation}\label{development-sample-and-human-evaluation}
+
+The initial sample contained 20 conversation pairs selected with seed 1113. Eligible replies contained between two and 40 characters and did not include the slash delimiter used in some source rows.
+
+Each system returned five stickers from the full annotated catalog. The completed main evaluation covered condition B for all nine embedding models and the reply-only BM25 baseline.
+
+A local blind evaluator displayed the conversation and original sticker images. Model identities, similarity scores, generated descriptions, and synthetic examples were hidden during rating. GIFs could be played before judgment.
+
+The rubric was:
+
+\begin{itemize}
+\item
+  Good (+1): naturally fits the reply in context.
+\item
+  Neutral (0): neither clearly fitting nor clearly wrong.
+\item
+  Bad (−1): awkward, conflicting, or inappropriate.
+\end{itemize}
+
+The same conversation and byte-identical image reused one rating for the same evaluator. Each retrieved position still contributed to its system's score.
+
+The primary score was:
+
+\[
+\text{Mean rating}=\frac{\text{Good}-\text{Bad}}{\text{Rated sticker positions}}.
+\]
+
+We also reported Bad rate and Success@5, the fraction of fully rated conversations with at least one Good result among five. This is distinct from Recall@5 because we did not label every relevant sticker in the catalog.
+
+The completed comparison contains 1,000 rated positions from one evaluator. Since these conversations were used to select models, they form a development set.
+
+\subsection{Selecting Context-Sensitive Conversations}\label{selecting-context-sensitive-conversations}
+
+A random sample can contain many replies whose meaning is already clear. Such examples provide limited evidence about whether a system benefits from context.
+
+We therefore screened eligible Kakao pairs through two stages. First, a judge interpreted the reply alone. Second, it interpreted the reply with the preceding message and assessed whether the appropriate reaction changed.
+
+The labels were:
+
+\begin{itemize}
+\item
+  Strong: the reply-only interpretation would lead to an unsuitable reaction in context.
+\item
+  Weak: context clarifies an ambiguous reaction or changes its tone or intensity.
+\item
+  Same: context does not materially change the appropriate reaction.
+\item
+  None: the judge finds no suitable sticker use in the exchange.
+\end{itemize}
+
+The final screening run used the recorded Claude Haiku 5.5 model with reasoning effort set to none. Potential retained cases received repeated judgments, with the stored majority determining the final label.
+
+\begin{table}[t]
+\caption{Context-shift screening}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xr@{}}
+\toprule
+Label & Pairs \\
+\midrule
+Strong & 753 \\
+Weak & 6,885 \\
+Same & 38,840 \\
+None & 14,266 \\
+Total screened & 60,744 \\
+Retained: Strong + Weak & 7,638 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The retained pool represents 12.57\% of screened pairs. It compares the interpretation of a reply without and with context. It does not generally contain deliberately constructed pairs where an identical reply is placed under two alternative preceding messages.
+
+These labels remain model judgments. Inspection found questionable retained cases, including unsupported interpretations and disconnected message--reply pairs. The pool therefore requires review when fixing the final evaluation subset.
+
+\subsection{Final Five-Condition Comparison}\label{final-five-condition-comparison}
+
+The final experiment is designed to compare five recommendation strategies on the same context-sensitive conversations.
+
+\begin{table}[t]
+\caption{Planned five-condition comparison}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Method & Procedure and final output \\
+\midrule
+Random & Sample from the fixed catalog using a recorded seed. One sampled sticker. \\
+Reply-only embedding & Embed the reply and retrieve against sticker example texts. Highest-ranked sticker. \\
+Context-aware embedding & Embed the preceding message and reply against the same index. Highest-ranked sticker. \\
+Generated query + embedding & Use an SLM to generate reaction/context text, then retrieve. Highest-ranked sticker. \\
+Generated query + embedding + SLM selection & Reuse the generated query and retrieved candidates, then ask the SLM to choose. One selected candidate. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Here, sticker example texts are the synthetic usage messages attached to each sticker. The evaluation reply is the message from the Kakao conversation.
+
+The comparisons address successive questions. Random selection establishes a basic reference. Reply-only retrieval tests semantic matching. Adding context tests whether the preceding message helps. Generated queries test explicit interpretation of the intended reaction. The final selection stage tests whether the SLM can improve the choice among retrieved candidates.
+
+For the last two methods, the generated query and top-ten candidate list will be shared. One method returns the retrieval top one; the other lets the SLM choose from those candidates. This keeps query generation fixed when evaluating selection.
+
+The local prototype uses BGE-M3 and Qwen3.5-4B. It currently supports a richer record index as well as generated-record retrieval. The controlled final comparison is specified with a common index across embedding conditions so that query construction and candidate selection can be interpreted separately. A richer record representation, if evaluated, will be identified as an additional condition.
+
+The fifth method extends the prototype by applying selection to candidates retrieved from the generated query.
+
+\subsection{Model-Based and Human Evaluation}\label{model-based-and-human-evaluation}
+
+The final comparison will use both an LLM judge and human ratings.
+
+The model-based judge will receive the original conversation and recommended sticker, using image input or a documented GIF frame policy. It will use the same Good/Neutral/Bad rubric. Method identity, retrieval scores, screening labels, and screening rationales will be hidden.
+
+Judging the original image is important because the generated annotation may itself be wrong. Evaluating only that annotation could reward a recommendation for reproducing an earlier error.
+
+Human evaluation will cover all five methods on the same preselected subset of strong and weak examples. Results will be shuffled and system identities hidden. Human and model-based judgments will be reported separately, together with their agreement.
+
+The primary comparison uses one final recommendation per method. Measures will include Good rate, Bad rate, mean signed rating, output failures, and end-to-end latency. Strong and weak cases will be reported separately.
+
+For the selection method, we will also inspect whether a suitable sticker existed in the retrieved top ten. This separates retrieval failures from failures to choose a suitable available candidate.
+
+\section{Evaluation \& Analysis}\label{evaluation-analysis}
+
+\subsection{What the Pilots Revealed}\label{what-the-pilots-revealed}
+
+The pilots repeatedly exposed a gap between textual similarity and conversational suitability.
+
+A description search could retrieve an apology for a message expressing admiration. Example search could match similar phrases used in different situations. Emotion overlap could promote a sticker whose specific meaning did not fit the exchange.
+
+Generated queries sometimes helped by describing the required reaction explicitly. They also introduced errors, including omitted intent, speaker confusion, invented visual details, and repetition of prompt examples.
+
+Candidate selection had a different limitation. It could only choose among retrieved candidates, and it sometimes chose an inappropriate sticker even when the prompt allowed no selection.
+
+\subsection{Annotation Quality}\label{annotation-quality}
+
+A saved assistant-led visual audit examined eight successful records from an earlier generation snapshot. All eight passed structural validation. One was considered broadly usable for exploratory retrieval, three required edits, and four required reannotation.
+
+The sample is too small to estimate dataset-wide accuracy, and it was not a human expert evaluation. Its value lies in the concrete error patterns:
+
+\begin{itemize}
+\item
+  Stylized or cropped text was transcribed incorrectly.
+\item
+  Objects and actions were misidentified.
+\item
+  Animation changes were invented from sparse frames.
+\item
+  Emotion labels exceeded the visible evidence.
+\item
+  Synthetic examples repeated one meaning or inherited an incorrect interpretation.
+\end{itemize}
+
+One mistaken observation could propagate through the entire record. If an object was interpreted as money, the reaction labels, suitable contexts, and ten examples could all become money-related. A valid JSON record could therefore encode a coherent but incorrect interpretation.
+
+\subsection{Initial Embedding Results}\label{initial-embedding-results}
+
+The \href{https://github.com/yeodakyum/dccon-dataset/blob/main/experiments/results/human-eval/queries-20/top3-selection.json}{saved development leaderboard} contains the following results. Each row contains 100 rated positions across 20 conversations.
+
+\begin{table*}[t]
+\caption{Development ratings for context-plus-reply embedding and reply-only BM25}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System & Good & Neutral & Bad & Mean rating & Success@5 \\
+\midrule
+Qwen3-Embedding-0.6B & 29 & 19 & 52 & $-0.23$ & 75\% \\
+Multilingual E5-large & 29 & 17 & 54 & $-0.25$ & 85\% \\
+BGE-M3 & 25 & 18 & 57 & $-0.32$ & 85\% \\
+Kanana-2-1.3B & 24 & 18 & 58 & $-0.34$ & 70\% \\
+Qwen3-Embedding-4B & 21 & 21 & 58 & $-0.37$ & 55\% \\
+Korean Snowflake Arctic Embed & 22 & 15 & 63 & $-0.41$ & 75\% \\
+BM25 & 21 & 16 & 63 & $-0.42$ & 70\% \\
+KURE-v1 & 20 & 13 & 67 & $-0.47$ & 75\% \\
+Harrier-0.6B & 16 & 20 & 64 & $-0.48$ & 55\% \\
+KURE-v2 & 19 & 9 & 72 & $-0.53$ & 60\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/development-ratings.png}
+\caption{Development ratings for 100 retrieved sticker positions per system across 20 conversations.}
+\end{figure}
+
+All embedding rows use context-plus-reply queries against examples. BM25 uses reply-only input, so its comparison with the embedding systems changes both the retrieval method and the query input.
+
+Qwen3-Embedding-0.6B, multilingual E5-large, and BGE-M3 were selected by mean rating. This ordering applies to the development sample and rubric; it does not establish a general ranking of the models.
+
+The most useful observation is the difference between candidate availability and list quality. E5-large and BGE-M3 each returned at least one Good result for 17 of 20 conversations. Nevertheless, 54\% and 57\% of their individual recommendations were Bad.
+
+A system can therefore find something usable while still presenting a poor recommendation list. This motivated examining both query interpretation and final candidate selection.
+
+The smaller Qwen embedder also outperformed the larger Qwen embedder in this sample. Model size alone did not determine suitability. The close scores among the leading systems should be interpreted cautiously given the sample size and single evaluator.
+
+Ratings for the other retrieval conditions remain incomplete, so the development results do not yet establish whether adding context or changing document representation improves quality.
+
+\subsection{Final Experiment}\label{final-experiment}
+
+The five-condition study is planned, and its results are pending.
+
+\begin{table*}[t]
+\caption{Final comparison results pending}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.4\linewidth}cccc@{}}
+\toprule
+Method & Good rate & Bad rate & Mean rating & End-to-end latency \\
+\midrule
+Random & --- & --- & --- & --- \\
+Reply-only embedding & --- & --- & --- & --- \\
+Context-aware embedding & --- & --- & --- & --- \\
+Generated query + embedding & --- & --- & --- & --- \\
+Generated query + embedding + SLM selection & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The dashes indicate unmeasured results. The completed comparison will determine whether contextual input, generated queries, or selection improves final recommendations on the context-sensitive sample once it has been reviewed and fixed.
+
+\subsection{Limitations}\label{limitations}
+
+We tested DCCON stickers in conversations drawn from a different setting. KakaoChatData selected replies by women in their twenties from one-to-one chats. DCInside's 2026 audience report gives a site-wide split of 55\% men and 45\% women, with the balance varying by forum. The chats and sticker catalog may differ in slang, tone, and references. The site-wide figures do not identify the people who made or used the specific stickers we collected \cite{kakao,dcinside}.
+
+The annotations are synthetic and contain semantic errors. Repeated messages and duplicate image records also mean that record counts overstate the amount of independent semantic content.
+
+One person rated the results for 20 chats. We used those ratings to spot common mistakes and pick three models for the next round.
+
+The context-sensitive pool is also model-screened. A strong label does not prove that a human reader would agree that the intended reaction changed.
+
+Finally, generated queries and model-based judges may share difficulties with the original annotation model. Human review remains necessary when evaluating community-specific or nonliteral meanings.
+
+\section{Related Work}\label{related-work}
+
+Gao et al.~introduced the Sticker Response Selector, which models candidate sticker images together with multi-turn dialogue context. Their work establishes conversational sticker selection as a task requiring both visual and dialogue understanding. Our project explores a different development route using synthetic textual representations and pretrained retrieval models \cite{srs}.
+
+Wang and Jurgens studied GIF replies using a large collection of text--GIF conversation turns and the PEPE model. Their work connects visual replies with conversational use and evaluates how those replies are received. Our project similarly treats conversational appropriateness as an evaluation target, using Korean community stickers and a smaller experimental catalog \cite{pepe}.
+
+STICKERCONV uses collaborative agents to construct multimodal empathetic dialogues and introduces a framework for generating text-and-sticker responses. It provides a relevant example of synthetic data construction for sticker communication. Our generated messages serve as retrieval documents associated with an existing sticker catalog \cite{stickerconv}.
+
+PerSRV combines offline sticker semantic understanding with online retrieval and personalized ranking. It also identifies difficulties general-purpose vision-language models face when interpreting sticker semantics. This is closely related to the annotation problems observed in our project, although our current study focuses on conversational suitability and does not evaluate personalization \cite{persrv}.
+
+\smallskip\noindent\textbf{Project tools.}\par\nopagebreak[4]
+
+The crawler uses Python and Pillow, and the raw snapshot is hosted on Cloudflare R2. The pilots used sentence embeddings and FAISS. The main dense search scored normalized vectors directly, and the local recommendation prototype serves its SLM through llama.cpp. The \href{https://github.com/yeodakyum/dccon-dataset/tree/main/experiments}{experiment guide} links to the configurations and scripts.
+
+\section{Conclusion: Discussion}\label{conclusion-discussion}
+
+We started with a raw sticker collection and ran five pilots to figure out how to make it searchable. Those pilots shaped the annotation format, from how we sampled GIF frames to how we wrote examples from the sender's point of view. A local vision language model annotated 6,504 stickers and generated 65,040 example messages for the catalog.
+
+The completed embedding comparison showed that suitable candidates could be retrieved, but many recommendations remained inappropriate. These results motivated a context-sensitive conversation pool and a five-condition experiment that separates direct retrieval, contextual input, generated queries, and SLM selection. Its results will determine whether those additional stages improve the final recommendation.
+
+Community-specific meme knowledge is one possible explanation for the difficulty. A sticker's conventional use may depend on references, irony, or shared practices that are not visible in the image. Changing conventions may also make general model knowledge insufficient. However, this project does not measure training-data coverage, knowledge recency, or differences between Korean and Western meme understanding. Those remain hypotheses.
+
+The observed failures also have more immediate explanations: incorrect OCR, visual hallucination, unsupported emotion labels, sender-direction errors, and repetitive examples. Improving these representations may be as important as adding a more capable model after retrieval.
+
+Future work should review image observations and usage interpretations separately, incorporate verified community usage examples, improve animation inputs, and evaluate with multiple human reviewers. A reviewed context-sensitive set should be kept separate from development examples, while ordinary conversations should remain available to show how the system behaves outside deliberately ambiguous cases.
+
+The central lesson is that building a searchable catalog does not by itself establish a reliable recommender. The representation must preserve the reaction a person intends to convey, and the evaluation must check whether the recommended sticker expresses that reaction in context.
+
+\phantomsection\label{references}
+\begin{thebibliography}{7}
+\bibitem{sc117}
+SC117, “Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF.”
+\href{https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF}{Model card}.
+
+\bibitem{kakao}
+Ludobico, “KakaoChatData.”
+\href{https://github.com/Ludobico/KakaoChatData}{Source repository}.
+
+\bibitem{dcinside}
+DCInside, “2026 advertising product guide,” p.~6, 2026.
+\href{https://nstatic.dcinside.com/ad/2026/pptfile/2026_dcinside_ad.pdf#page=6}{Audience report}.
+
+\bibitem{srs}
+S.~Gao, X.~Chen, C.~Liu, L.~Liu, D.~Zhao, and R.~Yan, “Learning to respond with stickers: A framework of unifying multi-modality in multi-turn dialog,” in \emph{Proc. Web Conf.}, 2020.
+\href{https://arxiv.org/abs/2003.04679}{Paper}.
+
+\bibitem{pepe}
+X.~Wang and D.~Jurgens, “An animated picture says at least a thousand words: Selecting GIF-based replies in multimodal dialog,” in \emph{Findings of EMNLP}, 2021.
+\href{https://aclanthology.org/2021.findings-emnlp.276/}{Paper}.
+
+\bibitem{stickerconv}
+Y.~Zhang et al., “STICKERCONV: Generating multimodal empathetic responses from scratch,” in \emph{Proc. ACL}, 2024.
+\href{https://aclanthology.org/2024.acl-long.417/}{Paper}.
+
+\bibitem{persrv}
+H.~E.~M.~Chee, J.~Wang, Z.~Guo, W.~Ma, and M.~Zhang, “PerSRV: Personalized sticker retrieval with vision-language model,” in \emph{Proc. Web Conf.}, 2025.
+\href{https://arxiv.org/abs/2410.21801}{Paper}.
+\end{thebibliography}
+
+\appendices
+\input{appendices}
 \end{document}
