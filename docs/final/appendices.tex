@@ -1,6 +1,6 @@
 \section{Sticker Annotation Prompt}\label{sticker-annotation-prompt}
 
-The following is the initial static-image prompt preserved in the generated dataset's prompt archive. Prompts are reproduced in their original Korean. Retry requests could append validation feedback; those variants are preserved separately in the \href{https://github.com/yeodakyum/dccon-dataset/blob/main/datasets/strata-2026-11-30/prompts.jsonl}{exact prompt archive}.
+The following is the initial static-image prompt preserved in the generated dataset's prompt archive. Prompts are reproduced in their original Korean. Retry requests could append validation feedback; those variants are preserved separately in the \href{https://github.com/yeodakyum/dccon-experiments/blob/main/datasets/strata-2026-11-30/prompts.jsonl}{exact prompt archive}.
 
 \subsection{Initial annotation prompt}\label{initial-annotation-prompt}
 
@@ -104,7 +104,7 @@ The first 1,000-image run explicitly disabled thinking but omitted reasoning\_ef
 
 The generation machine used Windows 11, an AMD Ryzen 9 5950X, approximately 64 GB RAM, and an RTX 3090 with 24 GB VRAM. Generation ended early because of an unexpected hardware failure, leaving the fixed experimental catalog of 6,504 successfully annotated records.
 
-Exact setting variants are preserved in \href{https://github.com/yeodakyum/dccon-dataset/blob/main/datasets/strata-2026-11-30/model-settings.json}{model-settings.json}.
+Exact setting variants are preserved in \href{https://github.com/yeodakyum/dccon-experiments/blob/main/datasets/strata-2026-11-30/model-settings.json}{model-settings.json}.
 
 \subsection{Image preparation}\label{image-preparation}
 
@@ -219,7 +219,7 @@ Previous message & Reply & Demonstrated label \\
 \end{tabularx}
 \end{table}
 
-Each example also included reply-only and context-aware readings and a rationale. The complete few-shot payload and message constructors are preserved in \href{https://github.com/yeodakyum/dccon-dataset/blob/main/experiments/scripts/filter_kakao.py}{filter\_kakao.py}.
+Each example also included reply-only and context-aware readings and a rationale. The complete few-shot payload and message constructors are preserved in \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/scripts/filter_kakao.py}{filter\_kakao.py}.
 
 \subsection{Voting and selection}\label{voting-and-selection}
 
@@ -296,7 +296,7 @@ Final recommendation & One sticker \\
 \end{tabularx}
 \end{table}
 
-The executable prompts, schemas, candidate serialization, and timing fields are preserved in \href{https://github.com/yeodakyum/dccon-dataset/blob/main/experiments/scripts/chat_server.py}{chat\_server.py}.
+The executable prompts, schemas, candidate serialization, and timing fields are preserved in \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/scripts/chat_server.py}{chat\_server.py}.
 
 \section{Embedding and Evaluation Details}\label{embedding-and-evaluation-details}
 
@@ -337,7 +337,7 @@ KURE-v2 & 128 per token & Late interaction \\
 \end{tabularx}
 \end{table}
 
-Model-specific prefixes, pooling, and instructions are retained in \href{https://github.com/yeodakyum/dccon-dataset/blob/main/experiments/configs/embedders.yaml}{embedders.yaml}. The main encoding configuration used a 512-token limit and float16 stored vectors.
+Model-specific prefixes, pooling, and instructions are retained in \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/configs/embedders.yaml}{embedders.yaml}. The main encoding configuration used a 512-token limit and float16 stored vectors.
 
 \subsection{Conversation sampling}\label{conversation-sampling}
 
@@ -374,7 +374,7 @@ In the development evaluation, Success@5 is the fraction of fully rated conversa
 
 The planned five-condition comparison uses one final recommendation per method as its primary output. Candidate-list measures will be reported separately.
 
-The evaluator and export procedure are documented in the \href{https://github.com/yeodakyum/dccon-dataset/blob/main/experiments/human_eval/README.md}{human-evaluation README}.
+The evaluator and export procedure are documented in the \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/human_eval/README.md}{human-evaluation README}.
 
 In the eight-chat Pilot 2 trial, recorded median response times were 0.1 seconds for direct retrieval, 4.5 seconds for query generation, and 8.3 seconds for candidate selection. These measurements describe that small pilot configuration; final-system latency will be measured separately.
 

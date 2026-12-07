@@ -62,7 +62,7 @@ sticker recommendation, Korean conversational context, synthetic annotations, em
 \smallskip
 \noindent\textbf{Video or audio.} Recording link pending.\par
 \noindent\textbf{Project.}
-\href{https://github.com/yeodakyum/dccon-dataset}{Code, data, and experiment records}.
+\href{https://github.com/yeodakyum/dccon-experiments}{Code, data, and experiment records}.
 
 \section{Introduction}\label{introduction}
 
@@ -100,11 +100,11 @@ The project asks four main questions:
 
 \subsection{Collecting the Original Sticker Catalog}\label{collecting-the-original-sticker-catalog}
 
-We wrote a \href{https://github.com/yeodakyum/dccon-dataset/blob/main/crawler/crawl_dccon.py}{Python crawler} that reads DCInside's weekly DCCON ranking API, takes the top 100 packages, and fetches the full sticker list for each package. It then downloads each listed image from DCInside's image server.
+We wrote a \href{https://github.com/yeodakyum/dccon-experiments/blob/main/crawler/crawl_dccon.py}{Python crawler} that reads DCInside's weekly DCCON ranking API, takes the top 100 packages, and fetches the full sticker list for each package. It then downloads each listed image from DCInside's image server.
 
 For each package, we saved its title, description, creator name, and tags when available. For each sticker, we saved the original image and a record with its title, package ID, source URL, and image properties. We used Pillow to identify the image format and record GIF frame timings, and SHA-256 hashes to find identical files.
 
-The \href{https://github.com/yeodakyum/dccon-dataset/blob/main/docs/PUBLIC_DATASET_ACCESS.md}{November 12, 2026 snapshot} contains the following:
+The \href{https://github.com/yeodakyum/dccon-experiments/blob/main/docs/PUBLIC_DATASET_ACCESS.md}{November 12, 2026 snapshot} contains the following:
 
 \begin{table}[t]
 \caption{Original DCInside catalog}
@@ -247,7 +247,7 @@ Before scaling, we ran small schema trials and revised the prompt based on obser
 
 The production procedure used sequential requests, temperature zero, and a 3,000-token output limit. Validation checked JSON structure, permitted emotion labels, field counts, the required ten examples, and certain forms of repetition. Failed outputs could be retried, with original responses and errors retained.
 
-The main annotation runs took about 33 hours and 24 minutes of recorded worker time across multiple sessions. About 63 hours elapsed from the start of the first run to the last saved result, including pauses and restarts. The median time per successful image was 14 seconds, including preparation and retries. \href{https://github.com/yeodakyum/dccon-dataset/blob/main/datasets/strata-2026-11-30/run-report.md\#how-long-did-it-take}{Generation run report}
+The main annotation runs took about 33 hours and 24 minutes of recorded worker time across multiple sessions. About 63 hours elapsed from the start of the first run to the last saved result, including pauses and restarts. The median time per successful image was 14 seconds, including preparation and retries. \href{https://github.com/yeodakyum/dccon-experiments/blob/main/datasets/strata-2026-11-30/run-report.md\#how-long-did-it-take}{Generation run report}
 
 We planned to annotate all 8,218 downloaded images, but the computer running the model failed before the batch finished. We used the 6,504 completed records as the catalog for the retrieval experiments.
 
@@ -269,7 +269,7 @@ Distinct example strings & 46,999 \\
 \end{tabularx}
 \end{table}
 
-The \href{https://github.com/yeodakyum/dccon-dataset/tree/main/datasets/strata-2026-11-30}{published annotation snapshot} contains the original prompts, settings, and provenance. The records passed format checks. We discuss examples of incorrect captions, visual descriptions, and suggested uses in Section IV.B.
+The \href{https://github.com/yeodakyum/dccon-experiments/tree/main/datasets/strata-2026-11-30}{published annotation snapshot} contains the original prompts, settings, and provenance. The records passed format checks. We discuss examples of incorrect captions, visual descriptions, and suggested uses in Section IV.B.
 
 \subsection{Conversation Data}\label{conversation-data}
 
@@ -483,7 +483,7 @@ One mistaken observation could propagate through the entire record. If an object
 
 \subsection{Initial Embedding Results}\label{initial-embedding-results}
 
-The \href{https://github.com/yeodakyum/dccon-dataset/blob/main/experiments/results/human-eval/queries-20/top3-selection.json}{saved development leaderboard} contains the following results. Each row contains 100 rated positions across 20 conversations.
+The \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/results/human-eval/queries-20/top3-selection.json}{saved development leaderboard} contains the following results. Each row contains 100 rated positions across 20 conversations.
 
 \begin{table*}[t]
 \caption{Development ratings for context-plus-reply embedding and reply-only BM25}
@@ -572,7 +572,7 @@ PerSRV combines offline sticker semantic understanding with online retrieval and
 
 \smallskip\noindent\textbf{Project tools.}\par\nopagebreak[4]
 
-The crawler uses Python and Pillow, and the raw snapshot is hosted on Cloudflare R2. The pilots used sentence embeddings and FAISS. The main dense search scored normalized vectors directly, and the local recommendation prototype serves its SLM through llama.cpp. The \href{https://github.com/yeodakyum/dccon-dataset/tree/main/experiments}{experiment guide} links to the configurations and scripts.
+The crawler uses Python and Pillow, and the raw snapshot is hosted on Cloudflare R2. The pilots used sentence embeddings and FAISS. The main dense search scored normalized vectors directly, and the local recommendation prototype serves its SLM through llama.cpp. The \href{https://github.com/yeodakyum/dccon-experiments/tree/main/experiments}{experiment guide} links to the configurations and scripts.
 
 \section{Conclusion: Discussion}\label{conclusion-discussion}
 
