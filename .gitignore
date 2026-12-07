@@ -8,4 +8,5 @@ data/
 .DS_Store
 .vscode/
 *.zip
-runs/
+runs/search/queries-20/share/images/
+runs/embeddings

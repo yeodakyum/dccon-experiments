@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read the Room · 스티커 추천 테스트</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #f4f2ed; --dot: #e3dfd5; --surface: #fffefb; --line: #e1ddd3;
+  --text: #1f1d1a; --muted: #6e695f; --me: #1e5d55; --on-me: #fff;
+  --m1: #b4541a; --m2: #2d5c99; --tile: #fff; --danger: #b42318;
+  font: 15px/1.5 "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161513; --dot: #24221e; --surface: #201f1c; --line: #35332e;
+    --text: #ece9e2; --muted: #a39e93; --me: #2a776d;
+    --m1: #e38c52; --m2: #7ea8e2; --tile: #ebe8e1; --danger: #f97066;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); }
+button, textarea, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--me); outline-offset: 2px; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  padding: 10px max(14px, calc((100% - 880px) / 2)); background: var(--surface); border-bottom: 1px solid var(--line); }
+.top h1 { margin: 0; font-size: 16px; letter-spacing: -0.01em; }
+.top h1 span { margin-left: 6px; font-weight: 500; color: var(--muted); font-size: 13px; }
+.info { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+.info.down { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 600;
+  color: var(--danger); background: color-mix(in srgb, var(--danger) 12%, transparent); }
+.controls { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.controls label { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.controls input { margin: 0; width: 15px; height: 15px; }
+#use-features { accent-color: var(--m1); }
+#use-pick { accent-color: var(--m2); }
+.ghost { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+.ghost:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+
+#log { flex: 1; overflow-y: auto; padding: 18px max(12px, calc((100% - 880px) / 2)) 8px;
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 18px 18px; }
+.empty { margin: 12vh auto 0; max-width: 340px; text-align: center; color: var(--muted); font-size: 14px; }
+.empty b { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
+#log > .empty:not(:only-child) { display: none; }
+
+.row { display: flex; margin: 6px 0; animation: rise .18s ease-out; }
+.row.me { justify-content: flex-end; }
+.bubble { max-width: min(72%, 520px); padding: 8px 13px; border-radius: 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.me .bubble { background: var(--me); color: var(--on-me); border-bottom-right-radius: 6px; }
+.them .bubble { background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.me .bubble.sticker { background: none; padding: 0; }
+.sticker img { display: block; border-radius: 14px; background: var(--tile); }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } }
+
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); align-items: start; gap: 10px; margin: 10px 0 20px; }
+.card { --accent: var(--m1); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent);
+  border-radius: 14px; padding: 10px 14px 12px; min-width: 0; animation: rise .18s ease-out; }
+.card.pick { --accent: var(--m2); }
+.card h2 { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.status { margin: 0; font-size: 13px; color: var(--muted); }
+.status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%;
+  background: var(--accent); animation: pulse 1s ease-in-out infinite alternate; }
+@keyframes pulse { to { opacity: .2; transform: scale(.6); } }
+.error { margin: 0 0 8px; color: var(--danger); font-size: 13px; overflow-wrap: anywhere; }
+
+.main { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: start; }
+.main.no-sticker { grid-template-columns: 1fr; }
+.hero { margin: 0; }
+.hero figcaption { margin-top: 4px; font-size: 11px; color: var(--muted); text-align: center; overflow-wrap: anywhere; }
+.slm { font-size: 13px; min-width: 0; }
+.slm p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.slm .lead { font-size: 14px; font-weight: 600; }
+.k { display: inline-block; min-width: 30px; margin-right: 4px; color: var(--muted); font-size: 12px; }
+.slm ul, .record ul { margin: 2px 0 0; padding-left: 16px; overflow-wrap: anywhere; }
+.slm .ctx { margin: 8px 0 0; }
+.record { display: grid; grid-template-columns: max-content 1fr; gap: 6px 10px; margin: 8px 0 0; font-size: 12px; }
+.record dt { color: var(--muted); }
+.record dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.record ul { padding-left: 14px; }
+.record small { display: block; color: var(--muted); font-size: 11px; }
+details.rec { margin-top: 10px; }
+summary { cursor: pointer; width: max-content; max-width: 100%; font-size: 12px; color: var(--muted); }
+.badge { display: inline-block; padding: 1px 9px; border-radius: 999px; font-weight: 700; font-size: 12px;
+  color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, transparent); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { padding: 1px 8px; border-radius: 999px; font-size: 12px; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.chip.tone { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.chip.emo { color: var(--muted); }
+
+.stk { position: relative; display: block; padding: 0; border: 0; border-radius: 12px; background: var(--tile);
+  line-height: 0; transition: transform .12s, box-shadow .12s; }
+.stk img { display: block; border-radius: inherit; }
+.stk:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgb(0 0 0 / .14); }
+.sub { margin: 12px 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.cands { display: flex; flex-wrap: wrap; gap: 6px; }
+.cands .stk { border-radius: 9px; }
+.cands .stk.chosen { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rank { position: absolute; right: -3px; bottom: -3px; padding: 0 4px; border-radius: 6px; font: 600 10px/14px ui-monospace, Menlo, monospace;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+.chosen .rank { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.hint { margin: 6px 0 0; min-height: 2.9em; font-size: 12px; color: var(--muted); overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+.foot details { flex: 1; min-width: 0; }
+.foot pre { margin: 6px 0 0; padding: 8px 10px; max-height: 260px; overflow-y: auto; border-radius: 8px; background: color-mix(in srgb, var(--text) 5%, transparent);
+  color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.5 ui-monospace, Menlo, monospace; }
+.ms { white-space: nowrap; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+
+.composer { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: end;
+  padding: 10px max(12px, calc((100% - 880px) / 2)) 8px; background: var(--surface); border-top: 1px solid var(--line); }
+.who { display: flex; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--text) 7%, transparent); }
+.who button { border: 0; background: none; padding: 6px 12px; border-radius: 999px; font-size: 13px; color: var(--muted); }
+.who button[aria-pressed="true"] { font-weight: 700; background: var(--text); color: var(--surface); }
+.who button[data-who="나"][aria-pressed="true"] { background: var(--me); color: var(--on-me); }
+#input { resize: none; min-height: 40px; max-height: 140px; padding: 8px 14px; border-radius: 20px;
+  border: 1px solid var(--line); background: var(--bg); line-height: 1.5; }
+#input:focus { outline: none; border-color: var(--muted); }
+body[data-speaker="me"] #input:focus { border-color: var(--me); }
+#send { height: 40px; padding: 0 16px; border: 0; border-radius: 20px; font-weight: 700; background: var(--text); color: var(--surface); }
+body[data-speaker="me"] #send { background: var(--me); color: var(--on-me); }
+.keys { grid-column: 1 / -1; margin: 0; font-size: 11px; color: var(--muted); text-align: center; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body data-speaker="me">
+<header class="top">
+  <div>
+    <h1>Read the Room<span>스티커 추천 테스트</span></h1>
+    <p id="info" class="info">백엔드 확인 중…</p>
+  </div>
+  <div class="controls">
+    <label title="SLM이 스티커 레코드를 쓴다"><input type="checkbox" id="use-features" checked>방식 1</label>
+    <label title="SLM이 후보에서 고른다"><input type="checkbox" id="use-pick" checked>방식 2</label>
+    <button type="button" id="reset" class="ghost">새 대화</button>
+  </div>
+</header>
+
+<main id="log" role="log">
+  <div class="empty"><b>대화를 만들어 보세요</b>‘상대’로 상황을 쓰고 ‘나’로 답하면, 내 메시지마다 두 방식의 추천이 나란히 나옵니다. 스티커를 누르면 대화에 보낼 수 있어요.</div>
+</main>
+
+<form id="composer" class="composer" autocomplete="off">
+  <div class="who" role="group" aria-label="말하는 사람">
+    <button type="button" data-who="상대">상대</button>
+    <button type="button" data-who="나">나</button>
+  </div>
+  <textarea id="input" rows="1" aria-label="메시지"></textarea>
+  <button type="submit" id="send">보내기</button>
+  <p class="keys">Enter 보내기 · Shift+Enter 줄바꿈 · Tab 말하는 사람 바꾸기</p>
+</form>
+
+<script>
+"use strict";
+const $ = (sel) => document.querySelector(sel);
+const log = $("#log"), input = $("#input"), info = $("#info");
+const emptyNote = log.querySelector(".empty");
+const MODES = { features: "방식 1 · SLM이 스티커 레코드를 쓴다", pick: "방식 2 · SLM이 후보에서 고른다" };
+const WAITING = { features: "SLM이 레코드를 쓰는 중", pick: "SLM이 후보를 고르는 중" };
+
+let turns = [];                         // text messages only, oldest first
+let speaker = "나";
+let session = new AbortController();    // aborted by 새 대화 so stale replies are dropped
+let infoOk = false;
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text != null) node.textContent = text;
+  return node;
+}
+const fmtMs = (v) => (Number.isFinite(v) ? Math.round(v) + "ms" : "–");
+const fmtScore = (v) => (Number.isFinite(v) ? v.toFixed(3) : "–");
+const list = (v) => (Array.isArray(v) ? v : []);
+
+function toBottom() { log.scrollTop = log.scrollHeight; }
+// Results can land after newer messages; only follow them if the reader is already at the bottom.
+function keepBottom(fn) {
+  const stick = log.scrollHeight - log.scrollTop - log.clientHeight < 120;
+  fn();
+  if (stick) toBottom();
+}
+
+/* ---------- 대화 ---------- */
+function setSpeaker(who) {
+  speaker = who;
+  document.body.dataset.speaker = who === "나" ? "me" : "them";
+  for (const b of document.querySelectorAll(".who button")) b.setAttribute("aria-pressed", String(b.dataset.who === who));
+  input.placeholder = who === "나" ? "내 메시지" : "상대 메시지";
+}
+
+function addRow(who, content) {
+  const row = el("div", "row " + (who === "나" ? "me" : "them"));
+  row.append(content);
+  log.append(row);
+  toBottom();
+  return row;
+}
+
+function stickerImg(s, size) {
+  const img = el("img");
+  img.src = s.image || "";
+  img.width = img.height = size;
+  img.alt = s.intent || s.package_title || "스티커";
+  img.decoding = "async";
+  return img;
+}
+
+function stickerButton(s, size) {
+  const b = el("button", "stk");
+  b.type = "button";
+  b.title = `${s.intent || "의도 없음"}\n점수 ${fmtScore(s.score)}`;
+  b.setAttribute("aria-label", "대화에 보내기: " + (s.intent || s.package_title || s.id));
+  b.append(stickerImg(s, size));
+  b.addEventListener("click", () => postSticker(s));
+  return b;
+}
+
+// Visual only: sticker bubbles never enter `turns`.
+function postSticker(s) {
+  const bubble = el("div", "bubble sticker");
+  bubble.append(stickerImg(s, 110));
+  addRow("나", bubble);
+}
+
+function send() {
+  const text = input.value.trim();
+  if (!text) return;
+  if (!infoOk) loadInfo();
+  turns.push({ who: speaker, text });
+  const row = addRow(speaker, el("div", "bubble", text));
+  if (speaker === "나") requestAll(turns.slice(), row);
+  input.value = "";
+  autosize();
+}
+
+/* ---------- 추천 ---------- */
+function requestAll(snapshot, row) {
+  const modes = Object.keys(MODES).filter((m) => $("#use-" + m).checked);
+  if (!modes.length) return;
+  const box = el("div", "results");
+  row.after(box);
+  for (const mode of modes) {
+    const card = el("section", "card " + mode);
+    box.append(card);
+    run(card, mode, snapshot);
+  }
+  toBottom();
+}
+
+// Each card keeps its own snapshot of turns, so a late reply can only fill the card of the message that asked.
+async function run(card, mode, snapshot) {
+  const signal = session.signal;
+  const status = el("p", "status", WAITING[mode] + "…");
+  card.replaceChildren(el("h2", null, MODES[mode]), status);
+  const t0 = performance.now();
+  const tick = setInterval(() => {
+    status.textContent = `${WAITING[mode]}… ${((performance.now() - t0) / 1000).toFixed(1)}초`;
+  }, 100);
+  let data = null, error = null;
+  try {
+    const res = await fetch("/api/recommend", {
+      method: "POST", signal,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ mode, turns: snapshot }),
+    });
+    data = await res.json().catch(() => null);
+    if (!res.ok || !data) error = (data && data.error) || `HTTP ${res.status}`;
+  } catch {
+    error = "서버에 연결할 수 없습니다";
+    if (!signal.aborted) loadInfo();
+  }
+  clearInterval(tick);
+  if (signal.aborted) return;
+  keepBottom(() => (error ? showError(card, mode, error, snapshot) : showResult(card, mode, data)));
+}
+
+function showError(card, mode, message, snapshot) {
+  const retry = el("button", "ghost", "다시 시도");
+  retry.type = "button";
+  retry.addEventListener("click", () => run(card, mode, snapshot));
+  card.replaceChildren(el("h2", null, MODES[mode]), el("p", "error", "추천 실패: " + message), retry);
+}
+
+function field(label, value) {
+  const p = el("p");
+  p.append(el("span", "k", label), document.createTextNode(value || "–"));
+  return p;
+}
+
+const texts = (v) => list(v).filter((x) => typeof x === "string" && x.trim());
+
+// Items are strings or [text, evidence] pairs.
+function bullets(items) {
+  const ul = el("ul");
+  for (const item of items) {
+    const li = el("li", null, Array.isArray(item) ? item[0] : item);
+    if (Array.isArray(item) && item[1]) li.append(el("small", null, item[1]));
+    ul.append(li);
+  }
+  return ul;
+}
+
+// Features mode: the rest of the SLM-written record, behind a disclosure. Empty fields are skipped.
+function recordDetails(slm, usage) {
+  const rows = [
+    ["그림", typeof slm.visual === "string" ? slm.visual.trim() : ""],
+    ["그림 글자", texts(slm.image_text).join(" · ")],
+    ["반응", list(slm.reactions).filter((r) => r && r.intent).map((r) => [r.intent, r.evidence])],
+    ["감정", list(slm.emotions).filter((e) => e && e.label).map((e) => [e.label, e.evidence])],
+    ["피할 상황", texts(usage.avoid_contexts)],
+    ["예시 메시지", texts(slm.examples)],
+  ];
+  const dl = el("dl", "record");
+  for (const [label, value] of rows) {
+    if (!value.length) continue;
+    const dd = el("dd");
+    dd.append(typeof value === "string" ? value : bullets(value));
+    dl.append(el("dt", null, label), dd);
+  }
+  if (!dl.childElementCount) return null;
+  const details = el("details", "rec");
+  details.append(el("summary", null, "SLM이 쓴 레코드 전체"), dl);
+  return details;
+}
+
+function showResult(card, mode, d) {
+  const cands = list(d.candidates);
+  const slm = d.slm || {};
+  const s = d.sticker;
+  let chosen = s ? cands.findIndex((c) => c.id === s.id) : -1;
+  if (chosen < 0 && mode === "pick" && cands[slm.choice - 1]) chosen = slm.choice - 1;
+
+  const main = el("div", s ? "main" : "main no-sticker");
+  if (s) {
+    const fig = el("figure", "hero");
+    fig.append(stickerButton(s, 110), el("figcaption", null, s.package_title || ""));
+    main.append(fig);
+  }
+  const text = el("div", "slm");
+  if (!s) text.append(el("p", "error", "추천할 스티커가 없습니다 (후보 없음)"));
+  let record = null;
+  if (mode === "features") {
+    const usage = slm.usage || {};
+    if (typeof usage.sender_intent === "string" && usage.sender_intent.trim()) text.append(el("p", "lead", usage.sender_intent));
+    const chips = el("div", "chips");
+    for (const t of texts(usage.tone)) chips.append(Object.assign(el("span", "chip tone", "#" + t), { title: "어조" }));
+    for (const e of texts(slm.kote_emotions)) chips.append(Object.assign(el("span", "chip emo", "#" + e), { title: "감정" }));
+    if (chips.childElementCount) text.append(chips);
+    const contexts = texts(usage.suitable_contexts);
+    if (contexts.length) text.append(el("p", "k ctx", "어울리는 상황"), bullets(contexts));
+    record = recordDetails(slm, usage);
+  } else {
+    if (Number.isInteger(slm.choice)) text.append(el("p", "badge", `${slm.choice}번 후보 선택`));
+    text.append(field("이유", slm.reason));
+  }
+  main.append(text);
+
+  const strip = el("div", "cands");
+  const hint = el("p", "hint");
+  const describe = (i) => `${i + 1}위 · 점수 ${fmtScore(cands[i].score)} · ${cands[i].intent || "의도 없음"}`;
+  const resetHint = () => { hint.textContent = chosen >= 0 ? describe(chosen) : "스티커에 마우스를 올리면 의도와 점수가 보여요"; };
+  cands.forEach((c, i) => {
+    const b = stickerButton(c, 44);
+    if (i === chosen) b.classList.add("chosen");
+    b.append(el("span", "rank", String(i + 1)));
+    b.addEventListener("mouseenter", () => { hint.textContent = describe(i); });
+    b.addEventListener("focus", () => { hint.textContent = describe(i); });
+    strip.append(b);
+  });
+  strip.addEventListener("mouseleave", resetHint);
+  strip.addEventListener("focusout", resetHint);
+  resetHint();
+
+  const query = el("details");
+  query.append(el("summary", null, "검색에 넣은 글"), el("pre", null, d.query || ""));
+  const ms = d.ms || {};
+  const timing = el("span", "ms", `SLM ${fmtMs(ms.slm)} · 검색 ${fmtMs(ms.search)}`);
+  timing.title = "전체 " + fmtMs(ms.total);
+  const foot = el("div", "foot");
+  foot.append(query, timing);
+
+  const sub = el("h3", "sub", mode === "pick" ? `SLM이 본 후보 ${cands.length}개` : `검색 상위 ${cands.length}개`);
+  const candidates = cands.length ? [sub, strip, hint] : [];
+  card.replaceChildren(...[el("h2", null, MODES[mode]), main, record, ...candidates, foot].filter(Boolean));
+}
+
+/* ---------- 서버 상태 ---------- */
+async function loadInfo() {
+  try {
+    const res = await fetch("/api/info");
+    if (!res.ok) throw new Error();
+    const d = await res.json();
+    const parts = [d.slm && "SLM " + d.slm, d.embedder && "임베딩 " + d.embedder,
+      Number.isFinite(d.stickers) && `스티커 ${d.stickers.toLocaleString("ko-KR")}개`];
+    info.textContent = parts.filter(Boolean).join(" · ") || "백엔드 연결됨";
+    info.classList.remove("down");
+    infoOk = true;
+  } catch {
+    info.textContent = "백엔드에 연결할 수 없습니다 — chat_server.py가 실행 중인지 확인하세요";
+    info.classList.add("down");
+    infoOk = false;
+  }
+}
+
+/* ---------- 입력 ---------- */
+function autosize() {
+  input.style.height = "auto";
+  input.style.height = Math.min(input.scrollHeight + 2, 140) + "px";
+}
+
+input.addEventListener("input", autosize);
+input.addEventListener("keydown", (e) => {
+  if (e.isComposing || e.keyCode === 229) return; // Hangul IME still composing
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    send();
+  } else if (e.key === "Tab" && !e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey) {
+    e.preventDefault();
+    setSpeaker(speaker === "나" ? "상대" : "나");
+  }
+});
+$("#composer").addEventListener("submit", (e) => { e.preventDefault(); send(); input.focus(); });
+for (const b of document.querySelectorAll(".who button")) {
+  b.addEventListener("click", () => { setSpeaker(b.dataset.who); input.focus(); });
+}
+$("#reset").addEventListener("click", () => {
+  session.abort();
+  session = new AbortController();
+  turns = [];
+  log.replaceChildren(emptyNote);
+  input.focus();
+});
+
+setSpeaker("나");
+loadInfo();
+input.focus();
+</script>
+</body>
+</html>

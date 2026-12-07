@@ -1,0 +1,5 @@
+6504 stickers, 46999 distinct examples -> /work/runs/embeddings/strata-2026-11-30
+Loading weights:   0%|          | 0/134 [00:00<?, ?it/s]Loading weights:  10%|█         | 14/134 [00:00<00:01, 118.46it/s]Loading weights:  25%|██▍       | 33/134 [00:00<00:00, 149.93it/s]Loading weights:  41%|████      | 55/134 [00:00<00:00, 149.91it/s]Loading weights:  54%|█████▎    | 72/134 [00:00<00:00, 156.62it/s]Loading weights:  66%|██████▌   | 88/134 [00:00<00:00, 157.26it/s]Loading weights:  78%|███████▊  | 104/134 [00:00<00:00, 145.08it/s]Loading weights:  90%|█████████ | 121/134 [00:00<00:00, 148.68it/s]Loading weights: 100%|██████████| 134/134 [00:00<00:00, 164.53it/s]
+[ok] kure-v2 examples: (484082, 128) in 16.2s
+[ok] kure-v2 reaction: (446363, 128) in 6.9s
+ALLDONE

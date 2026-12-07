@@ -1,0 +1,40 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.vllm
+#1 transferring dockerfile: 938B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/vllm/vllm-openai:v0.32.0-x86_64-cu129
+#2 DONE 1.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/5] FROM docker.io/vllm/vllm-openai:v0.32.0-x86_64-cu129@sha256:be7326dd2f0731b3c49bd7c09975b46323733dcac74757aa5d5ada60acdee217
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 42B done
+#5 DONE 0.0s
+
+#6 [2/5] COPY requirements-vllm.txt /tmp/
+#6 CACHED
+
+#7 [3/5] RUN (command -v uv >/dev/null && uv pip install --system --no-cache -r /tmp/requirements-vllm.txt)  || python3 -m pip install --no-cache-dir -r /tmp/requirements-vllm.txt
+#7 CACHED
+
+#8 [4/5] RUN (command -v uv >/dev/null && uv pip uninstall --system torchcodec)  || python3 -m pip uninstall -y torchcodec
+#8 0.503 Using Python 3.12.3 environment at: /usr
+#8 0.538 Uninstalled 1 package in 109ms
+#8 0.538  - torchcodec==0.17.0
+#8 DONE 0.6s
+
+#9 [5/5] WORKDIR /work
+#9 DONE 0.1s
+
+#10 exporting to image
+#10 exporting layers 0.1s done
+#10 writing image sha256:c1a3276ad7f9b6c0e33fc991c82bf6a24cb1952b394f2fe1ca36c1bb6a671167 done
+#10 naming to docker.io/library/dccon-vllm 0.0s done
+#10 DONE 0.2s

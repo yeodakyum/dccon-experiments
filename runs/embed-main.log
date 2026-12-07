@@ -1,0 +1,38 @@
+6504 stickers, 46999 distinct examples -> /work/runs/embeddings/strata-2026-11-30
+The `tokenizer_kwargs` argument was renamed and is now deprecated. Please use `processor_kwargs` instead.
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/nlpai-lab/KURE-v1: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'nlpai-lab/KURE-v1'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 223/391 [00:00<00:00, 2195.64it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2169.10it/s]
+[ok] kure-v1 examples: (46999, 1024) in 9.5s
+[ok] kure-v1 reaction: (6504, 1024) in 6.6s
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/dragonkue/snowflake-arctic-embed-l-v2.0-ko: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'dragonkue/snowflake-arctic-embed-l-v2.0-ko'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 209/391 [00:00<00:00, 2082.36it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2087.71it/s]
+[ok] snowflake-ko examples: (46999, 1024) in 8.1s
+[ok] snowflake-ko reaction: (6504, 1024) in 7.2s
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/kakaocorp/kanana-2-1.3b-embedding: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'kakaocorp/kanana-2-1.3b-embedding'.
+Loading weights:   0%|          | 0/354 [00:00<?, ?it/s]Loading weights:  41%|████      | 144/354 [00:00<00:00, 1434.25it/s]Loading weights:  81%|████████▏ | 288/354 [00:00<00:00, 1187.55it/s]Loading weights: 100%|██████████| 354/354 [00:00<00:00, 1193.59it/s]
+[ok] kanana2-1.3b examples: (46999, 1280) in 35.3s
+[ok] kanana2-1.3b reaction: (6504, 1280) in 30.6s
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/BAAI/bge-m3: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'BAAI/bge-m3'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  90%|████████▉ | 351/391 [00:00<00:00, 3506.62it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 3437.51it/s]
+[ok] bge-m3 examples: (46999, 1024) in 11.6s
+[ok] bge-m3 reaction: (6504, 1024) in 9.1s
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/intfloat/multilingual-e5-large: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'intfloat/multilingual-e5-large'.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 285/391 [00:00<00:00, 2828.14it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 2578.29it/s]
+[ok] me5-large examples: (46999, 1024) in 11.3s
+[ok] me5-large reaction: (6504, 1024) in 8.6s
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/google/embeddinggemma-300m: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'google/embeddinggemma-300m'.
+[fail] embeddinggemma-300m: OSError: We couldn't connect to 'https://huggingface.co' to load the files, and couldn't find them in the cached files.
+Check your internet connection or see how to run the library in offline mode at 'https://huggingface.co/docs/transformers/installation#offline-mode'.
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/microsoft/harrier-oss-v1-0.6b: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'microsoft/harrier-oss-v1-0.6b'.
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  49%|████▉     | 153/310 [00:00<00:00, 1509.85it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1565.10it/s]
+[ok] harrier-0.6b examples: (46999, 1024) in 29.6s
+[ok] harrier-0.6b reaction: (6504, 1024) in 28.1s
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-0.6B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-0.6B'.
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  59%|█████▉    | 184/310 [00:00<00:00, 1825.63it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 1693.56it/s]
+[ok] qwen3-emb-0.6b examples: (46999, 1024) in 34.8s
+[ok] qwen3-emb-0.6b reaction: (6504, 1024) in 34.6s
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/Qwen/Qwen3-Embedding-4B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'Qwen/Qwen3-Embedding-4B'.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 102/398 [00:00<00:00, 1015.38it/s]Loading weights:  56%|█████▌    | 223/398 [00:00<00:00, 1116.42it/s]Loading weights:  86%|████████▋ | 344/398 [00:00<00:00, 1151.36it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 1160.57it/s]
+[ok] qwen3-emb-4b examples: (46999, 2560) in 162.1s
+[ok] qwen3-emb-4b reaction: (6504, 2560) in 104.8s
+failed: embeddinggemma-300m
