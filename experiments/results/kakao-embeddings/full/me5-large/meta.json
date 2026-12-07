@@ -1,0 +1,40 @@
+{
+  "model": "me5-large",
+  "signature": {
+    "corpus_fingerprint": "01d87634fc23f5d579235ddb34eef7ee4f15fce137ce7a31d3066cd42e1e9da6",
+    "hub_id": "intfloat/multilingual-e5-large",
+    "query_prefix": "query: ",
+    "dim": 1024,
+    "dtype": "float16",
+    "max_tokens": 512,
+    "device": "cuda"
+  },
+  "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+  "pooling": "mean",
+  "shape": [
+    146280,
+    1024
+  ],
+  "storage_dtype": "float16",
+  "started_at": "2026-12-05T10:10:35.445483+00:00",
+  "completed_at": "2026-12-05T10:12:12.400832+00:00",
+  "encode_seconds": 82.49,
+  "batch_size": 128,
+  "unique_texts_over_max_tokens": 0,
+  "tokenizer_truncation_side": "right",
+  "norm_range": [
+    0.9997557997703552,
+    1.0004748106002808
+  ],
+  "vectors_sha256": "8534c8cc6b77c98c1843803a361833281e46f620178615f69404e955376c557b",
+  "bytes": 299581568,
+  "environment": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "sentence-transformers": "6.3.0",
+    "numpy": "2.4.6"
+  },
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "peak_vram_mb": 2317,
+  "sticker_documents": "C:\\Users\\KN\\dccon-experiments\\runs\\embeddings\\strata-2026-11-30\\me5-large"
+}

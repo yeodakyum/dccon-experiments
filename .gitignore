@@ -10,3 +10,7 @@ data/
 *.zip
 runs/search/queries-20/share/images/
 runs/embeddings
+
+# Local worktrees and generated runtime artifacts
+.worktrees/
+runs/

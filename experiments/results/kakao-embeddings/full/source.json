@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/Ludobico/KakaoChatData",
+  "commit": "13b8556e94cb21fe54baf60b0b141eef5c7b8529",
+  "source_url": "https://raw.githubusercontent.com/Ludobico/KakaoChatData/13b8556e94cb21fe54baf60b0b141eef5c7b8529/KakaoData.csv",
+  "sha256": "f6d6d3aaf8550bf5b7b54af9b629601ca0803535c8abd5be7e1f87aa381b2b31",
+  "bytes": 8044757,
+  "rows": 73384,
+  "columns": [
+    "req",
+    "res"
+  ]
+}

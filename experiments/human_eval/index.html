@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DCCON · Human evaluation</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header><a class="brand" href="/">DCCON <span>Human evaluation</span></a><nav aria-label="Views"><button id="eval-tab" class="tab active">Evaluate</button><button id="results-tab" class="tab">Results & top 3</button></nav><label class="profile">Evaluator <input id="evaluator" value="me" maxlength="40" aria-label="Evaluator name"><button id="switch-profile" class="small">Switch</button></label></header>
+<main>
+<div id="error" role="alert" hidden></div>
+<section id="evaluate">
+<div class="section-head"><div><p class="eyebrow">FIVE STICKERS. YOUR CALL.</p><h1>Good, neutral, or bad?</h1><p class="muted">Rate each sticker for this chat. Overlapping results remember your choices.</p></div><label class="scope-label">Evaluation set<select id="scope"><option value="main">Main comparison · 200 sets</option><option value="all">All search conditions · 560 sets</option><option value="A">Reply only · 200 sets</option><option value="B">Context + reply / examples · 180 sets</option><option value="C">Context + reply / reaction · 180 sets</option></select></label></div>
+<div class="progress-line"><span id="progress-label">Loading your session…</span><span id="saved" aria-live="polite">Saved locally</span></div><progress id="progress" max="200" value="0"></progress>
+<div id="task-area">
+<section class="conversation" aria-label="Conversation"><div class="conversation-title"><span id="chat-number">Chat</span><span class="blind">Model hidden</span></div><div class="message other"><span>Other person · 상대</span><p id="request" lang="ko"></p></div><div class="message mine"><span>You · 나</span><p id="response" lang="ko"></p></div><p class="context-note">You are choosing a sticker to send with your reply. GIFs play automatically; click a sticker to enlarge it.</p></section>
+<div id="stickers" class="stickers" aria-label="Five recommended stickers"></div>
+<div class="decision"><p id="card-status" class="muted" aria-live="polite"></p><div class="answer-buttons"><button id="previous" disabled>Previous set</button><button id="next" class="primary" disabled>Next set <kbd>Enter</kbd></button></div><div class="secondary-actions"><button id="undo" disabled>Undo last change</button><button id="skip">Skip for now <kbd>S</kbd></button></div><p id="image-status" class="muted" aria-live="polite"></p></div>
+</div>
+<div id="finished" class="finished" hidden><div class="checkmark">✓</div><h2>Every sticker in this set is rated.</h2><p>Your choices are saved, including ratings reused across overlapping results.</p><button id="finished-results" class="primary">See results & choose top 3</button><button id="finished-undo" disabled>Undo last change</button><button id="finished-previous">Review previous set</button></div>
+<aside class="method"><strong>Good = +1 · Neutral = 0 · Bad = −1</strong><span>Good: fits naturally. Neutral: neither a clear fit nor clearly wrong. Bad: awkward, conflicting, or inappropriate for this chat. Unrated is not neutral.</span><span>Choices and negative feedback carry over for the same chat text + identical image, across every model and condition. Fully rated overlapping sets are completed automatically.</span><span>Main comparison covers all 9 embedding models using context + reply, plus BM25. The optional full set adds the other search conditions.</span></aside>
+</section>
+<section id="results" hidden><div class="section-head"><div><p class="eyebrow">YOUR HUMAN JUDGMENTS</p><h1>Find your top three.</h1><p class="muted">Compare models under the same search condition. BM25 is shown as a separate baseline.</p></div><label class="scope-label">Compare condition<select id="condition"><option value="B">Context + reply → examples</option><option value="A">Reply → examples</option><option value="C">Context + reply → reaction</option></select></label></div>
+<div id="board-notice" class="notice"></div><div class="table-wrap"><table><thead><tr><th>Pick</th><th>Model</th><th>Mean score</th><th>Good / Neutral / Bad</th><th>Chats complete</th></tr></thead><tbody id="leaderboard"></tbody></table></div>
+<div class="selection-bar"><p id="selection-status">Choose three models after completing this condition.</p><button id="save-shortlist" class="primary" disabled>Save top 3</button></div>
+<div class="exports"><a id="export-json" class="button" href="#">Export JSON + shortlist</a><a id="export-csv" class="button" href="#">Export sticker feedback CSV</a><button id="resume">Continue evaluating</button></div><p class="muted">Mean score = (Good − Bad) ÷ rated sticker slots. Neutral contributes 0. Each model has 20 chats × 5 stickers. Bad ratings are explicit negative feedback, with your optional reasons included in exports. Treat close scores and ties cautiously.</p>
+</section>
+</main>
+<dialog id="image-dialog"><button id="close-dialog" aria-label="Close enlarged sticker">Close</button><img id="large-image" alt="Enlarged candidate sticker"></dialog>
+<footer>20 sampled Korean chats · Original sticker images · Answers saved on this computer</footer>
+</body></html>

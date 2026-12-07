@@ -1,0 +1,21 @@
+{
+  "complete": true,
+  "source_rows": 73384,
+  "unique_texts": 146280,
+  "models": [
+    "qwen3-emb-0.6b",
+    "me5-large",
+    "bge-m3"
+  ],
+  "source_sha256_verified": true,
+  "row_mapping_bounds_verified": true,
+  "model_revisions_verified": true,
+  "all_model_shapes": [
+    146280,
+    1024
+  ],
+  "dtype": "float16",
+  "finite_and_norm_checks": "all vectors checked during encoding",
+  "vector_checksums": "verified by completed-run reuse check",
+  "retrieval_regression": "retrieval-regression.json"
+}

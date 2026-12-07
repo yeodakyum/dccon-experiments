@@ -1,0 +1,70 @@
+{
+  "schema": "dccon.kakao-query-embeddings.v1",
+  "source_sha256": "f6d6d3aaf8550bf5b7b54af9b629601ca0803535c8abd5be7e1f87aa381b2b31",
+  "source": {
+    "repository": "https://github.com/Ludobico/KakaoChatData",
+    "commit": "13b8556e94cb21fe54baf60b0b141eef5c7b8529",
+    "source_url": "https://raw.githubusercontent.com/Ludobico/KakaoChatData/13b8556e94cb21fe54baf60b0b141eef5c7b8529/KakaoData.csv",
+    "sha256": "f6d6d3aaf8550bf5b7b54af9b629601ca0803535c8abd5be7e1f87aa381b2b31",
+    "bytes": 8044757,
+    "rows": 73384,
+    "columns": [
+      "req",
+      "res"
+    ]
+  },
+  "selected_models": [
+    "qwen3-emb-0.6b",
+    "me5-large",
+    "bge-m3"
+  ],
+  "selection_sha256": "5250ea3f14bf4241b87375bcd9f51e4402213b5701c25940c07fd13e7a41897a",
+  "rows": 73384,
+  "unique_texts": 146280,
+  "limit": null,
+  "empty_reply_rows": 4,
+  "slash_delimited_rows": 10234,
+  "model_configs": {
+    "qwen3-emb-0.6b": {
+      "hub_id": "Qwen/Qwen3-Embedding-0.6B",
+      "params": "0.6B",
+      "kor_retrieval": 0.714,
+      "pooling": "last_token",
+      "padding_side": "left",
+      "dim": 1024,
+      "query_prefix": "Instruct: {task}\nQuery:",
+      "doc_prefix": "",
+      "env": "main",
+      "track": "multilingual"
+    },
+    "me5-large": {
+      "hub_id": "intfloat/multilingual-e5-large",
+      "params": "560M",
+      "kor_retrieval": null,
+      "pooling": "mean",
+      "dim": 1024,
+      "max_tokens": 512,
+      "query_prefix": "query: ",
+      "doc_prefix": "passage: ",
+      "env": "main",
+      "track": "multilingual"
+    },
+    "bge-m3": {
+      "hub_id": "BAAI/bge-m3",
+      "params": "568M",
+      "kor_retrieval": 0.7509,
+      "pooling": "cls",
+      "dim": 1024,
+      "query_prefix": "",
+      "doc_prefix": "",
+      "env": "main",
+      "track": "multilingual",
+      "note": "pytorch_model.bin only (no safetensors); dense output only"
+    }
+  },
+  "query_task": "Given a Korean chat conversation, retrieve example conversations where the same sticker reaction would fit",
+  "max_tokens": 512,
+  "normalization": "l2",
+  "storage_dtype": "float16",
+  "fingerprint": "01d87634fc23f5d579235ddb34eef7ee4f15fce137ce7a31d3066cd42e1e9da6"
+}

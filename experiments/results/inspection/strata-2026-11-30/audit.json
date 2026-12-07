@@ -1,0 +1,400 @@
+{
+  "snapshot": "strata-2026-11-30",
+  "stickers": 6504,
+  "packages": 100,
+  "unique_image_hashes": 6369,
+  "example_occurrences": 65040,
+  "distinct_examples": 46999,
+  "shared_example_texts": 5349,
+  "example_texts_shared_across_splits": 3204,
+  "snapshot_checksums_verified": 23,
+  "annotation_ids_not_embedded": [],
+  "splits": {
+    "dev": {
+      "stickers": 658,
+      "packages": 10
+    },
+    "test": {
+      "stickers": 1241,
+      "packages": 20
+    },
+    "train": {
+      "stickers": 4605,
+      "packages": 70
+    }
+  },
+  "package_split_leaks": 0,
+  "image_hash_split_leaks": 0,
+  "local_images": {
+    "local": 6504
+  },
+  "source_manifest_rows": 8245,
+  "source_summary": {
+    "schema_version": 1,
+    "period": "week",
+    "requested_packages": 100,
+    "ranking_fetched_at": "2026-11-12T11:29:07+00:00",
+    "started_at": "2026-11-12T12:20:46+00:00",
+    "updated_at": "2026-11-12T13:49:58+00:00",
+    "complete": false,
+    "metadata_only": false,
+    "packages": 100,
+    "sticker_rows": 8245,
+    "images": 8218,
+    "errors": 27
+  },
+  "models": {
+    "bge-m3": {
+      "examples": {
+        "shape": [
+          46999,
+          1024
+        ],
+        "dtype": "float16",
+        "documents": 46999,
+        "norm_range": [
+          0.9997557997703552,
+          1.000494122505188
+        ],
+        "token_offsets": false
+      },
+      "reaction": {
+        "shape": [
+          6504,
+          1024
+        ],
+        "dtype": "float16",
+        "documents": 6504,
+        "norm_range": [
+          0.9997559189796448,
+          1.0004826784133911
+        ],
+        "token_offsets": false
+      },
+      "repository_metadata_matches": true
+    },
+    "harrier-0.6b": {
+      "examples": {
+        "shape": [
+          46999,
+          1024
+        ],
+        "dtype": "float16",
+        "documents": 46999,
+        "norm_range": [
+          0.9995116591453552,
+          1.00048828125
+        ],
+        "token_offsets": false
+      },
+      "reaction": {
+        "shape": [
+          6504,
+          1024
+        ],
+        "dtype": "float16",
+        "documents": 6504,
+        "norm_range": [
+          0.9997559189796448,
+          1.0004721879959106
+        ],
+        "token_offsets": false
+      },
+      "repository_metadata_matches": true
+    },
+    "kanana2-1.3b": {
+      "examples": {
+        "shape": [
+          46999,
+          1280
+        ],
+        "dtype": "float16",
+        "documents": 46999,
+        "norm_range": [
+          0.999755859375,
+          1.0004886388778687
+        ],
+        "token_offsets": false
+      },
+      "reaction": {
+        "shape": [
+          6504,
+          1280
+        ],
+        "dtype": "float16",
+        "documents": 6504,
+        "norm_range": [
+          0.9997559189796448,
+          1.0004849433898926
+        ],
+        "token_offsets": false
+      },
+      "repository_metadata_matches": true
+    },
+    "kure-v1": {
+      "examples": {
+        "shape": [
+          46999,
+          1024
+        ],
+        "dtype": "float16",
+        "documents": 46999,
+        "norm_range": [
+          0.9997557997703552,
+          1.00049889087677
+        ],
+        "token_offsets": false
+      },
+      "reaction": {
+        "shape": [
+          6504,
+          1024
+        ],
+        "dtype": "float16",
+        "documents": 6504,
+        "norm_range": [
+          0.9997557997703552,
+          1.000490427017212
+        ],
+        "token_offsets": false
+      },
+      "repository_metadata_matches": true
+    },
+    "kure-v2": {
+      "examples": {
+        "shape": [
+          484082,
+          128
+        ],
+        "dtype": "float16",
+        "documents": 46999,
+        "norm_range": [
+          0.9956337213516235,
+          1.0047428607940674
+        ],
+        "token_offsets": true
+      },
+      "reaction": {
+        "shape": [
+          446363,
+          128
+        ],
+        "dtype": "float16",
+        "documents": 6504,
+        "norm_range": [
+          0.9959172010421753,
+          1.0043340921401978
+        ],
+        "token_offsets": true
+      },
+      "repository_metadata_matches": true
+    },
+    "me5-large": {
+      "examples": {
+        "shape": [
+          46999,
+          1024
+        ],
+        "dtype": "float16",
+        "documents": 46999,
+        "norm_range": [
+          0.9997557997703552,
+          1.0004674196243286
+        ],
+        "token_offsets": false
+      },
+      "reaction": {
+        "shape": [
+          6504,
+          1024
+        ],
+        "dtype": "float16",
+        "documents": 6504,
+        "norm_range": [
+          0.9997561573982239,
+          1.000470519065857
+        ],
+        "token_offsets": false
+      },
+      "repository_metadata_matches": true
+    },
+    "qwen3-emb-0.6b": {
+      "examples": {
+        "shape": [
+          46999,
+          1024
+        ],
+        "dtype": "float16",
+        "documents": 46999,
+        "norm_range": [
+          0.999755859375,
+          1.0004856586456299
+        ],
+        "token_offsets": false
+      },
+      "reaction": {
+        "shape": [
+          6504,
+          1024
+        ],
+        "dtype": "float16",
+        "documents": 6504,
+        "norm_range": [
+          0.9997559189796448,
+          1.000475287437439
+        ],
+        "token_offsets": false
+      },
+      "repository_metadata_matches": true
+    },
+    "qwen3-emb-4b": {
+      "examples": {
+        "shape": [
+          46999,
+          2560
+        ],
+        "dtype": "float16",
+        "documents": 46999,
+        "norm_range": [
+          0.9995568990707397,
+          1.000486969947815
+        ],
+        "token_offsets": false
+      },
+      "reaction": {
+        "shape": [
+          6504,
+          2560
+        ],
+        "dtype": "float16",
+        "documents": 6504,
+        "norm_range": [
+          0.9995527863502502,
+          1.0004879236221313
+        ],
+        "token_offsets": false
+      },
+      "repository_metadata_matches": true
+    },
+    "snowflake-ko": {
+      "examples": {
+        "shape": [
+          46999,
+          1024
+        ],
+        "dtype": "float16",
+        "documents": 46999,
+        "norm_range": [
+          0.9997557997703552,
+          1.0004950761795044
+        ],
+        "token_offsets": false
+      },
+      "reaction": {
+        "shape": [
+          6504,
+          1024
+        ],
+        "dtype": "float16",
+        "documents": 6504,
+        "norm_range": [
+          0.9997559189796448,
+          1.000475287437439
+        ],
+        "token_offsets": false
+      },
+      "repository_metadata_matches": true
+    }
+  },
+  "search": {
+    "rows": 560,
+    "queries": 20,
+    "systems": {
+      "bm25/A": 20,
+      "kure-v1/A": 20,
+      "kure-v1/B": 20,
+      "kure-v1/C": 20,
+      "snowflake-ko/A": 20,
+      "snowflake-ko/B": 20,
+      "snowflake-ko/C": 20,
+      "kanana2-1.3b/A": 20,
+      "kanana2-1.3b/B": 20,
+      "kanana2-1.3b/C": 20,
+      "bge-m3/A": 20,
+      "bge-m3/B": 20,
+      "bge-m3/C": 20,
+      "me5-large/A": 20,
+      "me5-large/B": 20,
+      "me5-large/C": 20,
+      "harrier-0.6b/A": 20,
+      "harrier-0.6b/B": 20,
+      "harrier-0.6b/C": 20,
+      "qwen3-emb-0.6b/A": 20,
+      "qwen3-emb-0.6b/B": 20,
+      "qwen3-emb-0.6b/C": 20,
+      "qwen3-emb-4b/A": 20,
+      "qwen3-emb-4b/B": 20,
+      "qwen3-emb-4b/C": 20,
+      "kure-v2/A": 20,
+      "kure-v2/B": 20,
+      "kure-v2/C": 20
+    },
+    "unique_retrieved_stickers": 1431,
+    "context_changes_A_vs_B": {
+      "bge-m3": {
+        "queries": 20,
+        "top1_changed": 18,
+        "top5_order_changed": 20
+      },
+      "harrier-0.6b": {
+        "queries": 20,
+        "top1_changed": 14,
+        "top5_order_changed": 20
+      },
+      "kanana2-1.3b": {
+        "queries": 20,
+        "top1_changed": 18,
+        "top5_order_changed": 20
+      },
+      "kure-v1": {
+        "queries": 20,
+        "top1_changed": 18,
+        "top5_order_changed": 20
+      },
+      "kure-v2": {
+        "queries": 20,
+        "top1_changed": 17,
+        "top5_order_changed": 20
+      },
+      "me5-large": {
+        "queries": 20,
+        "top1_changed": 18,
+        "top5_order_changed": 20
+      },
+      "qwen3-emb-0.6b": {
+        "queries": 20,
+        "top1_changed": 20,
+        "top5_order_changed": 20
+      },
+      "qwen3-emb-4b": {
+        "queries": 20,
+        "top1_changed": 18,
+        "top5_order_changed": 20
+      },
+      "snowflake-ko": {
+        "queries": 20,
+        "top1_changed": 18,
+        "top5_order_changed": 20
+      }
+    }
+  },
+  "warnings": [
+    "Crawler summary has complete=false; this audit checks the annotated subset",
+    "3204 synthetic example texts occur across splits; these are not independent held-out queries",
+    "Annotations are unreviewed synthetic data; no relevance labels or Recall/MRR supplied",
+    "Context rank changes measure sensitivity, not recommendation correctness",
+    "Query vectors and model revision hashes are absent; search scores cannot be independently reproduced from this archive alone",
+    "embeddinggemma-300m is absent; the supplied embed-main.log reports missing offline weights"
+  ],
+  "failures": []
+}

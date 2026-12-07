@@ -1,0 +1,43 @@
+{
+  "condition": "B",
+  "purpose": "numerical compatibility with original retrieval, not relevance accuracy",
+  "models": {
+    "qwen3-emb-0.6b": {
+      "queries": 20,
+      "same_top1": 18,
+      "same_top5_order": 11,
+      "top5_overlap_fraction": 0.91,
+      "max_score_difference_on_original_top5": 0.0007205189704895254,
+      "changed_top1_cases": [
+        {
+          "query_id": "kakao-67081",
+          "old_top1": "175918-7698925",
+          "new_top1": "173617-7744716",
+          "old_top1_top2_score_margin": 0.0
+        },
+        {
+          "query_id": "kakao-70810",
+          "old_top1": "176666-7655217",
+          "new_top1": "170728-7401780",
+          "old_top1_top2_score_margin": 0.0
+        }
+      ]
+    },
+    "me5-large": {
+      "queries": 20,
+      "same_top1": 20,
+      "same_top5_order": 15,
+      "top5_overlap_fraction": 0.94,
+      "max_score_difference_on_original_top5": 0.0006448114395141147,
+      "changed_top1_cases": []
+    },
+    "bge-m3": {
+      "queries": 20,
+      "same_top1": 20,
+      "same_top5_order": 19,
+      "top5_overlap_fraction": 0.98,
+      "max_score_difference_on_original_top5": 0.00015731754302983347,
+      "changed_top1_cases": []
+    }
+  }
+}

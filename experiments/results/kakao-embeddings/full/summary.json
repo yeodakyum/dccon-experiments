@@ -1,0 +1,130 @@
+{
+  "started_at": "2026-12-05T10:01:14.093975+00:00",
+  "rows": 73384,
+  "unique_texts": 146280,
+  "complete": true,
+  "models": {
+    "qwen3-emb-0.6b": {
+      "model": "qwen3-emb-0.6b",
+      "signature": {
+        "corpus_fingerprint": "01d87634fc23f5d579235ddb34eef7ee4f15fce137ce7a31d3066cd42e1e9da6",
+        "hub_id": "Qwen/Qwen3-Embedding-0.6B",
+        "query_prefix": "Instruct: Given a Korean chat conversation, retrieve example conversations where the same sticker reaction would fit\nQuery:",
+        "dim": 1024,
+        "dtype": "float16",
+        "max_tokens": 512,
+        "device": "cuda"
+      },
+      "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+      "pooling": "lasttoken",
+      "shape": [
+        146280,
+        1024
+      ],
+      "storage_dtype": "float16",
+      "started_at": "2026-12-05T10:01:14.093975+00:00",
+      "completed_at": "2026-12-05T10:06:21.931849+00:00",
+      "encode_seconds": 288.69,
+      "batch_size": 128,
+      "unique_texts_over_max_tokens": 2,
+      "tokenizer_truncation_side": "right",
+      "norm_range": [
+        0.9997557997703552,
+        1.000485897064209
+      ],
+      "vectors_sha256": "3bf5fb4ec184417c4c5035ea78838341db1f7b09eca9a3bf01da13911c53fa81",
+      "bytes": 299581568,
+      "environment": {
+        "torch": "2.14.1+cu130",
+        "transformers": "5.24.1",
+        "sentence-transformers": "6.3.0",
+        "numpy": "2.4.6"
+      },
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "peak_vram_mb": 2906,
+      "sticker_documents": "C:\\Users\\KN\\dccon-experiments\\runs\\embeddings\\strata-2026-11-30\\qwen3-emb-0.6b"
+    },
+    "me5-large": {
+      "model": "me5-large",
+      "signature": {
+        "corpus_fingerprint": "01d87634fc23f5d579235ddb34eef7ee4f15fce137ce7a31d3066cd42e1e9da6",
+        "hub_id": "intfloat/multilingual-e5-large",
+        "query_prefix": "query: ",
+        "dim": 1024,
+        "dtype": "float16",
+        "max_tokens": 512,
+        "device": "cuda"
+      },
+      "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+      "pooling": "mean",
+      "shape": [
+        146280,
+        1024
+      ],
+      "storage_dtype": "float16",
+      "started_at": "2026-12-05T10:10:35.445483+00:00",
+      "completed_at": "2026-12-05T10:12:12.400832+00:00",
+      "encode_seconds": 82.49,
+      "batch_size": 128,
+      "unique_texts_over_max_tokens": 0,
+      "tokenizer_truncation_side": "right",
+      "norm_range": [
+        0.9997557997703552,
+        1.0004748106002808
+      ],
+      "vectors_sha256": "8534c8cc6b77c98c1843803a361833281e46f620178615f69404e955376c557b",
+      "bytes": 299581568,
+      "environment": {
+        "torch": "2.14.1+cu130",
+        "transformers": "5.24.1",
+        "sentence-transformers": "6.3.0",
+        "numpy": "2.4.6"
+      },
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "peak_vram_mb": 2317,
+      "sticker_documents": "C:\\Users\\KN\\dccon-experiments\\runs\\embeddings\\strata-2026-11-30\\me5-large"
+    },
+    "bge-m3": {
+      "model": "bge-m3",
+      "signature": {
+        "corpus_fingerprint": "01d87634fc23f5d579235ddb34eef7ee4f15fce137ce7a31d3066cd42e1e9da6",
+        "hub_id": "BAAI/bge-m3",
+        "query_prefix": "",
+        "dim": 1024,
+        "dtype": "float16",
+        "max_tokens": 512,
+        "device": "cuda"
+      },
+      "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+      "pooling": "cls",
+      "shape": [
+        146280,
+        1024
+      ],
+      "storage_dtype": "float16",
+      "started_at": "2026-12-05T10:06:52.953277+00:00",
+      "completed_at": "2026-12-05T10:08:23.826535+00:00",
+      "encode_seconds": 77.35,
+      "batch_size": 128,
+      "unique_texts_over_max_tokens": 0,
+      "tokenizer_truncation_side": "right",
+      "norm_range": [
+        0.9997557997703552,
+        1.0005000829696655
+      ],
+      "vectors_sha256": "e80c7ed865d9217a9aa8436f315b4a87bd48e1460f5466326be5ed61e853da61",
+      "bytes": 299581568,
+      "environment": {
+        "torch": "2.14.1+cu130",
+        "transformers": "5.24.1",
+        "sentence-transformers": "6.3.0",
+        "numpy": "2.4.6"
+      },
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "peak_vram_mb": 2325,
+      "sticker_documents": "C:\\Users\\KN\\dccon-experiments\\runs\\embeddings\\strata-2026-11-30\\bge-m3"
+    }
+  },
+  "corpus_fingerprint": "01d87634fc23f5d579235ddb34eef7ee4f15fce137ce7a31d3066cd42e1e9da6",
+  "completed_at": "2026-12-05T10:12:46.659541+00:00"
+}

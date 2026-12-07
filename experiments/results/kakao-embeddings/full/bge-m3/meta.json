@@ -1,0 +1,40 @@
+{
+  "model": "bge-m3",
+  "signature": {
+    "corpus_fingerprint": "01d87634fc23f5d579235ddb34eef7ee4f15fce137ce7a31d3066cd42e1e9da6",
+    "hub_id": "BAAI/bge-m3",
+    "query_prefix": "",
+    "dim": 1024,
+    "dtype": "float16",
+    "max_tokens": 512,
+    "device": "cuda"
+  },
+  "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "pooling": "cls",
+  "shape": [
+    146280,
+    1024
+  ],
+  "storage_dtype": "float16",
+  "started_at": "2026-12-05T10:06:52.953277+00:00",
+  "completed_at": "2026-12-05T10:08:23.826535+00:00",
+  "encode_seconds": 77.35,
+  "batch_size": 128,
+  "unique_texts_over_max_tokens": 0,
+  "tokenizer_truncation_side": "right",
+  "norm_range": [
+    0.9997557997703552,
+    1.0005000829696655
+  ],
+  "vectors_sha256": "e80c7ed865d9217a9aa8436f315b4a87bd48e1460f5466326be5ed61e853da61",
+  "bytes": 299581568,
+  "environment": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "sentence-transformers": "6.3.0",
+    "numpy": "2.4.6"
+  },
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "peak_vram_mb": 2325,
+  "sticker_documents": "C:\\Users\\KN\\dccon-experiments\\runs\\embeddings\\strata-2026-11-30\\bge-m3"
+}
