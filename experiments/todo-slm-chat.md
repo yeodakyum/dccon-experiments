@@ -13,6 +13,10 @@
 | 평가 | 스티커 이미지를 보는 모델 판정자 2명이 Good/Neutral/Bad로 블라인드 평가. 결과는 `experiments/results/chat/final-results.json` |
 | 블로그 | `README.md`(영어), `README.ko.md`(한국어), 그림은 `docs/blog/make_figures.py`로 생성 |
 
+## 서버 상태
+
+2026-12-08에 실험을 마친 뒤 `snu-gpu`의 내 계정을 비웠습니다. Docker 이미지와 컨테이너, 사용자 Docker 데몬, 프로젝트 폴더, 모델 캐시(`/mnt/main/nsu102/hf`), 레코드 색인이 모두 없습니다. 다시 돌리려면 `experiments/README.md`의 Setup부터 해야 합니다(사용자 Docker 데몬 시작, 이미지 빌드, 모델 다운로드, 임베더마다 레코드 색인 생성 약 30분).
+
 ## 다시 돌리는 방법
 
 ```bash

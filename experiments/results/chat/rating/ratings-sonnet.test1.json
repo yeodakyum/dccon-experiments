@@ -1,0 +1,1562 @@
+{
+ "T01": {
+  "1": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "눈 반짝이며 혀 내민 신남 표정",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "엄지 척 웃는 아이",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "5521만점 칭찬 문구",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "WA 환호 문구, 칭찬 맥락은 약함",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "팔 들고 울부짖는 모습",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "엄지 척 윙크 캐릭터",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "성공~ 윙크 경례",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "채소 속에서 잠든 캐릭터",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "옆모습 실사 인물, 의미 불명",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "별을 안은 귀여운 캐릭터",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "통과 하트 문구와 미소",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "와~대박 감탄 문구",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "합격이다 말풍선",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "마지막에 엄지 척",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "엄지 내미는 분홍머리 캐릭터",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "수고했어 자막",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "ㄹㅇ이가; 당황 문구와 땀",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "야 지히간 너무 잘하지 칭찬 문구",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "엄.... 문구",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "이상한 곰 표정",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "정체불명 흰 물체",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "뭐야 나랑 동급이잖아 문구",
+   "uncertainty": ""
+  },
+  "23": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "주먹 쥐고 응원하는 캐릭터",
+   "uncertainty": ""
+  }
+ },
+ "T02": {
+  "1": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "돈을 벌어야 해요 문구, 위로는 약함",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "엄지 내미는 분홍머리 캐릭터",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "손으로 입 가린 캐릭터",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "가슴이 아리지 않아 문구",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "안울어요 눈물 글썽",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "나 우울해서 간계밥 됐어 문구",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "정말유감이에요 문구",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "성공~ 윙크 문구, 상황과 상충",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "웃기는 짜장면 문구",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "머리 쓰다듬고 복 글자",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "좋은 일 아닌가~ 말풍선",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "#느려도괜찮아 푯말",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "지폐가 물에 빠져 사라지는 장면",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "돈을 쥐고 얼굴 가린 만두",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "지갑을 죽여라 문구",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "우는 만두들",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "얼굴 가린 분홍머리 캐릭터",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "여적여 문구와 토끼들",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "침대에서 자는 캐릭터",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "눈물 흘리는 상처 난 캐릭터",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "합격이다 말풍선, 상황 불일치",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "머리 쓰다듬어 위로하는 손",
+   "uncertainty": ""
+  },
+  "23": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "무표정 얼굴 클로즈업",
+   "uncertainty": ""
+  },
+  "24": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "어두운 배경의 캐릭터",
+   "uncertainty": ""
+  }
+ },
+ "T03": {
+  "1": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "고맙다 너희들 말풍선",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "감사합니다! 문구와 미소",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "눈물 흘리는 개구리",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "두 손 모은 분홍머리 캐릭터",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "아픈 듯 차 마시는 개구리",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "단떼, 부꺼죠 문구",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "기엽네... 문구",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "쭉 늘어지는 캐릭터",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "팔짱 낀 캐릭터, 감사와 무관",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "ㄹㅇ이가; 당황 문구",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "감사합니다 감사합니다 만화 문구",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "지쳤어~ 문구",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "눕어!! 문구",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "눈 감고 웃는 캐릭터",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "눈 감고 웃는 캐릭터",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "개덥다 문구와 온도계",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "감사합니다! 문구와 윙크",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "정화 문구와 하트",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "수고했어 자막, 감사 아님",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "두 손 모은 캐릭터",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "물고기 영상",
+   "uncertainty": ""
+  }
+ },
+ "T04": {
+  "1": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "얼굴 가린 분홍머리 캐릭터",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "좋아요! 진심 긍정 문구",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "엄지 척 눈물 흘리는 개구리",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "고맙다 너희들 진심 문구",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "팔짱 낀 실사 인물",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "머리 쓰다듬는 손",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "크게 웃는 보라색 캐릭터",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "뇌횡과 호뫼의 죽음 문구",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "굿이에여 문구",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "입 벌린 웃는 캐릭터",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "이미지 불명 장면",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "단떼, 부꺼죠 문구",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "감사합니다 웃음, 진심 느낌",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "ㄹㅇ이가; 당황 문구",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "말이 너무 많네 문구",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "우는 개구리",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "정화 문구, 상황과 무관",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "몰랐어요..! 문구",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "감사합니다! 진심 느낌",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "칼 든 미소 캐릭터",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "웃는 캐릭터",
+   "uncertainty": ""
+  }
+ },
+ "T05": {
+  "1": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "내 고향이 어딧세우스 당황 문구",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "놀란 개구리 표정",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "엄마 외치며 놀라는 통화 모습",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "걱정스러운 눈의 캐릭터",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "좋은 꿈 꿔 문구와 잠든 모습",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "ㄹㅇ이다! 문구",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "비명 지르는 푸른 캐릭터",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "물음표 띄운 캐릭터",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "깜짝 놀란 캐릭터",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "웃는 실사 인물",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "앗 돈이 없구나 문구",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "?! 놀람 표정",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "어떡해... 문구",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "선하 자막 영상",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "개꿀 문구와 웃는 고양이",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "머리 감싸고 어지러운 캐릭터",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "당햇다! 문구",
+   "uncertainty": ""
+  }
+ },
+ "T06": {
+  "1": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "입 벌린 놀란 분홍 캐릭터",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "땀 흘리며 경악한 캐릭터",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "지나가는 군중 실사",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "댓어요 문구, 화난 표정",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "놀란 유령 표정",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "입 벌린 놀란 캐릭터",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "으르렁거리는 강아지",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "헉 문구와 놀란 표정",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "ㄹㅇㅋㅋ 웃음 문구",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "당햇다! 문구",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "우스꽝스러운 얼굴",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "엄먀.. 문구와 놀람",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "웃는 실사 인물",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "눈 크게 뜬 남성",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "그럼 주거! 문구",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "오히려 웃음이 난달까 문구",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "제 정신이 아니예요 해골",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "걱정 가득한 눈의 캐릭터",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "햄스터 캐릭터",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "어떡해... 문구",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "사랑해 자막, 상황 연관 약함",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "숨 참는거에요 문구",
+   "uncertainty": ""
+  },
+  "23": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "엄.. 놀란 눈 캐릭터",
+   "uncertainty": ""
+  },
+  "24": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "헉;; 땀 흘리며 입 가린 캐릭터",
+   "uncertainty": ""
+  }
+ },
+ "T07": {
+  "1": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "예에? 고양이, 수락과 안 맞음",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "안돼 문구, 반대 의미",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "그게 다야? 문구",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "아...? 의아한 표정",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "나 우울해서 마라탕 됐어 문구",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "엄... 문구",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "!?! 놀란 캐릭터",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "먹는 듯한 캐릭터",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "엄.. 놀란 눈 캐릭터",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "나 이거 시러 문구, 거부",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "울부짖는 고양이",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "고양이 영상",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "알아 문구",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "눈물 흘리는 캐릭터",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "넵! 경례 자막",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "뭣 놀란 캐릭터",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "알지에... 어두운 이미지",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "짬뽕 문구, 마라탕과 불일치",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "스탯 화면 캐릭터",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "으아아 으아!? 비명 문구",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "눈 클로즈업",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "예에? 인형",
+   "uncertainty": ""
+  },
+  "23": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "우오옹..! 눈물 캐릭터",
+   "uncertainty": ""
+  },
+  "24": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "밥먹는거 사와요 문구",
+   "uncertainty": ""
+  }
+ },
+ "T08": {
+  "1": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "넵! 경례 자막",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "그걸 내가 어떻게 알아요 문구",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "골계스러운 광경이로군 문구",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "몰랐어요..! 문구",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "검은 얼굴 이미지",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "몽둥이 든 찡그린 캐릭터",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "It's AI 밈",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "알겠습니다앗! 자막",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "미루 해볼래여? 문구",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "말이 너무 많네 문구",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "응, 알아 문구",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "알지에... 어두운 이미지",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "클로즈업 캐릭터 얼굴",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "질문 장면 실사 영상",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "그럴만두하네... 문구",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "응... 그렇구나... 문구, 성의 낮음",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "음료 마시는 고양이",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "알아 문구",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "알아 문구",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "알아. 문구",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "담요 속 고양이",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "응- 문구",
+   "uncertainty": ""
+  },
+  "23": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "눈 감은 체념 표정",
+   "uncertainty": ""
+  },
+  "24": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "알아요. 문구",
+   "uncertainty": ""
+  }
+ },
+ "T09": {
+  "1": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "무표정 얼굴 클로즈업",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "경례하며 웃는 캐릭터",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "미찼지!!!!! 흥분 문구",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "나 우울해서 케잌 됐어 문구",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "끝나다 문구와 꽃밭",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "끝나다.. 문구, 지친 분위기",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "책 든 실사 인물",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "춤추는 치즈, 기쁨 표현",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "지폐 위에 누운 캐릭터",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "웃는 만화 얼굴",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "장난 똥 때리나 문구",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "다행다행~ 안도 문구",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "의자에 앉아 쉬는 캐릭터",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "눈 가린 캐릭터",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "웃는 고양이",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "망호 게임 화면 고양이",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "수고했어 자막, 본인이 할 말 아님",
+   "uncertainty": ""
+  }
+ },
+ "T10": {
+  "1": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "어두운 애니 장면",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "웃는 실사 얼굴",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "절규하는 그림",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "깨진 접시",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "미찼지!!!!! 흥분 문구",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "노트북에 커피 쏟는 장면",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "어두운 장면",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "다음화 개볼빙의 부활 문구",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "절망 애니 장면",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "유 문구와 쓰러지는 캐릭터",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "불타는 집",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "울부짖는 파란 이모지",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "울며 소리치는 개구리",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "다행다행~ 안도 문구",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "밤하늘 속 캐릭터",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "눈 클로즈업",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "터져서 없어짐 문구",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "방금 그 말 문구, 불일치",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "울며 소리치는 인물",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "턱 괴고 웃는 실사",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "눈물 흘리는 개구리",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "폭발 장면과 캐릭터",
+   "uncertainty": ""
+  },
+  "23": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "끝나다.. 문구와 물에 잠긴 캐릭터",
+   "uncertainty": ""
+  },
+  "24": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "끝나다 문구와 꽃밭, 분위기 상충",
+   "uncertainty": ""
+  }
+ },
+ "T11": {
+  "1": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "어두운 배경 캐릭터",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "우는 듯 안고 자는 캐릭터",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "눈물 글썽 상처 난 캐릭터",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "고생해쏘 자막",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "개꿀 문구와 웃는 고양이",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "폭발 장면",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "안아주겠어 포옹 자막",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "지쳐 쓰러진 캐릭터",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "우는 만두들",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "쓰러지는 캐릭터",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "수고했어 자막",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "춤추는 실사 인물",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "우유 마시는 고양이",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "가슴이 아리지 않아 문구",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "너무 괴로워 나는 자막, 본인 호소",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "정말 험난한 여정이였어 문구",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "안아줘요 문구",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "차 마시는 개구리",
+   "uncertainty": ""
+  }
+ },
+ "T12": {
+  "1": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "우는 듯 잠든 캐릭터",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "토끼 인형 든 캐릭터",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "우는 만두들",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "쭉 문구와 놀란 캐릭터",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "어두운 배경 캐릭터",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "아기 안은 실사 인물",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "안아줘요 문구",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "서로 안아주는 캐릭터",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "고생해쏘 자막",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "안아주겠어 포옹 자막",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "가슴이 아리지 않아 문구",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "싸우는 고양이",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "머리 쓰다듬는 손",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "눕어!! 문구",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "서로 안아 위로하는 캐릭터",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "정말 험난한 여정이였어 문구",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "어울리는지 불분명한 중립",
+   "visual_evidence": "안아줘요 문구",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "good",
+   "reason": "답장 맥락에 자연스럽게 어울림",
+   "visual_evidence": "수고했어 자막",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "맥락과 어긋나거나 부적절",
+   "visual_evidence": "안울어요... 문구, 위로 맥락과 어긋남",
+   "uncertainty": ""
+  }
+ }
+}

@@ -154,13 +154,14 @@ def progression(d):
          [t(f"{summary['successful']:,} records", f"레코드 {summary['successful']:,}건"),
           t(f"{summary['examples']:,} example messages", f"예시 메시지 {summary['examples']:,}개")],
          t("Valid in structure; meaning is unreviewed.", "구조는 유효하지만 의미는 검수되지 않았다.")),
-        (t("Embedding comparison", "임베딩 비교"), t("Which model, which document?", "어떤 모델, 어떤 문서?"),
-         [t(f"{models - 1} embedders + BM25 encoded", f"임베더 {models - 1}종 + BM25 인코딩"),
+        (t("Embedding comparison", "임베딩 비교"), t("Which model retrieves usable stickers?", "어떤 모델이 쓸 만한 스티커를 찾는가?"),
+         [t(f"{models - 1} embedders + BM25, 20 chats, human-rated", f"임베더 {models - 1}종 + BM25, 대화 20개, 사람 평가"),
           t(f"{len(EMBEDDERS)} carried forward", f"그중 {len(EMBEDDERS)}종 사용")],
-         t("Models rarely return the same stickers; no relevance labels yet.", "모델마다 결과가 거의 겹치지 않으며, 적합성 라벨은 아직 없다.")),
-        (t("SLM workflows", "SLM 워크플로"), "Qwen3.5-4B",
-         [t("1: generate a record, then retrieve", "1: 레코드 생성 후 검색"), t("2: retrieve, then select", "2: 검색 후 선택")],
-         t("Where should the SLM read the conversation?", "SLM은 어느 단계에서 대화를 읽어야 하는가?")),
+         t("A usable sticker is often among the five, yet most suggestions are rated Bad.", "다섯 개 안에 쓸 만한 스티커가 있는 경우는 많지만, 추천 대부분은 Bad로 평가된다.")),
+        (t("Final comparison", "최종 비교"), t("Qwen3.5-4B + three embedders", "Qwen3.5-4B + 임베더 3종"),
+         [t("random, reply, context, generated query, SLM selection", "무작위, 답장, 맥락, 생성 질의, SLM 선택"),
+          t(f"{sum(found['cases'] for found in d['results']['sets'].values())} conversations, blind model judges", f"대화 {sum(found['cases'] for found in d['results']['sets'].values())}개, 블라인드 모델 판정")],
+         t("Does context, a generated query, or SLM selection improve the one sticker returned?", "맥락, 생성 질의, SLM 선택이 최종 스티커 하나를 개선하는가?")),
     ]
     cards = []
     for number, (name, model, facts, lesson) in enumerate(steps, 1):

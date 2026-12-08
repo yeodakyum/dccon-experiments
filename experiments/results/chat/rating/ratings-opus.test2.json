@@ -1,0 +1,1664 @@
+{
+ "T13": {
+  "1": {
+   "label": "good",
+   "reason": "Angry '되겠냐고!' is an emphatic playful refusal matching '안 돼'.",
+   "visual_evidence": "Caption '되겠냐고!' with anger mark and clenched fist.",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "Caption repeats 'no, no' in a playful teasing way, fitting the sisterly refusal.",
+   "visual_evidence": "Two women dancing with subtitle '(안돼~ 안돼~)'.",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "bad",
+   "reason": "Cheerful '언니에요 ㅎㅎ' thumbs-up reads like the sister's flattery, not a refusal.",
+   "visual_evidence": "Smiling character giving thumbs up with '언니에요 ㅎㅎ'.",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "A casual dance conveys no refusal, though could be read as teasing.",
+   "visual_evidence": "Pink-haired character swaying/dancing with no caption.",
+   "uncertainty": "Intent of the dance is unclear."
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "Hesitant '엄...' weakens a firm no but is not clearly wrong.",
+   "visual_evidence": "Character with flat expression and caption '엄...'.",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "Shouting could be a loud 'no', but nothing indicates refusal specifically.",
+   "visual_evidence": "Miku shouting with a yellow beam from her mouth.",
+   "uncertainty": "Shout content unknown."
+  },
+  "7": {
+   "label": "good",
+   "reason": "Large 'NO' with a frowning face is a direct refusal.",
+   "visual_evidence": "Pink bun with angry face and 'NO' / 'ONO!O' lettering.",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "bad",
+   "reason": "Tells the other to just eat on their own, contradicting the refusal.",
+   "visual_evidence": "Caption '메뉴 추천 그만 받고 니 알아서 처 먹어' with fried chicken.",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "Screaming could express dismay at losing the ice cream but does not say no.",
+   "visual_evidence": "Girl screaming with '으아아 으아!?' caption.",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "Caption is the requester's line asking to be given one, not the refuser's.",
+   "visual_evidence": "Caption '싫다도 아닌거 같은데 하나만 줘여'.",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "bad",
+   "reason": "Iced-coffee meme is unrelated to refusing.",
+   "visual_evidence": "Wolves with iced coffee and caption '개추 워도 얼죽아'.",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "Dark horror-like movie scene has no connection to the playful refusal.",
+   "visual_evidence": "Dark frames of a creature and a frightened woman.",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "Speech bubble says exactly '안돼'.",
+   "visual_evidence": "Chibi character under a '안돼' speech bubble.",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "'As long as it's not me' does not match refusing the ice cream.",
+   "visual_evidence": "Shocked old man with caption '나만 아니면 돼!'.",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "bad",
+   "reason": "'부활' (resurrection) is unrelated to refusing.",
+   "visual_evidence": "Fierce girl with '부! 활!' text.",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "good",
+   "reason": "Repeated '아뇨' is an emphatic no.",
+   "visual_evidence": "Two anime girls with caption '아뇨아뇨아뇨 아뇨아녀'.",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "Manga panel with '안돼' directly matches the reply.",
+   "visual_evidence": "Line-art face beside large '안돼' text.",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "good",
+   "reason": "Cat swatting away a reaching hand visually says 'don't touch', a playful refusal.",
+   "visual_evidence": "Orange cat batting at a hand reaching toward it.",
+   "uncertainty": "No caption; relies on the action."
+  },
+  "19": {
+   "label": "good",
+   "reason": "Caption '안돼요임!!' is a cute emphatic no.",
+   "visual_evidence": "Teary-eyed nun character with '안돼요임!!'.",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "Skeptical look could react to the flattery but does not convey refusal.",
+   "visual_evidence": "Man in orange cap with a puzzled, squinting face.",
+   "uncertainty": ""
+  }
+ },
+ "T14": {
+  "1": {
+   "label": "good",
+   "reason": "'돌려줘' demands the earlier 300k back, a fitting reason for refusing a new loan.",
+   "visual_evidence": "Monster and animal yelling '돌려줘 돌려줘'.",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "Thought bubble with an X could hint at 'no', but it is the X logo and the cat looks blank.",
+   "visual_evidence": "White cat with a thought bubble containing the X logo.",
+   "uncertainty": "Unclear whether X means no or the brand."
+  },
+  "3": {
+   "label": "good",
+   "reason": "Empty wallet and 'have to earn money' humorously backs the refusal to lend.",
+   "visual_evidence": "Empty wallet with caption '돈을 벌어야 해요'.",
+   "uncertainty": "Could also be read as the user asking for money."
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "'Not playing this, bye' signals refusal but references a game and is harsh.",
+   "visual_evidence": "Angry pink-haired girl with '개병X겜 안함ㅅㄱ'.",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "bad",
+   "reason": "Excited sparkling clapping conflicts with a refusal.",
+   "visual_evidence": "Purple-haired girl clapping with sparkles.",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "bad",
+   "reason": "'As long as it's not me' does not fit refusing a loan.",
+   "visual_evidence": "Shocked old man with '나만 아니면 돼!'.",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "Repeated '안돼' with a wagging finger is a clear refusal.",
+   "visual_evidence": "Girl wagging finger under scrolling '안돼안돼안돼'.",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "Empty wallet 'have to earn money' meme supports refusing to lend.",
+   "visual_evidence": "Girl praying beside an empty wallet with '돈을 벌어야 해요'.",
+   "uncertainty": "Could also be read as begging for money."
+  },
+  "9": {
+   "label": "bad",
+   "reason": "Tearful sadness does not match a firm refusal.",
+   "visual_evidence": "Woman crying in a dim movie scene.",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "good",
+   "reason": "'아니다.' with a NO sign is a firm refusal.",
+   "visual_evidence": "Stern man with '아니다.' and a wooden 'NO' sign.",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "bad",
+   "reason": "'부활' is unrelated to the money request.",
+   "visual_evidence": "Fierce girl with '부! 활!'.",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "'Buy me this' is the requester's stance, opposite to refusing.",
+   "visual_evidence": "Caption '이거사줘' with pleading character.",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "Subtitle '안돼~ 안돼~' directly refuses.",
+   "visual_evidence": "Two women dancing with '(안돼~ 안돼~)'.",
+   "uncertainty": "Light tone for a money refusal."
+  },
+  "14": {
+   "label": "bad",
+   "reason": "'I'm not crying!' is unrelated to refusing a loan.",
+   "visual_evidence": "Pouting girl with '안운다고!'.",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "good",
+   "reason": "'되겠냐고!' angrily rejects the outrageous request.",
+   "visual_evidence": "Witch-hat girl with anger mark and '되겠냐고!'.",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "good",
+   "reason": "Manga panel '안돼' matches the reply.",
+   "visual_evidence": "Line-art face with large '안돼'.",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "Pepe holding NO sign is a clear refusal.",
+   "visual_evidence": "Pepe holding a blue 'NO' sign.",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "good",
+   "reason": "Same Pepe NO sign, a clear refusal.",
+   "visual_evidence": "Pepe holding a blue 'NO' sign.",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "'Biologically, yes' is unrelated and implies agreement.",
+   "visual_evidence": "Manga boy saying '생물학적으로는 그렇다'.",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "'안돼요임!!' is an emphatic no.",
+   "visual_evidence": "Nun character with '안돼요임!!'.",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "Pointing 'give it' line reads as asking for something, not refusing.",
+   "visual_evidence": "Blonde girl pointing with caption '줘제이야~!'.",
+   "uncertainty": "Caption meaning slightly unclear."
+  }
+ },
+ "T15": {
+  "1": {
+   "label": "good",
+   "reason": "Knowing laugh fits teasing 'I knew it' about the broken diet.",
+   "visual_evidence": "Green-haired girl laughing with eyes closed, hand at chin.",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "Shows someone eating fried food, matching the topic but not the 'knew it' reaction.",
+   "visual_evidence": "Woman biting fried food with chopsticks.",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "bad",
+   "reason": "Depression pun about plastic is unrelated.",
+   "visual_evidence": "Bottles with '나 우울해서 폴리에틸렌 테레프탈레이트 됐어..'.",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "Cat sneaking a snack loosely parallels diet cheating but does not express 'knew it'.",
+   "visual_evidence": "Cat taking a chip from a bag onto a scale.",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "bad",
+   "reason": "Cursing 'no' conflicts with the light teasing reply.",
+   "visual_evidence": "Dark silhouette with '안돼 X발'.",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "good",
+   "reason": "'That's about right!' with smug thumbs up matches 'I knew it'.",
+   "visual_evidence": "Smug character giving thumbs up with '그정도 맞음!'.",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "bad",
+   "reason": "Depression/sundae pun is unrelated.",
+   "visual_evidence": "Crying sundae with '나 우울해서 순대 됐어..'.",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "Gleeful clapping could be mocking but is not clearly 'I knew it'.",
+   "visual_evidence": "Voldemort laughing and clapping on a couch.",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "Playful dancing pose is cheerful but carries no knowing reaction.",
+   "visual_evidence": "Chibi girl bouncing with finger gestures.",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "Thumbs up could be ironic approval but does not express foreseeing it.",
+   "visual_evidence": "Anime girl giving a thumbs up.",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "Zooming staring face with tongue out is goofy and ambiguous.",
+   "visual_evidence": "Character with large round glasses zooming in, tongue out.",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "Cute figure smiling has no link to the teasing reply.",
+   "visual_evidence": "Penguin-hooded doll smiling.",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "bad",
+   "reason": "Shocked expression contradicts 'I knew it'.",
+   "visual_evidence": "Cat with wide eyes and shock lines.",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "good",
+   "reason": "Arms-crossed smug stance suits an 'I knew it' remark.",
+   "visual_evidence": "Blonde girl standing with arms crossed and a confident look.",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "'I'll admit it' concedes rather than predicts; loosely positive.",
+   "visual_evidence": "Smiling woman with OK sign and '인정하겠어'.",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "Eating emoji matches the topic of food but not the reaction.",
+   "visual_evidence": "Blue emoji munching a cookie.",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "Smug knowing face with hand on chin fits 'I knew it'.",
+   "visual_evidence": "Pixel girl with smug grin, hand on chin.",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "Blank face then thumbs up gives mild approval, not a knowing tease.",
+   "visual_evidence": "Blonde character expressionless, then thumbs up.",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "Burger-buying caption is unrelated to the reply.",
+   "visual_evidence": "Burger with '그들을 구하려면 싸이버거를 잔뜩 사야하지에..'.",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "bad",
+   "reason": "Double middle fingers is too hostile for friendly teasing.",
+   "visual_evidence": "Angry character flipping two middle fingers.",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "Doll in the rain with cheek pinch is unrelated.",
+   "visual_evidence": "Penguin doll with umbrella, cheek being pinched.",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "neutral",
+   "reason": "'흠...' skeptical smile could suit a knowing remark but is mild.",
+   "visual_evidence": "Woman with headphones and '흠...' subtitle.",
+   "uncertainty": ""
+  },
+  "23": {
+   "label": "neutral",
+   "reason": "Fist bump shows solidarity, not 'I knew it'.",
+   "visual_evidence": "Pepe extending a fist.",
+   "uncertainty": ""
+  },
+  "24": {
+   "label": "good",
+   "reason": "'그럴만두하네' (that figures) closely matches 'I knew it'.",
+   "visual_evidence": "Dumpling dog with '그럴만두하네...'.",
+   "uncertainty": ""
+  }
+ },
+ "T16": {
+  "1": {
+   "label": "good",
+   "reason": "'What can you do~' resignation fits expecting the senior's no-show.",
+   "visual_evidence": "Sunglasses character with '뭐 어쩌겠어요~'.",
+   "uncertainty": "Cheerful tone may feel light for a frustrated friend."
+  },
+  "2": {
+   "label": "bad",
+   "reason": "'Lovely and sly' is unrelated to the group-project complaint.",
+   "visual_evidence": "Smirking girl with '사랑스럽고 음험함'.",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "good",
+   "reason": "'그럴만두하네' (that figures) matches 'I knew it'.",
+   "visual_evidence": "Dumpling dog with '그럴만두하네...'.",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "bad",
+   "reason": "Nervous '눈치' sweating does not convey foreseeing the outcome.",
+   "visual_evidence": "Character glancing nervously with sweat and '눈치'.",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "good",
+   "reason": "'That's about right!' matches the 'knew it' judgment.",
+   "visual_evidence": "Smug thumbs-up with '그정도 맞음!'.",
+   "uncertainty": "Cheerfulness may be slightly off for the friend's trouble."
+  },
+  "6": {
+   "label": "bad",
+   "reason": "Cheerful 'I'll admit it' does not match a resigned 'I knew it'.",
+   "visual_evidence": "Smiling woman with OK sign and '인정하겠어'.",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "Arms-crossed knowing stance suits 'I knew it'.",
+   "visual_evidence": "Blonde girl standing with arms crossed.",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "bad",
+   "reason": "Colorful character on a ladybug has no relation.",
+   "visual_evidence": "Green-haired character riding a ladybug.",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "Flailing distress could echo the bad situation but not the user's knowing tone.",
+   "visual_evidence": "Maid girl clutching her head with closed eyes.",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "'For real!' agrees loosely but does not express having foreseen it.",
+   "visual_evidence": "Wide-eyed girl with 'ㄹㅇ이에요!'.",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "Sardonic 'quite a comical sight' could mock the senior but is off-angle.",
+   "visual_evidence": "Caption '자못... 골계스러운 광경이로군.'",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "'I clearly asked?' does not fit the situation.",
+   "visual_evidence": "Teary character with '분명 물었는데?'.",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "bad",
+   "reason": "Happy 'I like it!' conflicts with the frustrating news.",
+   "visual_evidence": "Smiling girl with '좋아요!'.",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "Pepe with hands on face is ambiguous between smug and embarrassed.",
+   "visual_evidence": "Pepe holding his cheeks.",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "Casual chat clip with '맞습니다' subtitle only weakly agrees.",
+   "visual_evidence": "Two women talking, subtitles '맞나?' and '맞습니다'.",
+   "uncertainty": "Subtitles are tiny."
+  },
+  "16": {
+   "label": "good",
+   "reason": "'응, 알아' (yeah, I know) closely matches 'I knew it'.",
+   "visual_evidence": "Character with '응, 알아'.",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "bad",
+   "reason": "Surprised face contradicts 'I knew it'.",
+   "visual_evidence": "Woman with wide surprised eyes.",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "'Yes, right' agrees but is upbeat rather than knowing.",
+   "visual_evidence": "Chibi with '응! 맞아'.",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "Doorbell storm footage is unrelated.",
+   "visual_evidence": "Person blown away on a porch in strong wind.",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "Peeking smug face could hint at knowingness but is vague.",
+   "visual_evidence": "Character peeking from the side with a slight smirk.",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "Surprised dumplings contradict 'I knew it'.",
+   "visual_evidence": "Dumplings with a red exclamation mark.",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "neutral",
+   "reason": "Deadpan cat stare could suit a flat 'knew it' but is ambiguous.",
+   "visual_evidence": "Tabby cat staring at the camera.",
+   "uncertainty": ""
+  }
+ },
+ "T17": {
+  "1": {
+   "label": "good",
+   "reason": "Excited sparkling-eyed reaction fits a delighted 'oh really?'.",
+   "visual_evidence": "Blonde girl with wide red sparkling eyes and open mouth holding a star.",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "'ㄹㅇ이가;' (for real?) with starry eyes matches the amazed question.",
+   "visual_evidence": "Goggled girl with star eyes and caption 'ㄹㅇ이가;'.",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "Pinching gesture is ambiguous and shows no clear surprise or joy.",
+   "visual_evidence": "Man in cap making a small pinch gesture near his mouth.",
+   "uncertainty": "Gesture meaning unclear."
+  },
+  "4": {
+   "label": "good",
+   "reason": "Sparkly, awed face suits amazement at front-row seats.",
+   "visual_evidence": "Miku with shining eyes and open mouth, sparkles around.",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "good",
+   "reason": "Joyful cheering conveys excitement about the good news.",
+   "visual_evidence": "Man in suit laughing and waving excitedly.",
+   "uncertainty": "Context of the clip is unrelated."
+  },
+  "6": {
+   "label": "good",
+   "reason": "Celebration with joyful tears fits the exciting news.",
+   "visual_evidence": "Cat in party hat crying happy tears.",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "Arms-up cheering expresses excitement.",
+   "visual_evidence": "Pink blob raising both arms, laughing.",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "'ㄹㅇ인가요;' (is it real?) matches 'oh really?'.",
+   "visual_evidence": "Girl with sparkling eyes and caption 'ㄹㅇ인가요;'.",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "good",
+   "reason": "Face moving from neutral to wide-mouthed delight conveys surprised excitement.",
+   "visual_evidence": "Woman's face approaching camera, smiling then mouth open.",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "Hesitant '엄....' contradicts the excited reaction.",
+   "visual_evidence": "Girl with flat expression and caption '엄....'.",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "Cat looking upward carries no clear reaction to the news.",
+   "visual_evidence": "Orange cat gazing upward.",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "'줄서겠어' (I'll line up) has a loose concert link but does not express surprise.",
+   "visual_evidence": "K-pop style group posing with caption '줄서겠어'.",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "'맞나?' subtitle loosely asks 'really?' but the clip is low-energy.",
+   "visual_evidence": "Two women chatting, subtitles '맞나?' and '맞습니다'.",
+   "uncertainty": "Subtitles are tiny."
+  },
+  "14": {
+   "label": "bad",
+   "reason": "Sliding character with heart and refresh arrows has no link to the reply.",
+   "visual_evidence": "Pink-haired chibi sliding with heart and green arrows.",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "bad",
+   "reason": "Magical attack scene is unrelated.",
+   "visual_evidence": "Character in witch hat casting a glowing spell.",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "bad",
+   "reason": "'무리야..!' (impossible / can't) conveys despair, not happy surprise.",
+   "visual_evidence": "Teary girl with caption '무리야..!'.",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "bad",
+   "reason": "'당했다!' (got got) does not fit reacting to good news.",
+   "visual_evidence": "Chibi tumbling with caption '당했다!'.",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "good",
+   "reason": "'와아~' cheering with arms up conveys excited amazement.",
+   "visual_evidence": "Girl in yellow hat raising arms with '와아~'.",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "Wide sparkling awed eyes fit amazement.",
+   "visual_evidence": "Miku with huge sparkling eyes holding a star.",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "'이거 진짜에요?' directly asks 'is this real?'.",
+   "visual_evidence": "Cat character with speech bubble '이거 진짜에요?'.",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "neutral",
+   "reason": "Celebratory 'spread your dreams' is upbeat but not a 'really?' reaction.",
+   "visual_evidence": "Woman with blue gloves raising hands, subtitle '꿈을 펼쳐~'.",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "good",
+   "reason": "'레전드' with stunned eyes expresses amazement at the seats.",
+   "visual_evidence": "Wide-eyed girl with caption '레전드어이X'.",
+   "uncertainty": "Caption wording slightly unclear."
+  },
+  "23": {
+   "label": "good",
+   "reason": "Clasped hands and happy face convey excitement.",
+   "visual_evidence": "Blonde girl clasping hands, smiling with eyes closed.",
+   "uncertainty": ""
+  },
+  "24": {
+   "label": "neutral",
+   "reason": "Screaming with hands on head could be excitement or horror.",
+   "visual_evidence": "Orange-haired character screaming, hands on head.",
+   "uncertainty": "Emotion is ambiguous."
+  }
+ },
+ "T18": {
+  "1": {
+   "label": "neutral",
+   "reason": "Blank grinning face shows no clear skepticism or surprise.",
+   "visual_evidence": "Hooded chibi with glowing eyes and slight grin.",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "bad",
+   "reason": "'돈벌겠어' (I'll make money) endorses the dubious scheme against the user's skepticism.",
+   "visual_evidence": "Woman holding cash with caption '돈벌겠어'.",
+   "uncertainty": "Could be used sarcastically."
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "Casual dance does not express doubt about the offer.",
+   "visual_evidence": "Pink-haired character swaying.",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "Deadpan cat stare might imply skepticism but is vague.",
+   "visual_evidence": "Tabby cat staring at the camera.",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "bad",
+   "reason": "Caption about 'cracking' before anyone gets hurt is unrelated.",
+   "visual_evidence": "Manga panel with '누구도 상처입기전에 크랙을 하지 말았어야죠!!'.",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "Surprised face matches 'really?' literally but not the skeptical tone.",
+   "visual_evidence": "Purple-haired girl with mouth open in surprise.",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "'예에?!?' expresses incredulous disbelief at the scheme.",
+   "visual_evidence": "Plush doll staring with caption '예에?' and '!?'.",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "bad",
+   "reason": "Caption about a male not leaving offspring is unrelated.",
+   "visual_evidence": "Manga panel '그 수컷은 자손을 남길 수 없기 때문이다'.",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "FX risk-warning screenshot sardonically hints at the danger but is not a reaction.",
+   "visual_evidence": "Dark screen with Japanese FX risk warning text.",
+   "uncertainty": "Mostly topic overlap."
+  },
+  "10": {
+   "label": "good",
+   "reason": "'엥?' with a doubtful pose conveys skeptical 'really?'.",
+   "visual_evidence": "Blonde girl with finger on chin and '엥?'.",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "Chibi turning around has no clear meaning here.",
+   "visual_evidence": "Blue-haired chibi spinning to show her back.",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "Serious cat close-up could suggest doubt but is ambiguous.",
+   "visual_evidence": "Close-up of cat's wide eyes.",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "'예에?' against a burning background conveys alarmed disbelief.",
+   "visual_evidence": "Purple-haired girl with '예에?' and fire behind.",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "good",
+   "reason": "'이거 진짜에요?' directly asks if it is real.",
+   "visual_evidence": "Cat character with '이거 진짜에요?'.",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "Shocked scream fits disbelief but is over-intense and not clearly skeptical.",
+   "visual_evidence": "Pixel girl screaming with shock lines.",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "Reading an FX intro book overlaps the topic but suggests getting interested.",
+   "visual_evidence": "Pink-haired girl reading 'FXとは' page.",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "'예에?' with shocked face conveys incredulity.",
+   "visual_evidence": "K-On girl with '예에?' and fire background.",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "FX textbook scene overlaps the topic only.",
+   "visual_evidence": "School girls with a book titled 'FX 超入門書'.",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "'!?!' surprise reads as an incredulous 'really?'.",
+   "visual_evidence": "Red-white creature with '!?!' and open mouth.",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "'ㄹㅇ인가요;' (is it real?) matches the doubtful question.",
+   "visual_evidence": "Rotating chibi with 'ㄹㅇ인가요;'.",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "Character on a ladybug is unrelated.",
+   "visual_evidence": "Green-haired character riding a ladybug.",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "neutral",
+   "reason": "'맞나?' subtitle loosely asks 'really?' but the clip is flat.",
+   "visual_evidence": "Two women chatting with subtitles '맞나?' / '맞습니다'.",
+   "uncertainty": "Subtitles are tiny."
+  },
+  "23": {
+   "label": "good",
+   "reason": "'ㄹㅇ입니까?' with shocked face asks 'for real?'.",
+   "visual_evidence": "Sweating chibi with 'ㄹㅇ입니까?'.",
+   "uncertainty": ""
+  },
+  "24": {
+   "label": "good",
+   "reason": "Stunned open-mouthed cat conveys disbelief.",
+   "visual_evidence": "Orange cat staring with mouth agape.",
+   "uncertainty": ""
+  },
+  "25": {
+   "label": "good",
+   "reason": "'ㄹㅇ인가요;' with sweat drops conveys doubtful 'really?'.",
+   "visual_evidence": "Girl with sparkling eyes and 'ㄹㅇ인가요;'.",
+   "uncertainty": ""
+  },
+  "26": {
+   "label": "good",
+   "reason": "Pepe gasping with hand at mouth conveys 'oh, really?'.",
+   "visual_evidence": "Pepe covering mouth with wide eyes.",
+   "uncertainty": ""
+  }
+ },
+ "T19": {
+  "1": {
+   "label": "neutral",
+   "reason": "Blank fluffy creature shows no appetite or envy.",
+   "visual_evidence": "White fluffy creature sitting with round eyes.",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "bad",
+   "reason": "Plush doll close-up has no relation to the food.",
+   "visual_evidence": "Close-up of a red-haired plush doll.",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "Pleasant smile is mildly positive but not about food.",
+   "visual_evidence": "Green-haired anime girl smiling.",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "Partial crawling character conveys nothing specific.",
+   "visual_evidence": "Pink-haired chibi cropped, peeking.",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "bad",
+   "reason": "Depression/sundae pun is unrelated to admiring the pork.",
+   "visual_evidence": "Crying sundae with '나 우울해서 순대 됐어..'.",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "good",
+   "reason": "Subtitle '오 맛있겠다' matches the reply exactly with an eating reaction.",
+   "visual_evidence": "Man chewing with subtitle '오 맛있겠다'.",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "Smug sipping Pepe is not clearly about food envy.",
+   "visual_evidence": "Pepe in penguin hood sipping a drink.",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "'(너무 맛있어)' conveys deliciousness fitting the food talk.",
+   "visual_evidence": "Woman covering mouth with subtitle '(너무 맛있어)'.",
+   "uncertainty": "Implies tasting rather than just looking."
+  },
+  "9": {
+   "label": "good",
+   "reason": "Drooling with chopsticks shows craving the food.",
+   "visual_evidence": "Pixel girl drooling, flushed, holding chopsticks.",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "'아닌대' (no it's not) contradicts the reply.",
+   "visual_evidence": "Girl pouting with caption '아닌대'.",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "'Steak, yay!' with meat dish expresses meat appetite.",
+   "visual_evidence": "Cat beside steak with '궁밥 조아 스테이크 조아!'.",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "Smiling fluffy creature is generic.",
+   "visual_evidence": "White fluffy creature smiling.",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "Burger meme shows food but not a 'looks tasty' reaction.",
+   "visual_evidence": "Black cat next to burger with 'Borgir'.",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "Depression/gamjatang pun is unrelated.",
+   "visual_evidence": "Stew with '나 우울해서 감자탕 됐어..'.",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "good",
+   "reason": "Tongue-out licking conveys 'yum'.",
+   "visual_evidence": "Gray cat licking with tongue out.",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "Sparkling eyes could show interest but are not tied to food.",
+   "visual_evidence": "Girl with sparkling eyes pointing.",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "Excited reaction over a dish conveys tasty-looking food.",
+   "visual_evidence": "Yellow chick bouncing excitedly over a glistening dish.",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "Pepe holding cheeks is ambiguous.",
+   "visual_evidence": "Pepe with hands on cheeks.",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "'웃기는 짬뽕이네~' means 'you're ridiculous', mismatching admiration.",
+   "visual_evidence": "Girl with jjamppong and caption '웃기는 짬뽕이네~'.",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "Popcorn-watching bun suggests spectating, not appetite.",
+   "visual_evidence": "Bun eating popcorn with surprised eyes.",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "neutral",
+   "reason": "Food-eating meme overlaps topic but caption asks what to eat.",
+   "visual_evidence": "Girls before a huge dish with '뭘 먹어야 잘먹었다고 소문이 날까?'.",
+   "uncertainty": ""
+  }
+ },
+ "T20": {
+  "1": {
+   "label": "bad",
+   "reason": "'웃기는 짬뽕이네~' (you're ridiculous) does not match saying it looks tasty.",
+   "visual_evidence": "Girl with jjamppong and caption '웃기는 짬뽕이네~'.",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "Subtitle '오 맛있겠다' matches the reply exactly.",
+   "visual_evidence": "Man chewing with subtitle '오 맛있겠다'.",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "Happy pizza eating is food-positive but not a reaction to the friend's dish.",
+   "visual_evidence": "Character munching a pizza slice.",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "Blissful eating conveys 'yum', supporting 'looks tasty'.",
+   "visual_evidence": "Pink-haired chibi happily eating kimbap and tteokbokki.",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "Starry-eyed look shows interest but no clear food reaction.",
+   "visual_evidence": "Goggled girl with star eyes, mouth moving.",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "good",
+   "reason": "Drooling conveys craving the food.",
+   "visual_evidence": "Cat drooling a long stream with a drink nearby.",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "bad",
+   "reason": "Spinning dance pose is unrelated to the food.",
+   "visual_evidence": "Horned chibi girl turning around.",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "Excited reaction over a dish conveys appetite.",
+   "visual_evidence": "Yellow chick bouncing over a glistening dish.",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "good",
+   "reason": "Gleeful eating conveys deliciousness.",
+   "visual_evidence": "Blonde girl happily slurping a bowl of food.",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "Glaring dark-makeup face conflicts with the positive reply.",
+   "visual_evidence": "Pale girl with dark eye makeup glaring.",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "Calm eating with a bowl is food-related but low-energy.",
+   "visual_evidence": "Pink chibi with bowl and spoon.",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "Character with rope and stick has no link to food praise.",
+   "visual_evidence": "Pink chibi holding a stick with rope.",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "Eager diner with fork and knife conveys 'looks tasty'.",
+   "visual_evidence": "Dumpling holding fork and knife over a drumstick, smiling.",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "good",
+   "reason": "'이건 미식이네요' (this is gourmet) praises the dish, playfully even if burnt.",
+   "visual_evidence": "Laughing girl with caption '이건 미식이네요'.",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "good",
+   "reason": "'(너무 맛있어)' conveys deliciousness.",
+   "visual_evidence": "Woman covering mouth with subtitle '(너무 맛있어)'.",
+   "uncertainty": "Implies tasting rather than looking."
+  },
+  "16": {
+   "label": "bad",
+   "reason": "Depression/gamjatang pun is unrelated.",
+   "visual_evidence": "Stew with '나 우울해서 감자탕 됐어..'.",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "Burger meme is food-related but not a reaction to fried rice.",
+   "visual_evidence": "Black cat next to burger with 'Borgir'.",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "Sprinkling salt relates to cooking but not to 'looks tasty'.",
+   "visual_evidence": "Pink chibi holding a '소금' bowl, sprinkling.",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "neutral",
+   "reason": "Food-loving caption fits loosely but shows steak, not fried rice.",
+   "visual_evidence": "Cat beside steak with '궁밥 조아 스테이크 조아!'.",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "'잘먹겠어' with eating suggests the user would gladly eat it.",
+   "visual_evidence": "Woman eating with caption '잘먹겠어'.",
+   "uncertainty": "Could read as the user eating rather than complimenting."
+  },
+  "21": {
+   "label": "neutral",
+   "reason": "Food meme caption asks what to eat; only topic overlap.",
+   "visual_evidence": "Girls before huge dish with '뭘 먹어야 잘먹었다고 소문이 날까?'.",
+   "uncertainty": ""
+  }
+ },
+ "T21": {
+  "1": {
+   "label": "neutral",
+   "reason": "'I'm depressed' pun could hint at envious gloom but is mostly a pun.",
+   "visual_evidence": "Crying log cake with '나 우울해서 뷔슈 드 노엘 됐어...'.",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "'수고했어' praises the effort but does not express envy.",
+   "visual_evidence": "Singer with subtitle '수고했어'.",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "Scrunched face with hands at mouth is ambiguous.",
+   "visual_evidence": "Dino-hood girl squeezing eyes shut, hands at mouth.",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "Watching through binoculars might suggest envious looking but is vague.",
+   "visual_evidence": "Cat peering through binoculars.",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "Pleasant smile is not envy.",
+   "visual_evidence": "Anime girl smiling with a small subtitle.",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "Fanged grin shows no envy.",
+   "visual_evidence": "Gray-haired girl grinning.",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "Happy curled-up girl does not express envy.",
+   "visual_evidence": "Girl hugging knees, smiling.",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "Blushing hands-on-cheeks is ambiguous between swooning and envy.",
+   "visual_evidence": "Dino-hood girl with hands on cheeks, eyes closed.",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "Smiling face is generic, not envious.",
+   "visual_evidence": "Girl smiling with eyes closed.",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "'미안해' (sorry) does not fit envy.",
+   "visual_evidence": "Girl with caption '미안해'.",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "bad",
+   "reason": "Close-up suggestive smirk does not fit envy.",
+   "visual_evidence": "Blonde character close-up with smirk.",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "Wailing cat could be envious crying but meaning is unclear.",
+   "visual_evidence": "Cat lying down, mouth open as if crying.",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "'참 잘했어야죠' congratulates rather than envies.",
+   "visual_evidence": "Character with cap and '참 잘했어야죠'.",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "'고생해쓰' (you worked hard) is supportive but not envious.",
+   "visual_evidence": "Woman with subtitle '고생해쓰'.",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "Giggling with hands at mouth is ambiguous.",
+   "visual_evidence": "Dino-hood girl giggling.",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "bad",
+   "reason": "Crowd of rabbits with unclear chant is unrelated.",
+   "visual_evidence": "Rabbits drawn with text '뿌루룻 하시이 하!!'.",
+   "uncertainty": "Text meaning unclear."
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "Smiling face is generic.",
+   "visual_evidence": "Black-haired girl smiling, eyes closed.",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "bad",
+   "reason": "'It was a rough journey' contradicts the luxury trip context.",
+   "visual_evidence": "Teary girl with '정말 험난한 여정이였어...'.",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "Saluting 'DORO?' meme is unrelated.",
+   "visual_evidence": "Pink-haired chibi saluting with '삣삐인DORO?'.",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "Limp cat could suggest envy-induced deflation but is vague.",
+   "visual_evidence": "Cat lying flat with '냐..냐악...'.",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "neutral",
+   "reason": "Smiling face is generic.",
+   "visual_evidence": "Pixel white-haired girl smiling.",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "neutral",
+   "reason": "Smiling face shows no envy.",
+   "visual_evidence": "Gray-haired girl smiling, eyes hidden.",
+   "uncertainty": ""
+  },
+  "23": {
+   "label": "good",
+   "reason": "Teary eyes convey envious 'I'm jealous ㅠㅠ'.",
+   "visual_evidence": "Dino-hood girl with tearful eyes, hands clasped.",
+   "uncertainty": ""
+  },
+  "24": {
+   "label": "bad",
+   "reason": "'부끄럽네' (embarrassing) is a different feeling than envy.",
+   "visual_evidence": "Blushing girl with caption '부끄럽네..'.",
+   "uncertainty": ""
+  }
+ },
+ "T22": {
+  "1": {
+   "label": "neutral",
+   "reason": "Covering face is sympathetic despair, not the teasing irony of '부럽다'.",
+   "visual_evidence": "Girl covering her face with both hands.",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "Horrified scream reacts to the bad news but not ironic envy.",
+   "visual_evidence": "Purple ghost screaming.",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "Slumped bunny shows dejection, not ironic envy.",
+   "visual_evidence": "Bunny slumped over.",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "'수고했어' could be ironic support but does not convey envy.",
+   "visual_evidence": "Singer with subtitle '수고했어'.",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "Trumpet fanfare could be a mock celebration but is open to reading.",
+   "visual_evidence": "Penguin-hood girls playing trumpets.",
+   "uncertainty": "Sarcastic intent not certain."
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "Waving then turning away could tease 'good luck, bye' but is ambiguous.",
+   "visual_evidence": "Chibi waving, then turning her back.",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "Limp cat shows exhaustion, loosely matching weekend work.",
+   "visual_evidence": "Cat lying flat with '냐..냐악...'.",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "Hand-over-face pose is ambiguous.",
+   "visual_evidence": "Gray-haired character covering part of face.",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "Chibi turning around carries no clear meaning.",
+   "visual_evidence": "White-haired chibi sitting, turning around.",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "Expressionless face could be deadpan irony but is vague.",
+   "visual_evidence": "Girl with flat expression.",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "Facepalm shows exasperation rather than teasing envy.",
+   "visual_evidence": "Man covering face with both hands.",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "good",
+   "reason": "Smug grin suits the ironic, teasing '부럽다'.",
+   "visual_evidence": "Pink blob with smug closed-eye grin sliding.",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "Doodle creature smiling is generic.",
+   "visual_evidence": "Simple line creature smiling.",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "Chibi turning around carries no clear meaning.",
+   "visual_evidence": "Green-haired chibi turning around.",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "bad",
+   "reason": "'멍청한 파우스트' (stupid Faust) is an unrelated insult.",
+   "visual_evidence": "Text '멍청한 파우스트' with arrow.",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "Teary cat shows sympathy rather than the teasing tone.",
+   "visual_evidence": "Cat with tears raising a paw.",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "'ㄹㅇ이가;' (for real?) fits surprise more than ironic envy.",
+   "visual_evidence": "Goggled girl with '(ㄹㅇ이가;)'.",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "bad",
+   "reason": "'미안해' (sorry) does not fit.",
+   "visual_evidence": "Girl with caption '미안해'.",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "neutral",
+   "reason": "Bun facepalm shows exasperation, not envy.",
+   "visual_evidence": "Bun holding its forehead.",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "Tearful face is sympathetic, partly at odds with ironic envy.",
+   "visual_evidence": "Dino-hood girl with tearful eyes.",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "Game action scene is unrelated.",
+   "visual_evidence": "3D character in a combat pose.",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "bad",
+   "reason": "Rabbit crowd with unclear chant is unrelated.",
+   "visual_evidence": "Rabbits with text '뿌루룻 하시이 하!!'.",
+   "uncertainty": "Text meaning unclear."
+  },
+  "23": {
+   "label": "good",
+   "reason": "'Your future is dark' adds fitting dark-humor teasing to the sarcastic '부럽다'.",
+   "visual_evidence": "Pirate with caption '여러분들의 미래는 시커머니까요'.",
+   "uncertainty": "May feel harsh."
+  }
+ },
+ "T23": {
+  "1": {
+   "label": "good",
+   "reason": "Teary, hurt pout suits a sulky 'I'm angry' over the eaten pudding.",
+   "visual_evidence": "Blue-haired girl with watery eyes and pursed lips.",
+   "uncertainty": "Shows hurt more than anger."
+  },
+  "2": {
+   "label": "bad",
+   "reason": "Helmet character with baseball glove is unrelated.",
+   "visual_evidence": "Red helmeted character holding a glove.",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "bad",
+   "reason": "'미안해요 미안해요' is the apologizer's line, not the angry user's.",
+   "visual_evidence": "Crying girl with '미안해요 미안해요'.",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "'아니 내꺼였는데..' complains the pudding was mine, matching the pouty anger.",
+   "visual_evidence": "Teary blue-haired chibi with '아니 내꼰데..'.",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "good",
+   "reason": "Fuming angry face directly conveys being angry.",
+   "visual_evidence": "Character with furrowed brows and gritted teeth.",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "Conveys anger but double middle fingers are harsh for a playful couple spat.",
+   "visual_evidence": "Dark-faced pink chibi raising two middle fingers.",
+   "uncertainty": "Vulgarity may be too much."
+  },
+  "7": {
+   "label": "bad",
+   "reason": "Plush being poked by a rod has no clear angry meaning.",
+   "visual_evidence": "Plush doll face with a white stick pressing on it.",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "bad",
+   "reason": "Mouth smeared with brown food depicts the eater, not the angry user.",
+   "visual_evidence": "Pink chibi with brown smear around mouth.",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "good",
+   "reason": "Shouting intense face conveys anger.",
+   "visual_evidence": "Gray-haired character yelling with intense lines.",
+   "uncertainty": "Expression could be excitement."
+  },
+  "10": {
+   "label": "bad",
+   "reason": "Depression/bread pun is unrelated.",
+   "visual_evidence": "Bread cat with '나 우울해서 빵됐어..'.",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "'글렀네..' (hopeless) is resigned rather than angry.",
+   "visual_evidence": "Teary girl with '글렀네..'.",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "Pixel girl getting hit by a hammer does not express the user's anger.",
+   "visual_evidence": "Pixel girl with a hammer striking her.",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "bad",
+   "reason": "'그게 왜 내 잘못이느냐?' is a defensive line, wrong side.",
+   "visual_evidence": "Character saying '그게 왜 내 잘못이느냐?'.",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "good",
+   "reason": "Sulky frown conveys being upset.",
+   "visual_evidence": "Blonde close-up with X pupils and a pout.",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "bad",
+   "reason": "Depression/sundae pun is unrelated.",
+   "visual_evidence": "Sundae with '나 우울해서 순대 됐어..'.",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "Crying complaint tone fits, but caption about a promised 'moe' does not match.",
+   "visual_evidence": "Crying girl with \"'모엥' 해준댔잖아!\".",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "Red-faced fuming conveys anger.",
+   "visual_evidence": "Character with scrunched red face and tight eyes.",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "good",
+   "reason": "'나빴어!!' (you're mean!!) fits a pouty angry reply.",
+   "visual_evidence": "Crying girl with '나빴어!!'.",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "'코발트고?' is unrelated.",
+   "visual_evidence": "Chibi with '코발트고?'.",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "bad",
+   "reason": "'화가 나는가?' asks whether one is angry instead of stating it.",
+   "visual_evidence": "Dark figure with '화가 나는가?'.",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "Food-rumor meme is unrelated.",
+   "visual_evidence": "Purple-haired girl with '뭘 먹어야 잘먹었다고 소문이 날까?'.",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "good",
+   "reason": "'그거 내건데..' (that was mine..) with tears matches the pudding complaint.",
+   "visual_evidence": "Teary girl with '그거 내건데..'.",
+   "uncertainty": ""
+  }
+ },
+ "T24": {
+  "1": {
+   "label": "neutral",
+   "reason": "Conveys anger but the middle finger is hostile toward a friend.",
+   "visual_evidence": "Dark-faced pink chibi raising a middle finger.",
+   "uncertainty": "Vulgarity may escalate."
+  },
+  "2": {
+   "label": "good",
+   "reason": "Frowning Pepe conveys being upset.",
+   "visual_evidence": "Pepe with a downturned, displeased mouth.",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "bad",
+   "reason": "Cropped face close-up shows no anger.",
+   "visual_evidence": "Close-up of a girl's eye and cheek.",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "Cold close-up eye could imply a glare but is ambiguous.",
+   "visual_evidence": "Close-up of a sharp yellow eye.",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "good",
+   "reason": "Fuming red face conveys anger.",
+   "visual_evidence": "Character with scrunched red face and clenched teeth.",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "bad",
+   "reason": "'화가 나는가?' asks instead of declaring anger.",
+   "visual_evidence": "Dark figure with '화가 나는가?'.",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "bad",
+   "reason": "'ㄹㅇ이가;' (for real?) is surprise, not anger.",
+   "visual_evidence": "Goggled girl with star eyes and 'ㄹㅇ이가;'.",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "Distressed grimace shows upset but not clearly anger.",
+   "visual_evidence": "Blonde chibi grimacing with wide eyes.",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "Character in a duck float is unrelated.",
+   "visual_evidence": "Pink chibi sitting in a duck.",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "'이걸 속네' (you fell for it) does not fit.",
+   "visual_evidence": "Miku with caption '이걸속네'.",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "Angry brows with tears conveys hurt anger.",
+   "visual_evidence": "Purple face with fierce brows and tears.",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "Whale meme is unrelated.",
+   "visual_evidence": "Girl with whale and '고래와 난다요?'.",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "Shadowed sulky face could be displeasure but is vague.",
+   "visual_evidence": "Character with dark shading over eyes.",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "Sardonic 'comical sight' does not express anger.",
+   "visual_evidence": "Caption '자못... 골계스러운 광경이로군.'",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "good",
+   "reason": "Face darkening into wrinkled rage conveys growing anger.",
+   "visual_evidence": "Pink chibi turning dark with a crumpled angry face.",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "good",
+   "reason": "Teary hurt look suits betrayal-driven anger.",
+   "visual_evidence": "Blue-haired girl with watery eyes and pursed lips.",
+   "uncertainty": "Shows hurt more than anger."
+  },
+  "17": {
+   "label": "good",
+   "reason": "'화가 났다' text conveys being angry.",
+   "visual_evidence": "Girl with angry marks and '료슈도 화가났다'.",
+   "uncertainty": "Caption names a specific character."
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "Flat displeased face is mild.",
+   "visual_evidence": "Blonde girl with flat expression.",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "neutral",
+   "reason": "Angry tone fits but the insult and caption content are off.",
+   "visual_evidence": "Red-eyed girl with '너같은 새끼때문에 나까지 이걸 보게 됐다'.",
+   "uncertainty": "Harsh insult."
+  },
+  "20": {
+   "label": "bad",
+   "reason": "Helmet character with glove is unrelated.",
+   "visual_evidence": "Red helmeted character holding a glove.",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "good",
+   "reason": "Angry glaring Pepe conveys anger.",
+   "visual_evidence": "Pepe with furious eyes and frown.",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "bad",
+   "reason": "'개볼빙 미챴지' meme is unrelated.",
+   "visual_evidence": "Character with '개볼빙 미챴지'.",
+   "uncertainty": "Caption meaning unclear."
+  },
+  "23": {
+   "label": "bad",
+   "reason": "Man looking down at his jacket is unrelated.",
+   "visual_evidence": "Man in leather jacket glancing down.",
+   "uncertainty": ""
+  },
+  "24": {
+   "label": "neutral",
+   "reason": "Cat approaching could look menacing but meaning is unclear.",
+   "visual_evidence": "Blurry cat moving toward the camera.",
+   "uncertainty": ""
+  },
+  "25": {
+   "label": "bad",
+   "reason": "Depression/bread pun is unrelated.",
+   "visual_evidence": "Bread cat with '나 우울해서 빵됐어..'.",
+   "uncertainty": ""
+  }
+ }
+}

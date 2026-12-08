@@ -1,0 +1,1532 @@
+{
+ "T37": {
+  "1": {
+   "label": "good",
+   "reason": "기쁨에 들뜬 반응이 축하와 어울림",
+   "visual_evidence": "웃는 얼굴과 반짝이 표시",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "케이크 든 인물이 손 흔드는 장면으로 축하는 약함",
+   "visual_evidence": "케이크와 손 흔드는 여성",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "good",
+   "reason": "환하게 웃는 모습이 축하에 자연스러움",
+   "visual_evidence": "크게 웃는 남성",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "밝게 웃는 캐릭터가 호응에 맞음",
+   "visual_evidence": "입 벌려 웃는 치비",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "good",
+   "reason": "기쁨의 눈물을 흘리는 신부풍 캐릭터",
+   "visual_evidence": "웃으며 눈물 흘리는 얼굴과 꽃 베일",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "놀람 표정이라 '헉'엔 맞으나 축하는 약함",
+   "visual_evidence": "놀란 표정의 인물들",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "쓰다듬는 장면이라 맥락과 무관",
+   "visual_evidence": "머리 쓰다듬는 손",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "놀람 표정으로 '헉'만 맞음",
+   "visual_evidence": "입 벌린 팀 쿡",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "손을 드는 모습이 축하 느낌이나 모호함",
+   "visual_evidence": "파란 장갑 든 손과 자막",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "good",
+   "reason": "파티 모자와 색종이로 축하 분위기",
+   "visual_evidence": "파티 모자 쓴 빨간 캐릭터",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "행복한 미래 문구가 결혼 축하와 맞음",
+   "visual_evidence": "'행복한 미래다요' 글자",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "주먹 쥔 응원 포즈이나 의미 불분명",
+   "visual_evidence": "주먹 쥔 치비",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "bad",
+   "reason": "당황한 표정이라 축하와 어긋남",
+   "visual_evidence": "놀란 눈의 남성",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "good",
+   "reason": "감동해 손 모으고 웃는 표정",
+   "visual_evidence": "손 모으고 웃는 소녀",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "깃발 흔드는 듯하나 의미 모호",
+   "visual_evidence": "분홍 머리 캐릭터와 막대",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "good",
+   "reason": "파티 모자 쓰고 기뻐 웃는 고양이",
+   "visual_evidence": "파티 모자와 웃는 고양이",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "두 팔 들고 환호하는 모습",
+   "visual_evidence": "만세하는 빨간 캐릭터",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "bad",
+   "reason": "'안돼' 문구가 축하와 정반대",
+   "visual_evidence": "'안돼' 말풍선",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "절규하는 표정이 축하와 충돌",
+   "visual_evidence": "비명 지르는 캐릭터",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "웃는 캐릭터지만 맥락 연결 약함",
+   "visual_evidence": "웃는 마녀 일러스트",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "good",
+   "reason": "반짝이며 기뻐하는 표정",
+   "visual_evidence": "웃는 소녀와 해바라기",
+   "uncertainty": ""
+  }
+ },
+ "T38": {
+  "1": {
+   "label": "neutral",
+   "reason": "생각하는 포즈로 웃음 반응은 아님",
+   "visual_evidence": "턱 괸 남성",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "무표정 고양이라 웃음 반응은 약함",
+   "visual_evidence": "흐릿한 고양이 얼굴",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "good",
+   "reason": "고양이가 입 벌려 밝게 웃음",
+   "visual_evidence": "웃는 주황 고양이",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "고양이가 손으로 입 가리고 웃는 듯함",
+   "visual_evidence": "웃으며 눈물 맺힌 고양이",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "고양이 영상 주제는 맞으나 반응 불분명",
+   "visual_evidence": "물속 떠다니는 고양이",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "문구가 맥락과 무관",
+   "visual_evidence": "'그럴만두하네' 만두 강아지",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "고양이지만 반응이 불분명",
+   "visual_evidence": "별 방패 든 고양이",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "큰 눈 반응이 모호함",
+   "visual_evidence": "눈 큰 애니 캐릭터",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "쓰다듬기 장면이라 웃음과 무관",
+   "visual_evidence": "머리 쓰다듬는 손 '복복복'",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "good",
+   "reason": "'와핑ㅋㅋ' 웃음 표현",
+   "visual_evidence": "웃음 문구와 캐릭터",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "생각하는 포즈로 웃음 반응 약함",
+   "visual_evidence": "턱 괸 도트 소녀",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "good",
+   "reason": "ㅋㅋ 글자 자체가 웃음 반응",
+   "visual_evidence": "'ㅋㅊㅋㅊ' 글자",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "문구가 맥락과 맞지 않음",
+   "visual_evidence": "'이거 바이럴이네ㅋㅋ' 만두",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "웃는 얼굴이나 약함",
+   "visual_evidence": "입 벌린 햄스터 고양이",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "고양이 주제만 연결",
+   "visual_evidence": "아이스크림 속 새끼 고양이",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "앉은 고양이 반응이 모호함",
+   "visual_evidence": "앉아 있는 회색 고양이",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "고양이가 크게 웃는 모습",
+   "visual_evidence": "폰 보며 웃는 고양이",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "고양이 버스로 웃음 반응은 약함",
+   "visual_evidence": "버스 모양 고양이",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "neutral",
+   "reason": "눈물 흘리는 표정이 웃음인지 모호",
+   "visual_evidence": "눈물 맺힌 캐릭터",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "미소 짓는 얼굴이나 맥락 약함",
+   "visual_evidence": "웃는 남성과 자막",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "neutral",
+   "reason": "입 벌린 고양이로 놀람/웃음 모호",
+   "visual_evidence": "입 벌리는 고양이",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "neutral",
+   "reason": "고양이 행진이 주제와 약하게 연결",
+   "visual_evidence": "행진하는 고양이들",
+   "uncertainty": ""
+  },
+  "23": {
+   "label": "neutral",
+   "reason": "놀란 고양이 표정이 상황과는 맞으나 웃음은 아님",
+   "visual_evidence": "입 벌린 흰 고양이",
+   "uncertainty": ""
+  },
+  "24": {
+   "label": "good",
+   "reason": "ㅋㅋㅋ 웃음 표현이 정확히 맞음",
+   "visual_evidence": "ㅋㅋ 글자와 웃는 캐릭터",
+   "uncertainty": ""
+  },
+  "25": {
+   "label": "neutral",
+   "reason": "귀엽지만 맥락 연결 약함",
+   "visual_evidence": "수녀복 캐릭터",
+   "uncertainty": ""
+  },
+  "26": {
+   "label": "neutral",
+   "reason": "고양이가 음료 마시는 장면이라 무관",
+   "visual_evidence": "빨대 문 고양이",
+   "uncertainty": ""
+  }
+ },
+ "T39": {
+  "1": {
+   "label": "neutral",
+   "reason": "놀란 듯하나 의미가 모호함",
+   "visual_evidence": "보라 머리 캐릭터가 뒤집힘",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "bad",
+   "reason": "밝은 분위기가 당황 반응과 어긋남",
+   "visual_evidence": "웃는 녹색 머리 캐릭터",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "미용 장면이라 주제만 연결",
+   "visual_evidence": "고양이 이발 장면",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "아프다는 자막이라 놀람과 다름",
+   "visual_evidence": "머리 잡은 소녀 '아야'",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "표정이 놀람인지 불분명",
+   "visual_evidence": "분홍 머리 클로즈업",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "내용 식별이 어려움",
+   "visual_evidence": "어두운 일러스트 조각",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "'헉' 놀람 표현이 적절함",
+   "visual_evidence": "'헉' 글자와 놀란 캐릭터",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "양손으로 볼 감싼 놀란 표정",
+   "visual_evidence": "볼 감싼 안경 캐릭터",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "good",
+   "reason": "!?! 로 어리둥절한 놀람",
+   "visual_evidence": "!?! 와 입 벌린 고양이",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "손짓하는 모습이 모호함",
+   "visual_evidence": "가리키는 금발 캐릭터",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "'예에?' 로 의문 섞인 놀람",
+   "visual_evidence": "'예에?' 문구와 놀란 소녀",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "문구가 맥락과 무관함",
+   "visual_evidence": "'정실이 크랙에 갇혀있어요'",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "당황한 땀과 물음표 표정",
+   "visual_evidence": "땀 흘리는 놀란 캐릭터",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "'당했다' 가 상황과 맞지 않음",
+   "visual_evidence": "'당햇다!' 문구",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "뾰로통한 표정으로 반응 모호",
+   "visual_evidence": "볼 부푼 빨간 머리",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "good",
+   "reason": "당황해 되묻는 반응",
+   "visual_evidence": "'디...디젤?' 놀란 표정",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "'어쩌라는거지' 는 다소 퉁명스러움",
+   "visual_evidence": "'어쩌라는거지' 문구",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "good",
+   "reason": "입 벌려 놀란 표정",
+   "visual_evidence": "놀란 모자 쓴 소녀",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "'어엌..컥' 놀란 반응",
+   "visual_evidence": "놀란 표정의 햄스터",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "입 벌린 놀란 고양이",
+   "visual_evidence": "동그란 눈 벌린 입",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "good",
+   "reason": "'뭣?!' 으로 놀람을 직접 표현",
+   "visual_evidence": "'뭣?!' 문구와 놀란 얼굴",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "neutral",
+   "reason": "큰 눈 고양이로 놀람 약하게 표현",
+   "visual_evidence": "눈 동그란 고양이",
+   "uncertainty": ""
+  },
+  "23": {
+   "label": "neutral",
+   "reason": "'줄!' 문구가 의미 불명",
+   "visual_evidence": "'줄!' 글자",
+   "uncertainty": ""
+  },
+  "24": {
+   "label": "good",
+   "reason": "입 벌리고 소리치는 놀람",
+   "visual_evidence": "놀라 외치는 보라 머리",
+   "uncertainty": ""
+  }
+ },
+ "T40": {
+  "1": {
+   "label": "good",
+   "reason": "짜증난 감정을 직접 보여줌",
+   "visual_evidence": "눈 감고 김 내는 캐릭터",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "짜증스러운 찡그린 표정",
+   "visual_evidence": "이를 악문 분홍 머리",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "good",
+   "reason": "화난 표정과 분노 표시",
+   "visual_evidence": "붉은 배경의 화난 수녀",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "격하게 짜증내는 모습",
+   "visual_evidence": "이 악물고 소리치는 캐릭터",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "good",
+   "reason": "내 것인데 하는 억울함이 맥락과 맞음",
+   "visual_evidence": "'아니 내꼰데..' 말풍선",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "good",
+   "reason": "'아 진짜' 짜증 표현이 맞음",
+   "visual_evidence": "'아!진짜!김쥐흔!' 문구",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "bad",
+   "reason": "고양이 뉴스 장면이라 감정과 무관",
+   "visual_evidence": "인형 물고 가는 고양이",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "울상이지만 짜증과는 다름",
+   "visual_evidence": "'우우...' 눈물 캐릭터",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "뾰로통한 표정이라 약하게 연결",
+   "visual_evidence": "입 내민 파란 공",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "어지러운 표정이라 불분명",
+   "visual_evidence": "눈 소용돌이 캐릭터",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "분노한 눈매가 짜증과 맞음",
+   "visual_evidence": "찡그린 눈의 금발 캐릭터",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "우울 문구라 짜증과는 다름",
+   "visual_evidence": "'나 우울해서 빵됐어'",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "분노한 눈과 입",
+   "visual_evidence": "불타는 눈의 보라 캐릭터",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "good",
+   "reason": "화난 눈매의 만두",
+   "visual_evidence": "불타는 눈 만두",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "good",
+   "reason": "분노 마크가 짜증과 맞음",
+   "visual_evidence": "이마에 분노 표시",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "good",
+   "reason": "'그거 내건데' 문구가 상황과 맞음",
+   "visual_evidence": "'그거 내건데...' 문구",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "'화가났다' 문구가 직접 일치",
+   "visual_evidence": "'료슈도 화가났다' 글자",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "'ㄹㅇ인가;' 는 어이없음이라 약하게 맞음",
+   "visual_evidence": "땀 흘리는 금발 캐릭터",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "공포 장면이라 짜증과 무관",
+   "visual_evidence": "광대와 노란 비옷 아이",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "팔짱 끼고 뾰로통한 불만 표정",
+   "visual_evidence": "팔짱 낀 녹색 옷 소녀",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "미소 짓는 모습이라 부적절",
+   "visual_evidence": "웃는 풋볼 헬멧 캐릭터",
+   "uncertainty": ""
+  }
+ },
+ "T41": {
+  "1": {
+   "label": "bad",
+   "reason": "스킨 요구 문구가 거절과 무관",
+   "visual_evidence": "'스킨 사주면 안돼?' 말풍선",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "bad",
+   "reason": "문구가 맥락과 무관하고 어색함",
+   "visual_evidence": "'골계스러운 광경이로군'",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "지친 무표정이라 거절과 약하게 연결",
+   "visual_evidence": "처진 눈의 캐릭터",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "엎드려 늘어진 모습이 귀찮음과 연결",
+   "visual_evidence": "늘어진 하얀 생물",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "good",
+   "reason": "X 표시로 거절을 나타냄",
+   "visual_evidence": "X 생각풍선의 캐릭터",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "good",
+   "reason": "NO 팻말로 거절 의사 명확",
+   "visual_evidence": "NO 팻말 든 개구리",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "드러누운 고양이가 귀찮음을 암시",
+   "visual_evidence": "바닥에 눕는 고양이",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "'싫어' 문구로 거절 표현",
+   "visual_evidence": "'싫어' 글자",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "'달려라파포' 는 가자는 의미라 충돌",
+   "visual_evidence": "부츠 든 선글라스 캐릭터",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "맥락과 무관한 이상한 이미지",
+   "visual_evidence": "입에서 나오는 개구리",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "문구가 맥락과 맞지 않음",
+   "visual_evidence": "'발로 해도 깸' 문구",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "good",
+   "reason": "NO 문구로 거절",
+   "visual_evidence": "'NO' 글자와 화난 얼굴",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "NO 표시로 거절",
+   "visual_evidence": "NO 티셔츠 개구리",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "맥락과 무관한 방송 캡처",
+   "visual_evidence": "자막 있는 방송 화면",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "의미 불명한 이미지",
+   "visual_evidence": "빛나는 막대",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "bad",
+   "reason": "'대핫걸' 문구가 맥락과 무관",
+   "visual_evidence": "윙크하는 여성",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "NO 표시로 거절",
+   "visual_evidence": "NO 티셔츠 개구리",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "good",
+   "reason": "손길을 피하는 모습이 거절과 맞음",
+   "visual_evidence": "손 피하는 사슴",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "'쳐자' 가 일찍 일어나기 거부와 어울림",
+   "visual_evidence": "'쳐자' 문구의 새끼 고양이",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "'진짜 싫어여' 로 직접 거절",
+   "visual_evidence": "'진짜싫어여' 문구",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "neutral",
+   "reason": "난처한 표정이나 거절은 약함",
+   "visual_evidence": "눈 감고 곤란한 소녀",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "neutral",
+   "reason": "'통과' 는 패스와 의미가 모호하며 밝은 표정",
+   "visual_evidence": "웃는 여성과 '통과' 자막",
+   "uncertainty": ""
+  }
+ },
+ "T42": {
+  "1": {
+   "label": "neutral",
+   "reason": "얼굴 클로즈업이라 동의 의미가 약함",
+   "visual_evidence": "눈 큰 금발 소녀",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "'넹' 으로 동의 표현",
+   "visual_evidence": "'넹' 글자와 웃는 소녀",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "공항 문구로 여행 기대와 약하게 연결",
+   "visual_evidence": "'공항가겠어' 자막",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "YES 표지로 동의",
+   "visual_evidence": "YES 판 든 캐릭터",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "good",
+   "reason": "체크 표시와 기쁜 표정으로 동의",
+   "visual_evidence": "체크 마크와 웃는 캐릭터",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "웃는 개구리지만 동의는 불분명",
+   "visual_evidence": "편지 든 개구리",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "밝은 표정이나 의미가 모호",
+   "visual_evidence": "분홍 얼굴 캐릭터",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "'넹!' 말풍선으로 동의",
+   "visual_evidence": "'넹!' 말풍선",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "분노 문구라 동의와 충돌",
+   "visual_evidence": "'더는 참지 않겠다' 붉은 눈",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "'엄..' 은 고민하는 느낌이라 애매",
+   "visual_evidence": "'엄..' 캐릭터",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "무표정 개구리로 동의 불분명",
+   "visual_evidence": "팔 벌린 개구리",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "good",
+   "reason": "'응! 맞아' 로 직접 동의",
+   "visual_evidence": "'응!맞아' 글자",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "YES 팻말로 동의",
+   "visual_evidence": "YES 판 든 개구리",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "문구가 맥락과 무관",
+   "visual_evidence": "'골계스러운 광경이로군'",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "주먹 쥔 포즈라 동의가 모호",
+   "visual_evidence": "주먹 쥔 치비",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "good",
+   "reason": "YES 표시로 동의",
+   "visual_evidence": "YES 옷 입은 개구리",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "'맞아맞아' 로 동의",
+   "visual_evidence": "'맞아맞아 렐' 글자",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "눈 큰 표정이나 의미 불분명",
+   "visual_evidence": "붉은 눈의 분홍 캐릭터",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "neutral",
+   "reason": "맥락과 무관한 명화 패러디",
+   "visual_evidence": "터번 쓴 인물 패러디",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "'좋은데?' 로 긍정 표현",
+   "visual_evidence": "'좋은데?' 말풍선",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "neutral",
+   "reason": "놀란 듯한 표정이라 동의 불분명",
+   "visual_evidence": "눈 큰 개구리",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "bad",
+   "reason": "풍경 사진이라 반응이 아님",
+   "visual_evidence": "겨울 건물 사진",
+   "uncertainty": ""
+  }
+ },
+ "T43": {
+  "1": {
+   "label": "bad",
+   "reason": "신나는 문구가 피곤함과 어긋남",
+   "visual_evidence": "'개꿀 쌉야르인 상황' 문구",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "무릎에 얼굴 묻은 모습이 지친 느낌",
+   "visual_evidence": "팔로 무릎 감싼 소녀",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "문구가 수고 언급이나 피곤과 직접 연결 약함",
+   "visual_evidence": "'터져서 없어짐 수고하세요'",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "담배 문 지친 고양이가 피로감과 어울림",
+   "visual_evidence": "벽에 기대 앉은 고양이",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "우는 모습이라 피곤과 약하게 연결",
+   "visual_evidence": "입 벌린 분홍 머리",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "구토 이미지로 의미가 다름",
+   "visual_evidence": "입에서 나오는 개구리",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "늘어져 연기 내는 고양이가 지친 느낌",
+   "visual_evidence": "담배 문 눕은 고양이",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "'지쳤어여' 로 피곤 직접 표현",
+   "visual_evidence": "'지쳤어여' 글자",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "good",
+   "reason": "'눕어' 로 지쳐 눕고 싶은 마음",
+   "visual_evidence": "'눕어!!' 문구",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "good",
+   "reason": "졸린 듯 처진 개구리",
+   "visual_evidence": "눈 감기는 개구리",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "'쳐자' 로 지쳐서 자고 싶음",
+   "visual_evidence": "'쳐자' 문구와 누운 소녀",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "종이봉투 쓴 고양이라 의미 모호",
+   "visual_evidence": "봉투 쓴 고양이",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "'지쳤어~' 로 피로 표현",
+   "visual_evidence": "'지쳤어~' 글자와 한숨 쉬는 소녀",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "good",
+   "reason": "초췌한 눈으로 피로 표현",
+   "visual_evidence": "에너지 음료와 처진 눈",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "good",
+   "reason": "힘 빠진 개구리 표정",
+   "visual_evidence": "처진 눈의 개구리",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "쌓인 모습이 지친 느낌과 약하게 연결",
+   "visual_evidence": "쌓인 고양이들",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "잠든 펭귄 캐릭터가 피곤과 맞음",
+   "visual_evidence": "누워서 자는 펭귄 옷 소녀",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "good",
+   "reason": "'피곤...' 자막으로 직접 표현",
+   "visual_evidence": "'피곤...' 자막의 여성",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "지친 슬픈 개구리",
+   "visual_evidence": "처진 눈의 개구리",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "'쳐자' 로 지침을 표현",
+   "visual_evidence": "'쳐자' 문구의 새끼 고양이",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "good",
+   "reason": "'기절...' 자막으로 지침을 표현",
+   "visual_evidence": "엎드려 쓰러진 여성",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "neutral",
+   "reason": "우는 표정이라 피곤과는 약간 다름",
+   "visual_evidence": "울부짖는 분홍 머리",
+   "uncertainty": ""
+  },
+  "23": {
+   "label": "good",
+   "reason": "졸린 눈으로 피로 표현",
+   "visual_evidence": "연필 쥐고 졸린 캐릭터",
+   "uncertainty": ""
+  }
+ },
+ "T44": {
+  "1": {
+   "label": "good",
+   "reason": "포크와 숟가락을 든 먹을 의욕",
+   "visual_evidence": "식기 든 햄스터",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "음식이 있으나 장면이 혼란스러움",
+   "visual_evidence": "어두운 만화풍 음식 장면",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "good",
+   "reason": "음식 앞에서 기뻐하는 모습",
+   "visual_evidence": "카레밥 앞에 웃는 소녀",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "젓가락과 그릇으로 먹을 준비",
+   "visual_evidence": "그릇 든 분홍 머리 캐릭터",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "assessment_failure",
+   "reason": "두 줄만 보여 의미를 알 수 없음",
+   "visual_evidence": "흰 배경의 검은 세로선",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "bad",
+   "reason": "'무례하군요' 가 맥락과 충돌",
+   "visual_evidence": "'무례하군요' 문구",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "포크와 닭다리로 먹고 싶은 마음",
+   "visual_evidence": "닭다리 앞 웃는 만두",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "고양이가 면을 먹는 장면",
+   "visual_evidence": "젓가락으로 라면 먹는 고양이",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "신난 표정이나 음식 관련은 없음",
+   "visual_evidence": "손뼉 치는 웃는 개구리",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "good",
+   "reason": "음식 앞에서 흥분한 모습",
+   "visual_evidence": "음식 위에서 뛰는 캐릭터",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "반짝이는 눈으로 음식 바라봄",
+   "visual_evidence": "눈 반짝이는 빨간 머리",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "good",
+   "reason": "숟가락 들고 먹으려는 모습",
+   "visual_evidence": "그릇과 숟가락 든 캐릭터",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "음식 좋아 문구가 직접 맞음",
+   "visual_evidence": "스테이크 앞 고양이",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "햄버거 광고 문구라 약하게 연결",
+   "visual_evidence": "햄버거와 보라 머리",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "음식 이미지지만 반응이 약함",
+   "visual_evidence": "딸기 얹은 디저트 고양이",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "배부르게 잠든 모습이라 허기와 반대",
+   "visual_evidence": "침 흘리며 잠든 캐릭터",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "음식 이미지이나 우울 문구가 다름",
+   "visual_evidence": "김치피자탕수육 문구",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "good",
+   "reason": "'밥줘' 로 배고픔 직접 표현",
+   "visual_evidence": "'밥줘' 문구의 고양이",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "음식에 둘러싸인 모습",
+   "visual_evidence": "음식 더미 속 캐릭터",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "햄버거를 먹는 모습",
+   "visual_evidence": "햄버거 문 캐릭터",
+   "uncertainty": ""
+  }
+ },
+ "T45": {
+  "1": {
+   "label": "neutral",
+   "reason": "인형 사진이라 인사 의미가 없음",
+   "visual_evidence": "노란 머리 인형",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "'잘자요...' 로 굿나잇 인사",
+   "visual_evidence": "'잘자요..' 글자와 엎드린 캐릭터",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "bad",
+   "reason": "신난 문구라 굿나잇과 무관",
+   "visual_evidence": "'개꿀쌉야르인 상황' 문구",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "'잘 쟈' 로 굿나잇 인사",
+   "visual_evidence": "'잘 쟈' 글자와 이불 캐릭터",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "bad",
+   "reason": "밝은 인사 문구가 굿나잇이 아님",
+   "visual_evidence": "'우~이!' 문구",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "good",
+   "reason": "'잘자~' 와 손 흔드는 인사",
+   "visual_evidence": "손 흔드는 분홍 머리",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "'잘자요오..' 로 잠자리 인사",
+   "visual_evidence": "이불 덮고 자는 소녀",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "'잘자요..' 와 잠든 모습",
+   "visual_evidence": "이불 속 잠든 캐릭터",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "good",
+   "reason": "'잘자' 문구와 잠든 늑대",
+   "visual_evidence": "이불 덮고 자는 늑대",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "good",
+   "reason": "'잘자요오..' 인사와 잠든 모습",
+   "visual_evidence": "이불 덮은 소녀",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "'잘자요' 와 하트로 굿나잇",
+   "visual_evidence": "'잘자요♥' 글자",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "'활활 타고이써요' 가 맥락과 충돌",
+   "visual_evidence": "불 속 캐릭터",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "'잘자' 문구와 안겨 자는 모습",
+   "visual_evidence": "안고 자는 두 캐릭터",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "good",
+   "reason": "엎드려 자는 고양이로 잠자리 분위기",
+   "visual_evidence": "누워 자는 고양이",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "good",
+   "reason": "'잘자' 문구와 눈 감은 얼굴",
+   "visual_evidence": "'잘자' 글자",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "good",
+   "reason": "'잘자요오..' 인사",
+   "visual_evidence": "이불 덮은 소녀",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "'잘자..' 로 굿나잇 인사",
+   "visual_evidence": "'잘자..' 글자와 졸린 캐릭터",
+   "uncertainty": ""
+  }
+ },
+ "T46": {
+  "1": {
+   "label": "neutral",
+   "reason": "인형 사진이라 감정 전달이 약함",
+   "visual_evidence": "손에 안긴 인형",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "입 가린 표정이 민망함과 약하게 연결",
+   "visual_evidence": "입 가리는 만두",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "'흠...' 로 곤란한 듯하나 약함",
+   "visual_evidence": "입 가린 고양이",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "놀란 표정으로 부끄러움은 약함",
+   "visual_evidence": "눈 큰 분홍 머리",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "장난스러운 웃음이라 부끄러움과 다름",
+   "visual_evidence": "활짝 웃는 분홍 머리",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "good",
+   "reason": "당황해 얼굴 붉힌 '엇..어!!' 표정",
+   "visual_evidence": "얼굴 붉히고 당황한 캐릭터",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "수줍게 몸을 웅크린 모습",
+   "visual_evidence": "볼 붉힌 푸른 머리 소녀",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "얼굴을 붉히며 숨는 모습",
+   "visual_evidence": "홍조 띤 분홍 머리",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "good",
+   "reason": "두건 속으로 숨는 부끄러운 모습",
+   "visual_evidence": "숨는 수녀 캐릭터",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "공포에 가까운 표정이라 약간 어긋남",
+   "visual_evidence": "손으로 얼굴 가린 어두운 인물",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "표정이 없어 의미가 약함",
+   "visual_evidence": "머리로 눈 가린 소녀",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "good",
+   "reason": "몸을 돌려 숨는 수줍은 동작",
+   "visual_evidence": "등 돌린 모자 쓴 소녀",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "bad",
+   "reason": "'사료각?' 문구가 맥락과 무관",
+   "visual_evidence": "'사료각?' 말풍선",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "good",
+   "reason": "벽에 숨는 모습이 부끄러움과 맞음",
+   "visual_evidence": "벽에 붙은 고양이",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "문구와 군중이 맥락과 맞지 않음",
+   "visual_evidence": "토끼 무리와 글자",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "식은땀 흘리는 모습이 곤란함과 연결",
+   "visual_evidence": "땀 흘리는 흰 머리",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "머리를 짚은 모습이라 약하게 연결",
+   "visual_evidence": "머리 짚은 남성",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "문구가 맥락과 무관",
+   "visual_evidence": "'쿠왕자님' 글자",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "앞발로 얼굴을 가리는 고양이",
+   "visual_evidence": "앞발 얹은 고양이",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "'냥무룩...' 으로 시무룩한 반응",
+   "visual_evidence": "'냥무룩...' 글자",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "neutral",
+   "reason": "'힘듭니다' 류 문구로 부끄러움과 다름",
+   "visual_evidence": "'햄..듭니다..' 문구",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "good",
+   "reason": "땀 흘리며 난감한 표정",
+   "visual_evidence": "땀 흘리는 분홍 머리",
+   "uncertainty": ""
+  },
+  "23": {
+   "label": "good",
+   "reason": "몸을 돌려 얼굴을 숨기는 동작",
+   "visual_evidence": "돌아서는 푸른 머리 캐릭터",
+   "uncertainty": ""
+  },
+  "24": {
+   "label": "neutral",
+   "reason": "반짝이는 눈이라 맥락과 약하게 연결",
+   "visual_evidence": "'ㄹㅇ이가;' 말풍선",
+   "uncertainty": ""
+  }
+ },
+ "T47": {
+  "1": {
+   "label": "bad",
+   "reason": "'나만 아니면 돼' 가 응원과 어긋남",
+   "visual_evidence": "놀란 노인과 문구",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "'할수 있어여' 로 직접 응원",
+   "visual_evidence": "'할수 있어여' 글자",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "엄지 든 듯하나 의미가 모호",
+   "visual_evidence": "손과 작은 캐릭터",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "엄지와 '칭찬하겠어' 로 격려",
+   "visual_evidence": "엄지 든 소녀",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "귀여운 강아지지만 응원은 약함",
+   "visual_evidence": "푸들 얼굴",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "밝은 환호이나 응원 의미는 약함",
+   "visual_evidence": "'유~이!' 글자와 소녀",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "'할 수 있다!' 로 직접 응원",
+   "visual_evidence": "'할 수 있다!' 말풍선",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "bad",
+   "reason": "문구가 맥락과 무관",
+   "visual_evidence": "'귀하,처접으세요' 문구",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "good",
+   "reason": "주먹을 쥐는 응원 동작",
+   "visual_evidence": "주먹 내미는 여성",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "'눕어' 가 응원과 반대",
+   "visual_evidence": "'눕어!!' 문구",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "돋보기 든 고양이로 응원과 무관",
+   "visual_evidence": "돋보기 든 고양이",
+   "uncertainty": ""
+  }
+ },
+ "T48": {
+  "1": {
+   "label": "neutral",
+   "reason": "음식 주제이나 반응이 불분명",
+   "visual_evidence": "'웃기는 짬뽕이네' 문구",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "bad",
+   "reason": "절규하는 표정이 기대와 충돌",
+   "visual_evidence": "비명 지르는 캐릭터",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "'비상' 문구가 기대와 다름",
+   "visual_evidence": "'비상!!!!!' 문구",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "두 팔 들어 환호하는 모습",
+   "visual_evidence": "만세하는 빨간 캐릭터",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "음식 주제이나 문구가 어긋남",
+   "visual_evidence": "'뭘 먹어야 잘 먹었다고' 문구",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "음식 관련이나 웃기다는 문구라 약함",
+   "visual_evidence": "'웃기는 짜장면' 문구",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "반짝이는 눈으로 음식 기대",
+   "visual_evidence": "눈 반짝이는 빨간 머리와 음식",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "반짝이는 눈으로 먹을 기대",
+   "visual_evidence": "눈 반짝이는 캐릭터",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "손 든 모습이 모호함",
+   "visual_evidence": "'꿈을 펼쳐~' 자막",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "'경멸' 문구가 기대와 반대",
+   "visual_evidence": "'경멸' 글자",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "손 모아 설레는 표정",
+   "visual_evidence": "손 모으고 웃는 소녀",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "good",
+   "reason": "신나서 박수 치는 개구리",
+   "visual_evidence": "기뻐하는 개구리",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "'기대중' 으로 직접 표현",
+   "visual_evidence": "'기대중' 글자와 설레는 소녀",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "good",
+   "reason": "'지금간다 기다려라' 로 설렘 표현",
+   "visual_evidence": "신나게 달려가는 소녀",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "good",
+   "reason": "입 벌려 신난 반응",
+   "visual_evidence": "입 벌린 캐릭터",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "주먹 든 고양이로 의미 모호",
+   "visual_evidence": "주먹 이모지와 고양이",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "볼 감싸고 설레는 표정",
+   "visual_evidence": "볼 감싼 금발 소녀",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "문구가 맥락과 맞지 않음",
+   "visual_evidence": "'꾸꾸루까까 ㅋㅋ'",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "맛있게 먹으며 기뻐하는 모습",
+   "visual_evidence": "고기 먹고 웃는 남성",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "good",
+   "reason": "침 흘리며 음식에 기대하는 느낌",
+   "visual_evidence": "침 흘리는 캐릭터",
+   "uncertainty": ""
+  }
+ }
+}

@@ -1,0 +1,1550 @@
+{
+ "T25": {
+  "1": {
+   "label": "neutral",
+   "reason": "hopeful excited girl",
+   "visual_evidence": "hopeful excited girl",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "smiling girl",
+   "visual_evidence": "smiling girl",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "wide-eyed pepe",
+   "visual_evidence": "wide-eyed pepe",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "기다리는중 caption",
+   "visual_evidence": "기다리는중 caption",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "bad",
+   "reason": "터질듯한 unrelated",
+   "visual_evidence": "터질듯한 unrelated",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "bad",
+   "reason": "콘만쓰지말고 unrelated",
+   "visual_evidence": "콘만쓰지말고 unrelated",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "giggling pepe",
+   "visual_evidence": "giggling pepe",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "plush neutral",
+   "visual_evidence": "plush neutral",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "다운받겠지 unrelated",
+   "visual_evidence": "다운받겠지 unrelated",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "good",
+   "reason": "eager sparkly eyes",
+   "visual_evidence": "eager sparkly eyes",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "bad",
+   "reason": "터질듯한 unrelated",
+   "visual_evidence": "터질듯한 unrelated",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "good",
+   "reason": "happy clapping pepe",
+   "visual_evidence": "happy clapping pepe",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "pink chibi",
+   "visual_evidence": "pink chibi",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "뭘기대했지 dismissive",
+   "visual_evidence": "뭘기대했지 dismissive",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "covering mouth giggle",
+   "visual_evidence": "covering mouth giggle",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "puckered face",
+   "visual_evidence": "puckered face",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "흐흐 giggle",
+   "visual_evidence": "흐흐 giggle",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "good",
+   "reason": "기대중 caption",
+   "visual_evidence": "기대중 caption",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "hands clasped happy",
+   "visual_evidence": "hands clasped happy",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "fluffy creature",
+   "visual_evidence": "fluffy creature",
+   "uncertainty": ""
+  }
+ },
+ "T26": {
+  "1": {
+   "label": "neutral",
+   "reason": "응그렇구나 resigned",
+   "visual_evidence": "응그렇구나 resigned",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "기다리는중 caption",
+   "visual_evidence": "기다리는중 caption",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "bad",
+   "reason": "죄송할까요 apology-mismatch",
+   "visual_evidence": "죄송할까요 apology-mismatch",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "bad",
+   "reason": "안미안해 hostile",
+   "visual_evidence": "안미안해 hostile",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "빨리기다리기 odd",
+   "visual_evidence": "빨리기다리기 odd",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "싸우자 hostile",
+   "visual_evidence": "싸우자 hostile",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "bad",
+   "reason": "체포당하겠어 unrelated",
+   "visual_evidence": "체포당하겠어 unrelated",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "bad",
+   "reason": "미안해 wrong speaker",
+   "visual_evidence": "미안해 wrong speaker",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "미안해요 wrong speaker",
+   "visual_evidence": "미안해요 wrong speaker",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "미안해요 wrong speaker",
+   "visual_evidence": "미안해요 wrong speaker",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "bad",
+   "reason": "미아내 wrong speaker",
+   "visual_evidence": "미아내 wrong speaker",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "good",
+   "reason": "전괜찮아여 its okay",
+   "visual_evidence": "전괜찮아여 its okay",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "dark girl",
+   "visual_evidence": "dark girl",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "뭘기대했지 dismissive",
+   "visual_evidence": "뭘기대했지 dismissive",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "closed eyes anime",
+   "visual_evidence": "closed eyes anime",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "pink surprised",
+   "visual_evidence": "pink surprised",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "cat waiting at cafe laptop",
+   "visual_evidence": "cat waiting at cafe laptop",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "bad",
+   "reason": "죄송할까요 mismatch",
+   "visual_evidence": "죄송할까요 mismatch",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "입갤 unrelated",
+   "visual_evidence": "입갤 unrelated",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "bad",
+   "reason": "다운받겠지 unrelated",
+   "visual_evidence": "다운받겠지 unrelated",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "골계스러운광경 mocking",
+   "visual_evidence": "골계스러운광경 mocking",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "neutral",
+   "reason": "기여어 cute",
+   "visual_evidence": "기여어 cute",
+   "uncertainty": ""
+  }
+ },
+ "T27": {
+  "1": {
+   "label": "bad",
+   "reason": "그게다야 dismissive",
+   "visual_evidence": "그게다야 dismissive",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "shouting man",
+   "visual_evidence": "shouting man",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "bad",
+   "reason": "미안해요 unrelated",
+   "visual_evidence": "미안해요 unrelated",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "bad",
+   "reason": "pepe disgust",
+   "visual_evidence": "pepe disgust",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "happy hearts",
+   "visual_evidence": "happy hearts",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "bad",
+   "reason": "빵댕이 unrelated",
+   "visual_evidence": "빵댕이 unrelated",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "creepy pink",
+   "visual_evidence": "creepy pink",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "bad",
+   "reason": "pepe punch",
+   "visual_evidence": "pepe punch",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "개소리 dismissive",
+   "visual_evidence": "개소리 dismissive",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "good",
+   "reason": "너무잘하지 praise",
+   "visual_evidence": "너무잘하지 praise",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "좋아요 smile",
+   "visual_evidence": "좋아요 smile",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "이게도첬나 unrelated",
+   "visual_evidence": "이게도첬나 unrelated",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "미찼지 impressed",
+   "visual_evidence": "미찼지 impressed",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "또저러네 annoyed",
+   "visual_evidence": "또저러네 annoyed",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "bad",
+   "reason": "angry face",
+   "visual_evidence": "angry face",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "다르 cheerful",
+   "visual_evidence": "다르 cheerful",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "bad",
+   "reason": "너무괴로워 unrelated",
+   "visual_evidence": "너무괴로워 unrelated",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "excited dancing man",
+   "visual_evidence": "excited dancing man",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "neutral",
+   "reason": "dancing monkey",
+   "visual_evidence": "dancing monkey",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "cheer fist",
+   "visual_evidence": "cheer fist",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "또지왜안해 unrelated",
+   "visual_evidence": "또지왜안해 unrelated",
+   "uncertainty": ""
+  }
+ },
+ "T28": {
+  "1": {
+   "label": "neutral",
+   "reason": "다니잘못일거야 blaming tease",
+   "visual_evidence": "다니잘못일거야 blaming tease",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "엥아닌데 denial",
+   "visual_evidence": "엥아닌데 denial",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "한번만할자는거예요 odd",
+   "visual_evidence": "한번만할자는거예요 odd",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "dancing men ambiguous",
+   "visual_evidence": "dancing men ambiguous",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "unimpressed cat",
+   "visual_evidence": "unimpressed cat",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "골계스러운광경 mocking",
+   "visual_evidence": "골계스러운광경 mocking",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "stare face",
+   "visual_evidence": "stare face",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "blushing girl",
+   "visual_evidence": "blushing girl",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "garbled scary text",
+   "visual_evidence": "garbled scary text",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "good",
+   "reason": "또저러네 exasperated",
+   "visual_evidence": "또저러네 exasperated",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "다니잘못일거야 tease",
+   "visual_evidence": "다니잘못일거야 tease",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "surprised girl",
+   "visual_evidence": "surprised girl",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "smiling closed eyes",
+   "visual_evidence": "smiling closed eyes",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "니가말할수있는대ㅋ retort",
+   "visual_evidence": "니가말할수있는대ㅋ retort",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "bad",
+   "reason": "문열어 wrong speaker",
+   "visual_evidence": "문열어 wrong speaker",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "그게다야 retort",
+   "visual_evidence": "그게다야 retort",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "bad",
+   "reason": "집에보내줘 wrong speaker",
+   "visual_evidence": "집에보내줘 wrong speaker",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "sleepy blur",
+   "visual_evidence": "sleepy blur",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "neutral",
+   "reason": "shocked chibi",
+   "visual_evidence": "shocked chibi",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "다니잘못일거야 tease",
+   "visual_evidence": "다니잘못일거야 tease",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "bad",
+   "reason": "clapping pointing laugh",
+   "visual_evidence": "clapping pointing laugh",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "bad",
+   "reason": "laughing girl unfitting",
+   "visual_evidence": "laughing girl unfitting",
+   "uncertainty": ""
+  }
+ },
+ "T29": {
+  "1": {
+   "label": "neutral",
+   "reason": "crying girl conflicts",
+   "visual_evidence": "crying girl conflicts",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "sad sleeping with cat",
+   "visual_evidence": "sad sleeping with cat",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "pink girl sad",
+   "visual_evidence": "pink girl sad",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "잘자 goodbye",
+   "visual_evidence": "잘자 goodbye",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "crying blur",
+   "visual_evidence": "crying blur",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "good",
+   "reason": "울지마라 dont cry",
+   "visual_evidence": "울지마라 dont cry",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "bad",
+   "reason": "angry boy unrelated",
+   "visual_evidence": "angry boy unrelated",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "안울어요 stoic",
+   "visual_evidence": "안울어요 stoic",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "good",
+   "reason": "head pat comfort",
+   "visual_evidence": "head pat comfort",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "waving pink girl",
+   "visual_evidence": "waving pink girl",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "bad",
+   "reason": "가슴이아리지않아 unrelated",
+   "visual_evidence": "가슴이아리지않아 unrelated",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "니나해 unrelated",
+   "visual_evidence": "니나해 unrelated",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "crying woman",
+   "visual_evidence": "crying woman",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "burger cat unrelated",
+   "visual_evidence": "burger cat unrelated",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "crying anime girl",
+   "visual_evidence": "crying anime girl",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "bad",
+   "reason": "돌아와라 unrelated",
+   "visual_evidence": "돌아와라 unrelated",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "bad",
+   "reason": "언제가지 unrelated",
+   "visual_evidence": "언제가지 unrelated",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "crying purple face",
+   "visual_evidence": "crying purple face",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "neutral",
+   "reason": "우울해서 crying sign",
+   "visual_evidence": "우울해서 crying sign",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "sad bird",
+   "visual_evidence": "sad bird",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "neutral",
+   "reason": "crying buns",
+   "visual_evidence": "crying buns",
+   "uncertainty": ""
+  }
+ },
+ "T30": {
+  "1": {
+   "label": "good",
+   "reason": "head pat comfort",
+   "visual_evidence": "head pat comfort",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "scared girl with cat",
+   "visual_evidence": "scared girl with cat",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "crying buns",
+   "visual_evidence": "crying buns",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "안아줘요 asks hug",
+   "visual_evidence": "안아줘요 asks hug",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "dolls odd",
+   "visual_evidence": "dolls odd",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "angry crying girl",
+   "visual_evidence": "angry crying girl",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "울지마라 dont cry",
+   "visual_evidence": "울지마라 dont cry",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "bad",
+   "reason": "미안해요 unrelated",
+   "visual_evidence": "미안해요 unrelated",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "sad sleeping",
+   "visual_evidence": "sad sleeping",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "pink dark girl",
+   "visual_evidence": "pink dark girl",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "crying anime girl",
+   "visual_evidence": "crying anime girl",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "니나해 unrelated",
+   "visual_evidence": "니나해 unrelated",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "안울어요 stoic",
+   "visual_evidence": "안울어요 stoic",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "crying girl",
+   "visual_evidence": "crying girl",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "sad cat food",
+   "visual_evidence": "sad cat food",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "엉엉 hamsters",
+   "visual_evidence": "엉엉 hamsters",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "우울해서 감자칩",
+   "visual_evidence": "우울해서 감자칩",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "crying buns",
+   "visual_evidence": "crying buns",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "bad",
+   "reason": "가슴이아리지않아 unrelated",
+   "visual_evidence": "가슴이아리지않아 unrelated",
+   "uncertainty": ""
+  }
+ },
+ "T31": {
+  "1": {
+   "label": "bad",
+   "reason": "추워 unrelated",
+   "visual_evidence": "추워 unrelated",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "calm angel smile",
+   "visual_evidence": "calm angel smile",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "blank calm face",
+   "visual_evidence": "blank calm face",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "감동 touched",
+   "visual_evidence": "감동 touched",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "good",
+   "reason": "content closed eyes face",
+   "visual_evidence": "content closed eyes face",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "good",
+   "reason": "편안 relieved",
+   "visual_evidence": "편안 relieved",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "relieved blonde smile",
+   "visual_evidence": "relieved blonde smile",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "bad",
+   "reason": "잘자 unrelated",
+   "visual_evidence": "잘자 unrelated",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "neutral",
+   "reason": "orange cat stare",
+   "visual_evidence": "orange cat stare",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "suggestive unrelated",
+   "visual_evidence": "suggestive unrelated",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "알겠슴다 acknowledge",
+   "visual_evidence": "알겠슴다 acknowledge",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "dark haired peek",
+   "visual_evidence": "dark haired peek",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "전좋은데요 odd",
+   "visual_evidence": "전좋은데요 odd",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "its AI OK meme",
+   "visual_evidence": "its AI OK meme",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "salute cheerful",
+   "visual_evidence": "salute cheerful",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "calm drinking coffee",
+   "visual_evidence": "calm drinking coffee",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "pink waving",
+   "visual_evidence": "pink waving",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "그정도맞음 agree",
+   "visual_evidence": "그정도맞음 agree",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "전괜찮아여 its fine",
+   "visual_evidence": "전괜찮아여 its fine",
+   "uncertainty": ""
+  }
+ },
+ "T32": {
+  "1": {
+   "label": "neutral",
+   "reason": "개추를주마 odd",
+   "visual_evidence": "개추를주마 odd",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "neutral",
+   "reason": "그정도맞음 agree",
+   "visual_evidence": "그정도맞음 agree",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "좋은데 odd",
+   "visual_evidence": "좋은데 odd",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "yellow blob abstract",
+   "visual_evidence": "yellow blob abstract",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "bad",
+   "reason": "시줘서고마워요 thanks mismatch",
+   "visual_evidence": "시줘서고마워요 thanks mismatch",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "white blob pink hair",
+   "visual_evidence": "white blob pink hair",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "pensive girl",
+   "visual_evidence": "pensive girl",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "smiling woman",
+   "visual_evidence": "smiling woman",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "나우울해서 뷔슈드노엘",
+   "visual_evidence": "나우울해서 뷔슈드노엘",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "neutral",
+   "reason": "ㅇㅈ agree",
+   "visual_evidence": "ㅇㅈ agree",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "its AI OK meme",
+   "visual_evidence": "its AI OK meme",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "bad",
+   "reason": "시줘서고마워요 thanks mismatch",
+   "visual_evidence": "시줘서고마워요 thanks mismatch",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "bad",
+   "reason": "lions dogs unrelated",
+   "visual_evidence": "lions dogs unrelated",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "bun money covering eyes",
+   "visual_evidence": "bun money covering eyes",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "calm girl face",
+   "visual_evidence": "calm girl face",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "bad",
+   "reason": "foot girl unrelated",
+   "visual_evidence": "foot girl unrelated",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "bad",
+   "reason": "money handing soldier",
+   "visual_evidence": "money handing soldier",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "purple girl",
+   "visual_evidence": "purple girl",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "neutral",
+   "reason": "해줄게 promise mismatch",
+   "visual_evidence": "해줄게 promise mismatch",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "dark girl closeup",
+   "visual_evidence": "dark girl closeup",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "good",
+   "reason": "OK hand gesture",
+   "visual_evidence": "OK hand gesture",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "neutral",
+   "reason": "hugging chibis",
+   "visual_evidence": "hugging chibis",
+   "uncertainty": ""
+  },
+  "23": {
+   "label": "neutral",
+   "reason": "loaf cat tie",
+   "visual_evidence": "loaf cat tie",
+   "uncertainty": ""
+  },
+  "24": {
+   "label": "bad",
+   "reason": "나우울해서 감자탕",
+   "visual_evidence": "나우울해서 감자탕",
+   "uncertainty": ""
+  },
+  "25": {
+   "label": "neutral",
+   "reason": "알겠슴다 acknowledge",
+   "visual_evidence": "알겠슴다 acknowledge",
+   "uncertainty": ""
+  }
+ },
+ "T33": {
+  "1": {
+   "label": "good",
+   "reason": "cheering happy",
+   "visual_evidence": "cheering happy",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "happy cat",
+   "visual_evidence": "happy cat",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "good",
+   "reason": "happy purple chibi",
+   "visual_evidence": "happy purple chibi",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "지옥에서누가돌아왔게 joking",
+   "visual_evidence": "지옥에서누가돌아왔게 joking",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "black dog odd",
+   "visual_evidence": "black dog odd",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "good",
+   "reason": "cheering maid",
+   "visual_evidence": "cheering maid",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "살아서 alive",
+   "visual_evidence": "살아서 alive",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "야하 waving rabbit",
+   "visual_evidence": "야하 waving rabbit",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "text wall unrelated",
+   "visual_evidence": "text wall unrelated",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "good",
+   "reason": "happy octopus",
+   "visual_evidence": "happy octopus",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "excited cat",
+   "visual_evidence": "excited cat",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "다르 cheerful",
+   "visual_evidence": "다르 cheerful",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "pink girl calm",
+   "visual_evidence": "pink girl calm",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "good",
+   "reason": "pepe open arms",
+   "visual_evidence": "pepe open arms",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "good",
+   "reason": "cheering tiger girl",
+   "visual_evidence": "cheering tiger girl",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "good",
+   "reason": "야호 waving",
+   "visual_evidence": "야호 waving",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "good",
+   "reason": "wide eyed surprised dino",
+   "visual_evidence": "wide eyed surprised dino",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "good",
+   "reason": "요이 cheering",
+   "visual_evidence": "요이 cheering",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "우이 cheerful",
+   "visual_evidence": "우이 cheerful",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "neutral",
+   "reason": "cat stare",
+   "visual_evidence": "cat stare",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "good",
+   "reason": "happy maid wave",
+   "visual_evidence": "happy maid wave",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "good",
+   "reason": "유이 cheerful",
+   "visual_evidence": "유이 cheerful",
+   "uncertainty": ""
+  },
+  "23": {
+   "label": "neutral",
+   "reason": "흥 huffy cat",
+   "visual_evidence": "흥 huffy cat",
+   "uncertainty": ""
+  }
+ },
+ "T34": {
+  "1": {
+   "label": "good",
+   "reason": "happy crying touched",
+   "visual_evidence": "happy crying touched",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "teary touched girl",
+   "visual_evidence": "teary touched girl",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "neutral",
+   "reason": "closed eyes girl",
+   "visual_evidence": "closed eyes girl",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "시줘서고마워요 thanks",
+   "visual_evidence": "시줘서고마워요 thanks",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "crying girl",
+   "visual_evidence": "crying girl",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "neutral",
+   "reason": "crying woman",
+   "visual_evidence": "crying woman",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "어흑 laughing",
+   "visual_evidence": "어흑 laughing",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "neutral",
+   "reason": "teary cute",
+   "visual_evidence": "teary cute",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "good",
+   "reason": "teal thumbs up thanks",
+   "visual_evidence": "teal thumbs up thanks",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "bad",
+   "reason": "다운받겠지 unrelated",
+   "visual_evidence": "다운받겠지 unrelated",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "good",
+   "reason": "고맙다 thanks",
+   "visual_evidence": "고맙다 thanks",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "pepe tea",
+   "visual_evidence": "pepe tea",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "bad",
+   "reason": "터져서없어짐 unrelated",
+   "visual_evidence": "터져서없어짐 unrelated",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "good",
+   "reason": "star eyes touched",
+   "visual_evidence": "star eyes touched",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "neutral",
+   "reason": "sleeping helmet girl",
+   "visual_evidence": "sleeping helmet girl",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "mushrooms scene",
+   "visual_evidence": "mushrooms scene",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "bad",
+   "reason": "엄 unrelated",
+   "visual_evidence": "엄 unrelated",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "good",
+   "reason": "crying pepe touched",
+   "visual_evidence": "crying pepe touched",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "시줘서고마워요 thanks",
+   "visual_evidence": "시줘서고마워요 thanks",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "bad",
+   "reason": "야광고양이 unrelated",
+   "visual_evidence": "야광고양이 unrelated",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "good",
+   "reason": "아리가또 thanks",
+   "visual_evidence": "아리가또 thanks",
+   "uncertainty": ""
+  },
+  "22": {
+   "label": "good",
+   "reason": "감사합니다 thanks",
+   "visual_evidence": "감사합니다 thanks",
+   "uncertainty": ""
+  }
+ },
+ "T35": {
+  "1": {
+   "label": "neutral",
+   "reason": "몰랐어요 excuse",
+   "visual_evidence": "몰랐어요 excuse",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "good",
+   "reason": "미아내여 sorry",
+   "visual_evidence": "미아내여 sorry",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "bad",
+   "reason": "cat scruffy unrelated",
+   "visual_evidence": "cat scruffy unrelated",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "good",
+   "reason": "미안해요 sorry",
+   "visual_evidence": "미안해요 sorry",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "cat paw raised",
+   "visual_evidence": "cat paw raised",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "bad",
+   "reason": "clapping pointing laugh",
+   "visual_evidence": "clapping pointing laugh",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "good",
+   "reason": "죄송합니다 sorry",
+   "visual_evidence": "죄송합니다 sorry",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "good",
+   "reason": "미아내 crying sorry",
+   "visual_evidence": "미아내 crying sorry",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "bad",
+   "reason": "안미안해 not sorry",
+   "visual_evidence": "안미안해 not sorry",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "good",
+   "reason": "미안해요 sorry",
+   "visual_evidence": "미안해요 sorry",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "neutral",
+   "reason": "cake depressed",
+   "visual_evidence": "cake depressed",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "미안해 진심아니었어 cutesy",
+   "visual_evidence": "미안해 진심아니었어 cutesy",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "good",
+   "reason": "죄송해요 sorry",
+   "visual_evidence": "죄송해요 sorry",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "bad",
+   "reason": "최고 unrelated",
+   "visual_evidence": "최고 unrelated",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "bad",
+   "reason": "사과해요나한테 demands apology",
+   "visual_evidence": "사과해요나한테 demands apology",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "good",
+   "reason": "미아내 sorry",
+   "visual_evidence": "미아내 sorry",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "bad",
+   "reason": "죄송할까요 mocking",
+   "visual_evidence": "죄송할까요 mocking",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "몰랐어요 excuse",
+   "visual_evidence": "몰랐어요 excuse",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "미안해요 sorry",
+   "visual_evidence": "미안해요 sorry",
+   "uncertainty": ""
+  },
+  "20": {
+   "label": "bad",
+   "reason": "scary clown unrelated",
+   "visual_evidence": "scary clown unrelated",
+   "uncertainty": ""
+  },
+  "21": {
+   "label": "good",
+   "reason": "crying sorry dino",
+   "visual_evidence": "crying sorry dino",
+   "uncertainty": ""
+  }
+ },
+ "T36": {
+  "1": {
+   "label": "good",
+   "reason": "Jesus hugging cat comfort",
+   "visual_evidence": "Jesus hugging cat comfort",
+   "uncertainty": ""
+  },
+  "2": {
+   "label": "bad",
+   "reason": "가슴이아리지않아 unrelated",
+   "visual_evidence": "가슴이아리지않아 unrelated",
+   "uncertainty": ""
+  },
+  "3": {
+   "label": "good",
+   "reason": "head pat comfort",
+   "visual_evidence": "head pat comfort",
+   "uncertainty": ""
+  },
+  "4": {
+   "label": "neutral",
+   "reason": "우리릇 rabbits",
+   "visual_evidence": "우리릇 rabbits",
+   "uncertainty": ""
+  },
+  "5": {
+   "label": "neutral",
+   "reason": "crying buns",
+   "visual_evidence": "crying buns",
+   "uncertainty": ""
+  },
+  "6": {
+   "label": "bad",
+   "reason": "사형 unrelated",
+   "visual_evidence": "사형 unrelated",
+   "uncertainty": ""
+  },
+  "7": {
+   "label": "neutral",
+   "reason": "솔직한내반응",
+   "visual_evidence": "솔직한내반응",
+   "uncertainty": ""
+  },
+  "8": {
+   "label": "bad",
+   "reason": "이게도첬나 unrelated",
+   "visual_evidence": "이게도첬나 unrelated",
+   "uncertainty": ""
+  },
+  "9": {
+   "label": "good",
+   "reason": "안아주겠어 hug",
+   "visual_evidence": "안아주겠어 hug",
+   "uncertainty": ""
+  },
+  "10": {
+   "label": "good",
+   "reason": "head pat comfort",
+   "visual_evidence": "head pat comfort",
+   "uncertainty": ""
+  },
+  "11": {
+   "label": "bad",
+   "reason": "어쨌든제탓은아닌듯함 deflecting",
+   "visual_evidence": "어쨌든제탓은아닌듯함 deflecting",
+   "uncertainty": ""
+  },
+  "12": {
+   "label": "neutral",
+   "reason": "purple girl with plush",
+   "visual_evidence": "purple girl with plush",
+   "uncertainty": ""
+  },
+  "13": {
+   "label": "neutral",
+   "reason": "안아줘요 asks hug",
+   "visual_evidence": "안아줘요 asks hug",
+   "uncertainty": ""
+  },
+  "14": {
+   "label": "neutral",
+   "reason": "pink eyes blob",
+   "visual_evidence": "pink eyes blob",
+   "uncertainty": ""
+  },
+  "15": {
+   "label": "good",
+   "reason": "hugging chibis",
+   "visual_evidence": "hugging chibis",
+   "uncertainty": ""
+  },
+  "16": {
+   "label": "neutral",
+   "reason": "purple haired girl",
+   "visual_evidence": "purple haired girl",
+   "uncertainty": ""
+  },
+  "17": {
+   "label": "neutral",
+   "reason": "올크ㅋ odd",
+   "visual_evidence": "올크ㅋ odd",
+   "uncertainty": ""
+  },
+  "18": {
+   "label": "neutral",
+   "reason": "orange cat stare",
+   "visual_evidence": "orange cat stare",
+   "uncertainty": ""
+  },
+  "19": {
+   "label": "good",
+   "reason": "head pat comfort",
+   "visual_evidence": "head pat comfort",
+   "uncertainty": ""
+  }
+ }
+}
