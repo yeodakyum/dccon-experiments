@@ -1,9 +1,17 @@
-% Compile from docs/final with XeLaTeX (see the repository README).
+% !TEX program = xelatex
+% Compile with XeLaTeX. In the repository, compile from docs/final: figures are found through \graphicspath.
+% For Overleaf, run docs/final/overleaf.sh and upload the zip it writes.
 \documentclass[conference,letterpaper]{IEEEtran}
 
 \usepackage{amsmath}
 \usepackage{booktabs}
+% ponytail: a from-scratch build is two XeLaTeX runs and Overleaf's free plan stops a build after 10 seconds.
+% The first run (no .aux yet, always followed by another) draws figure boxes of the same size instead of the images.
+\IfFileExists{\jobname.aux}{}{\PassOptionsToPackage{draft}{graphicx}}
 \usepackage{graphicx}
+% ponytail: zlib level 3 instead of 9 for the embedded PNGs: one run 4.5 s -> 2.4 s, PDF 5.2 MB -> 5.6 MB.
+\AtBeginDocument{\special{dvipdfmx:config z 3}}
+\graphicspath{{figures/}{../blog/en/}{../blog/}}
 \usepackage{tabularx}
 \usepackage{fvextra}
 \usepackage{xeCJK}
@@ -14,14 +22,28 @@
 ]{texgyretermes-regular.otf}
 \usepackage[hidelinks]{hyperref}
 
+% Korean font, first match: Noto Sans CJK KR files placed next to this source; UnDotum from TeX Live; a system font.
+% ponytail: UnDotum is asked for by file name before any system font name. A system font name that is not
+% installed makes XeTeX read every font in TeX Live, about 10 seconds per run on Linux (Overleaf).
 \IfFileExists{NotoSansCJKkr-Regular.otf}{%
   \setCJKmainfont[BoldFont=NotoSansCJKkr-Bold.otf]{NotoSansCJKkr-Regular.otf}
   \setCJKmonofont{NotoSansCJKkr-Regular.otf}
+}{\IfFontExistsTF{UnDotum.ttf}{%
+  \setCJKmainfont[BoldFont=UnDotumBold.ttf]{UnDotum.ttf}
+  \setCJKmonofont{UnDotum.ttf}
 }{%
   \IfFontExistsTF{Noto Sans CJK KR}
     {\setCJKmainfont{Noto Sans CJK KR}\setCJKmonofont{Noto Sans CJK KR}}
     {\setCJKmainfont{Apple SD Gothic Neo}\setCJKmonofont{Apple SD Gothic Neo}}
-}
+}}
+\xeCJKDeclareCharClass{CJK}{"25B6}
+% Korean spacing: keep the spaces between Korean words, add none between Korean and Latin letters or digits.
+% ponytail: xeCJK 3.10 (TeX Live 2026) replaces a source space that follows Korean and precedes a Latin letter
+% or digit with CJKecglue, which is empty here, so write {} before such a space (one case: the demo caption).
+\xeCJKsetup{CJKspace=true,CJKecglue={},CJKglue={\hskip 0pt}}
+\setcounter{topnumber}{3}\setcounter{dbltopnumber}{3}\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{.9}\renewcommand{\dbltopfraction}{.9}\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.75}\renewcommand{\dblfloatpagefraction}{.75}
 \XeTeXgenerateactualtext=1
 
 \hypersetup{
@@ -43,7 +65,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We built a sticker recommender for Korean chats using DCCON, the meme stickers people make for DCInside. We collected 8,218 images from the site's weekly top 100 packages, then ran five pilots to figure out how to describe each sticker and search for it. A local vision language model annotated 6,504 stickers and wrote ten example replies for each. We tested nine embedding models on 20 Kakao conversations. Some models found a good sticker in 17 of the 20 chats, but even the best scoring model returned more bad suggestions than good ones. That led us to build a set of conversations where context can change the meaning of a reply. On that set, we plan to compare random choice, reply-only search, search with context, and two versions that use a small language model to write a search query or choose a sticker.
+We built a sticker recommender for Korean chats using DCCON, the meme stickers people make for DCInside. We collected 8,218 images from the site's weekly top 100 packages, then ran five pilots to figure out how to describe each sticker and search for it. A local vision language model annotated 6,504 stickers and wrote ten example replies for each. We tested nine embedding models on 20 Kakao conversations. Some models found a good sticker in 17 of the 20 chats, but even the best scoring model returned more bad suggestions than good ones. That led us to look for conversations in which the preceding message changes what a reply means. We then compared random choice, reply-only search, search with the whole conversation, and two versions in which a small language model (SLM) writes a sticker record to search with, the second also letting the SLM choose among the ten closest stickers. We ran this comparison through a hosted API on 256 such Kakao conversations, which a language model chose and no person reviewed, and two GPT models rated the returned stickers from their images; no person has rated them yet. Every search method was rated Good more often than random choice (14\%). Adding the whole conversation to the search did not help (27\% Good, against 34\% for the reply alone). The two SLM versions were rated Good for 53\% and 56\% of their outputs and Bad for 14\% and 12\%, against 34\% and 37\% for reply-only search; the two SLM versions cannot be told apart.
 \end{abstract}
 \begin{IEEEkeywords}
 sticker recommendation, Korean conversational context, synthetic annotations, embedding retrieval, small language models
@@ -70,7 +92,7 @@ Consider two conversations. In one, a friend announces that they received a scho
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{../blog/en/same_message.png}
+\includegraphics[width=\linewidth]{same_message.png}
 \caption{Two constructed conversations with the same reply and different intended reactions.}
 \end{figure}
 
@@ -80,7 +102,13 @@ Text search based on tags works when artists label individual stickers with usef
 
 Our goal is to recommend a sticker that fits a message within its conversation. The input is the other person's message together with the reply the user intends to send. The output is a sticker from a fixed catalog. Several stickers may be suitable, and a recommendation can be topically related while still expressing the wrong reaction.
 
-We started by downloading the stickers and running small pilots to see what made them easier to search. We used a local vision language model to write the annotations, compared nine embedding models, and rated the results by hand. The results helped us design a final comparison that tests how much context and a small language model can help.
+We started by downloading the stickers and running small pilots to see what made them easier to search. We used a local vision language model to write the annotations, compared nine embedding models, and rated the results by hand. The results helped us design a final comparison that tests how much context and a small language model can help. We then ran that comparison, with two GPT models judging the stickers it returned. Fig.~\ref{fig:progression} summarizes the five stages.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig2-progression.png}
+\caption{Five project stages, from collecting the catalog to the final comparison. Each stage lists what it produced and, at the bottom, what it taught us or, for the final comparison, the question it asks.}\label{fig:progression}
+\end{figure*}
 
 The project asks four main questions:
 
@@ -249,7 +277,7 @@ The production procedure used sequential requests, temperature zero, and a 3,000
 
 The main annotation runs took about 33 hours and 24 minutes of recorded worker time across multiple sessions. About 63 hours elapsed from the start of the first run to the last saved result, including pauses and restarts. The median time per successful image was 14 seconds, including preparation and retries. \href{https://github.com/yeodakyum/dccon-experiments/blob/main/datasets/strata-2026-11-30/run-report.md\#how-long-did-it-take}{Generation run report}
 
-We planned to annotate all 8,218 downloaded images, but the computer running the model failed before the batch finished. We used the 6,504 completed records as the catalog for the retrieval experiments.
+We planned to annotate all 8,218 downloaded images, but the computer running the model failed before the batch finished. We used the 6,504 completed records as the catalog for the retrieval experiments. Fig.~\ref{fig:dataset} summarizes the catalog and its annotations.
 
 \begin{table}[t]
 \caption{Generated annotation catalog}
@@ -269,6 +297,12 @@ Distinct example strings & 46,999 \\
 \end{tabularx}
 \end{table}
 
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig3-dataset.png}
+\caption{Catalog and annotation counts, annotation coverage, and the most frequent emotion labels. The panels show the annotation status of the 8,218 downloaded images, the split of annotated records into static and animated stickers, and the number of records carrying each of the twelve most frequent of the 43 emotion labels (a record can carry up to three).}\label{fig:dataset}
+\end{figure*}
+
 The \href{https://github.com/yeodakyum/dccon-experiments/tree/main/datasets/strata-2026-11-30}{published annotation snapshot} contains the original prompts, settings, and provenance. The records passed format checks. We discuss examples of incorrect captions, visual descriptions, and suggested uses in Section IV.B.
 
 \subsection{Conversation Data}\label{conversation-data}
@@ -276,6 +310,8 @@ The \href{https://github.com/yeodakyum/dccon-experiments/tree/main/datasets/stra
 Evaluation conversations came from the KakaoChatData repository \cite{kakao}. The pinned source contains 73,384 message--reply pairs. Our scripts treat req as the other person's message and res as the user's reply.
 
 We first used a small random sample for model selection. We later screened the source for cases where the preceding message changes the interpretation of the reply. These two conversation sets serve different purposes: the first supports development, while the second targets the central context question.
+
+The final comparison uses 256 pairs from the second set, 128 labelled strong and 128 labelled weak, which a language model chose as described in Section III.D. Each has two turns: the other person's message and the user's reply. The Kakao source carries no license for redistribution, so this report does not quote or show any of its conversations, and the 256 pairs are not published.
 
 \section{Methodology}\label{methodology}
 
@@ -384,52 +420,97 @@ Retained: Strong + Weak & 7,638 \\
 
 The retained pool represents 12.57\% of screened pairs. It compares the interpretation of a reply without and with context. It does not generally contain deliberately constructed pairs where an identical reply is placed under two alternative preceding messages.
 
-These labels remain model judgments. Inspection found questionable retained cases, including unsupported interpretations and disconnected message--reply pairs. The pool therefore requires review when fixing the final evaluation subset.
+These labels remain model judgments. Inspection found questionable retained cases, including unsupported interpretations and disconnected message--reply pairs. The pool therefore requires review. The 256 pairs taken from it for the final comparison (Section III.D) were screened again and chosen by a language model, and no person has reviewed them.
 
 \subsection{Final Five-Condition Comparison}\label{final-five-condition-comparison}
 
-The final experiment is designed to compare five recommendation strategies on the same context-sensitive conversations.
+The final comparison tests five planned recommendation methods and one additional condition on the same conversations. Each method returns one sticker per conversation.
+
+It uses 256 message--reply pairs from the retained pool of Section III.C, 128 labelled strong and 128 labelled weak. Each pair has two turns: the other person's message and the user's reply. We did not draw these pairs at random. Inspection of the pool had found many pairs in which the reply does not answer the message (Section III.C), so a random draw would mostly have tested the screening errors. A language model chose the pairs instead, in four steps (Appendix~\ref{conversation-sampling}):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Eligible pairs have a reply of two to 40 characters and no slash delimiter in either message. This left 753 strong and 6,883 weak pairs, 7,636 in all.
+\item
+  Claude Fable 5.2, run as Claude Code subagents with default settings in seven sessions of about 250 pairs each, read all 753 strong pairs and 1,000 weak pairs drawn at random (750 with seed 1113 and 250 more with seed 1114). It did not see the screening labels. It gave each pair four scores (Table~\ref{tab:case-screening}): connected (0--2), whether the reply is clearly a response to this message; reaction (0--2), whether the reply carries a reaction or attitude that a sticker could express; context (0--2), whether the message changes what the reply means; and clean (0--1), whether the pair is free of personal details, sexual or hateful content, and broken text.
+\item
+  A pair passed if it scored connected 2, reaction 2, clean 1, and context at least 1. Of the 1,753 screened pairs, 336 passed: 162 strong and 174 weak.
+\item
+  The same model, in the Claude Code session that ran the subagents, read every pair that passed and kept 128 strong and 128 weak. It left out pairs about death, crime, disaster, or suicide, pairs whose link between message and reply was still ambiguous, and near-duplicates from the same conversation.
+\end{enumerate}
+
+No output, candidate, or rating of any recommendation method was looked at during the selection. All 256 replies are distinct. No person reviewed the 256 pairs, and their text is not published. The set is therefore a curated selection of clear, connected exchanges, not a random sample of the pool. Nine further conversations (\href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/chat/dev-cases.jsonl}{dev-cases.jsonl}) were used while the SLM prompts were written; they are not part of the comparison. An earlier pass of this comparison, on other conversations (\href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/chat/test-cases.jsonl}{test-cases.jsonl} and a Kakao sample) and with a locally served SLM, is not reported; the answers it saved for test-cases.jsonl in \href{https://github.com/yeodakyum/dccon-experiments/tree/main/experiments/results/chat}{experiments/results/chat} are kept only as a record.
+
+Every embedding method searches the same index, built once per embedder. The index holds one document per sticker, made from the whole annotation record in this order: sender intent, suitable contexts, contexts to avoid, tone, reactions with their evidence, emotions with their evidence, example messages, text in the image, and visual description. We call it the record index. It is the richer record index of the local prototype, and it differs from the earlier specification of this comparison, which named the example representation of Section III.A. The example representation was not used in the final comparison. Because all embedding methods still share one index, they differ only in the query and in whether the SLM selects.
+
+Every model in the final comparison was called through the \href{https://openrouter.ai}{OpenRouter} API on December 8, 2026; none ran on project hardware. The embedders, all served by DeepInfra, are BGE-M3 \cite{bgem3} (1,024 dimensions), multilingual E5-large \cite{me5} (1,024 dimensions), and Qwen3-Embedding-4B \cite{qwen3emb} (2,560 dimensions; Table~\ref{tab:hosted-embedders}). The first two are among the three selected in Section IV.C. The third selected model, Qwen3-Embedding-0.6B, is not available on OpenRouter, so we used the larger Qwen3-Embedding-4B from the same family. That model was part of the development comparison but was not among the three selected there, so the final comparison does not test the third embedder that the development experiments chose.
+
+Prefixes and instructions are those of Section III.A, added on our side (Appendix~\ref{final-comparison-index-and-embedders}): ``query:\ '' and ``passage:\ '' for multilingual E5-large, and the ``Instruct: \ldots{} Query:'' form for Qwen3-Embedding-4B queries. The host applies each model's pooling, and we normalize the returned vectors. Unlike the local runs of Section III.A, which cut every text at 512 tokens, the hosted BGE-M3 and Qwen3-Embedding-4B embed the whole record, while the hosted multilingual E5-large truncates it at its 512-token context. A conversation is encoded as a query. A sticker record, whether from the catalog or written by the SLM, is encoded as a document.
+
+The SLM is Qwen3.5-9B (\texttt{qwen/qwen3.5-9b}), pinned to one provider on OpenRouter (PrimeIntellect, bf16 weights) so that every request reaches the same weights. Reasoning was off, the temperature was zero, and the output was constrained by a JSON schema, with at most 1,024 new tokens for a record and 256 for a selection. The SLM receives the last six turns of the conversation, which here is the whole conversation. A request that fails is retried by the server up to five times, and the retries are included in the measured time. The earlier specification of this comparison named Qwen3.5-4B, the model of the local prototype and of the demo screenshot in Fig.~\ref{fig:demo}. OpenRouter has no Qwen3.5-4B endpoint, so we used the smallest hosted Qwen3.5 model: the final comparison's SLM has 9 billion parameters, not 4 billion. The prompts are unchanged and are in Appendix~\ref{slm-recommendation-prompts}; the settings table there (Table~\ref{tab:local-slm}) describes the locally served SLM and the earlier laptop prototype (Q4\_K\_M) and does not apply to this run.
 
 \begin{table}[t]
-\caption{Planned five-condition comparison}
+\caption{Methods of the final comparison}\label{tab:methods}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.29\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Method & Procedure and final output \\
 \midrule
-Random & Sample from the fixed catalog using a recorded seed. One sampled sticker. \\
-Reply-only embedding & Embed the reply and retrieve against sticker example texts. Highest-ranked sticker. \\
-Context-aware embedding & Embed the preceding message and reply against the same index. Highest-ranked sticker. \\
-Generated query + embedding & Use an SLM to generate reaction/context text, then retrieve. Highest-ranked sticker. \\
-Generated query + embedding + SLM selection & Reuse the generated query and retrieved candidates, then ask the SLM to choose. One selected candidate. \\
+Random & Draw uniformly from the 6,504-sticker catalog with seed 1113, three draws per conversation. One sampled sticker per draw. \\
+Reply-only embedding & Embed only the user's last message and search the record index. Highest-ranked sticker. \\
+Context-aware embedding & Embed the whole conversation, with speaker labels and all turns, against the same index. Highest-ranked sticker. \\
+Generated query + embedding & The SLM writes a full sticker record for an imagined sticker that would fit the conversation; the record is embedded like a catalog record. Highest-ranked sticker. \\
+Generated query + embedding + SLM selection & Take the ten stickers nearest to the same generated record, then ask the SLM to choose. One selected candidate. \\
+\emph{Additional:} Context-aware embedding + SLM selection & Take the ten stickers nearest to the conversation text, then ask the SLM to choose. One selected candidate. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Here, sticker example texts are the synthetic usage messages attached to each sticker. The evaluation reply is the message from the Kakao conversation.
+The generated query is a full sticker record: the SLM reads the conversation and fills in the same fields as a catalog annotation for a sticker that would fit. When selecting, the SLM sees the conversation and each candidate's sender intent, suitable contexts, tone, emotions, and image text.
 
 The comparisons address successive questions. Random selection establishes a basic reference. Reply-only retrieval tests semantic matching. Adding context tests whether the preceding message helps. Generated queries test explicit interpretation of the intended reaction. The final selection stage tests whether the SLM can improve the choice among retrieved candidates.
 
-For the last two methods, the generated query and top-ten candidate list will be shared. One method returns the retrieval top one; the other lets the SLM choose from those candidates. This keeps query generation fixed when evaluating selection.
+The two generated-query methods share one generated record and its ten nearest candidates. One returns the nearest candidate; the other lets the SLM choose among the same ten. This keeps query generation fixed when evaluating selection.
 
-The local prototype uses BGE-M3 and Qwen3.5-4B. It currently supports a richer record index as well as generated-record retrieval. The controlled final comparison is specified with a common index across embedding conditions so that query construction and candidate selection can be interpreted separately. A richer record representation, if evaluated, will be identified as an additional condition.
+The last row of Table~\ref{tab:methods} is not one of the five planned methods. It is the second workflow of the local demo page, and we report it as an additional condition. It shares its ten candidates with context-aware embedding in the same way. The demo's first workflow is generated query + embedding. The fifth method extends the prototype by applying selection to candidates retrieved from the generated query.
 
-The fifth method extends the prototype by applying selection to candidates retrieved from the generated query.
+Every method other than Random was run once per embedder: 256 conversations $\times$ 3 embedders = 768 outputs per method. Random draws three stickers per conversation, so it also has 768 outputs, and every method has three outputs per conversation. One generation request yields both generated-query methods, so the recommendation server received 3,072 requests (256 conversations $\times$ 4 request types $\times$ 3 embedders). They were sent eight at a time per embedder, with the three embedders' sessions running side by side. Fig.~\ref{fig:workflows} shows how each method builds its query and final answer.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig5-workflows.png}
+\caption{How each compared method builds its query and final answer around the shared record index. Blue steps embed text with one of the three embedders, orange steps call the SLM, and every embedding method searches the same per-embedder record index of 6,504 stickers.}\label{fig:workflows}
+\end{figure*}
+
+The \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/chat/index.html}{demo page} shows the two workflows side by side for a conversation the user types as alternating turns. Workflow 1 shows the SLM's record and the five nearest stickers. Workflow 2 shows the ten nearest stickers to the conversation, the one the SLM selected, and its stated reason. The screenshot in Fig.~\ref{fig:demo} uses one of the nine prompt-development conversations and was taken with the local prototype, which runs Qwen3.5-4B rather than the hosted models of the final comparison. It illustrates the interface and is not a result.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.8\textwidth]{demo.png}
+\caption{The demo page showing both workflows for one conversation. For the conversation ``나 또{} 1등함'' / ``이번에도 공부 하나도 안 했는데'' / ``와 대단하다'' (``I came first again'' / ``And I didn't study at all this time either'' / ``Wow, impressive''), workflow 1 returned a sincere-praise sticker after 3,380 ms of SLM time, and workflow 2 selected its eighth candidate after 946 ms and gave sarcasm as the reason.}\label{fig:demo}
+\end{figure*}
 
 \subsection{Model-Based and Human Evaluation}\label{model-based-and-human-evaluation}
 
-The final comparison will use both an LLM judge and human ratings.
+Two model judges rated the final comparison: \texttt{openai/\allowbreak gpt-6.2-sol} and \texttt{openai/\allowbreak gpt-6.1-terra}, referred to as Sol and Terra below. Both are GPT-family models, called through OpenRouter and served by OpenAI on December 8, 2026. They ran with default settings, with no temperature or reasoning-effort parameter set. Their output was constrained by a JSON schema, and the sheet images were sent at high detail. Each judge received one request per conversation holding all of that conversation's sheets, with 32 requests in flight at a time.
 
-The model-based judge will receive the original conversation and recommended sticker, using image input or a documented GIF frame policy. It will use the same Good/Neutral/Bad rubric. Method identity, retrieval scores, screening labels, and screening rationales will be hidden.
+The judges rated images of rating sheets. A sheet shows the conversation text with the reply to be sent marked, followed by the stickers the methods returned for that conversation, shuffled and numbered, eight per sheet; a conversation with more stickers continues on further sheets. A still sticker is shown as one image and an animated sticker as three frames in order: first, middle, and last. Byte-identical images received one number, so each judge gave one rating per distinct image, and that rating counts for every method that returned the image. The judges saw no method names, similarity scores, annotations, screening labels or rationales. There were 794 sheets, two to four per conversation.
+
+The prompt is the proposed judge prompt of Appendix~\ref{proposed-final-recommendation-judge-prompt}, changed only to describe the sheets: several numbered stickers per conversation and three frames per animation. The exact text is \texttt{JUDGE\_PROMPT} in \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/chat/evaluate.py}{evaluate.py}. Each request adds one line that gives the number of numbered stickers and sheets for the conversation and asks for one JSON object per number. The prompt uses the Good/Neutral/Bad rubric of Section III.B, asks for a reason and the visual evidence behind each label, and provides an assessment-failure label for images that cannot be judged. The command is \texttt{python experiments/\allowbreak chat/\allowbreak evaluate.py judge <name> <model>}.
 
 Judging the original image is important because the generated annotation may itself be wrong. Evaluating only that annotation could reward a recommendation for reproducing an earlier error.
 
-Human evaluation will cover all five methods on the same preselected subset of strong and weak examples. Results will be shuffled and system identities hidden. Human and model-based judgments will be reported separately, together with their agreement.
+Each judge rated 5,623 stickers, 16 to 26 per conversation (median 22). For BGE-M3 these include all ten candidates of the generated-query list for every conversation. This separates retrieval failures from failures to choose a suitable available candidate. We rated full candidate lists for BGE-M3 only, to limit the number of ratings.
 
-The primary comparison uses one final recommendation per method. Measures will include Good rate, Bad rate, mean signed rating, output failures, and end-to-end latency. Strong and weak cases will be reported separately.
+The measures are Good rate, Bad rate, mean rating (Good minus Bad, divided by the number of outputs, as in Section III.B), output failures, and time per request. A conversation for which a method returned no sticker stays in the denominator as neither Good nor Bad and is counted as an output failure. A sticker that a judge marked as an assessment failure is left out of that judge's rates. Strong and weak cases are reported separately. The 95\% intervals are percentile bootstrap intervals over conversations, with 2,000 resamples and seed 1113.
 
-For the selection method, we will also inspect whether a suitable sticker existed in the retrieved top ten. This separates retrieval failures from failures to choose a suitable available candidate.
+Time is measured at the recommendation server. Every embedding and SLM call is a network round trip to OpenRouter, with eight requests in flight per embedder, so the times are hosted-API latencies under that load. They cannot be compared with the local prototype's times. For the generated-query methods the time is the SLM record time plus the search time, and selection adds the selection call. Random calls no model.
+
+We report each judge separately and a pooled view. In the pooled view every judge's label counts once, so a pooled rate is the average of the two judges' rates. Where a measure needs one verdict per sticker, such as whether a Good sticker was among the ten candidates, pooled Good means that both judges said Good. Agreement between the judges is reported as the share of stickers given the same label and as Cohen's kappa.
+
+No person has rated the final comparison. A rating page for people is prepared (Appendix~\ref{human-rating-page}): \texttt{python experiments/\allowbreak chat/\allowbreak evaluate.py human} writes a page, kept under \texttt{data/} because the sheets show Kakao text, that presents the same sheets in a seeded random order with Good, Neutral, and Bad buttons for each numbered sticker. A rater downloads a file \texttt{ratings-human.<name>.json}. The scoring step then scores people on the conversations they completed, reports them separately from the model judges, and reports their agreement with each model judge on the stickers both rated.
 
 \section{Evaluation \& Analysis}\label{evaluation-analysis}
 
@@ -462,7 +543,13 @@ The sample is too small to estimate dataset-wide accuracy, and it was not a huma
   Synthetic examples repeated one meaning or inherited an incorrect interpretation.
 \end{itemize}
 
-One mistaken observation could propagate through the entire record. If an object was interpreted as money, the reaction labels, suitable contexts, and ten examples could all become money-related. A valid JSON record could therefore encode a coherent but incorrect interpretation.
+One mistaken observation could propagate through the entire record. If an object was interpreted as money, the reaction labels, suitable contexts, and ten examples could all become money-related. A valid JSON record could therefore encode a coherent but incorrect interpretation. Fig.~\ref{fig:record} shows two records from the audit.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth,height=.62\textheight,keepaspectratio]{fig4-record.png}
+\caption{Two annotation records from the audit, one judged usable and one with a visual error. Field values are translated for the figure: record (a) was judged usable for exploratory retrieval, while in record (b) the model described the hand as squashing the character's cheeks when it holds the body, and that error carried into the reaction, an emotion label, and the example messages.}\label{fig:record}
+\end{figure*}
 
 \subsection{Initial Embedding Results}\label{initial-embedding-results}
 
@@ -492,7 +579,7 @@ KURE-v2 & 19 & 9 & 72 & $-0.53$ & 60\% \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/development-ratings.png}
+\includegraphics[width=\linewidth]{development-ratings.png}
 \caption{Development ratings for 100 retrieved sticker positions per system across 20 conversations.}
 \end{figure}
 
@@ -506,28 +593,108 @@ A system can therefore find something usable while still presenting a poor recom
 
 The smaller Qwen embedder also outperformed the larger Qwen embedder in this sample. Model size alone did not determine suitability. The close scores among the leading systems should be interpreted cautiously given the sample size and single evaluator.
 
+The three selected embedders return largely different stickers for the same query. For each query we measured the share of one embedder's retrieved stickers that another embedder also returned. Over the 20 development chats and the top five results, the pairwise overlap ranged from 4.0\% to 20.0\%. On the record index later used in the final comparison, measured on the nine prompt-development conversations, it ranged from 15.6\% to 26.7\% for SLM-written records (top five) and from 13.3\% to 20.0\% for raw conversations (top ten). Agreement between models is not relevance, so these figures do not show which embedder retrieves better stickers. They show that the choice of embedder changes which stickers a user would see. Fig.~\ref{fig:overlap} gives the overlap for each pair of embedders.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig6-embedding-agreement.png}
+\caption{Share of retrieved stickers that two embedders have in common. Each bar is the mean overlap for one pair of embedders, for the development queries (20 chats, top five) and for the queries of the two demo workflows against the record index (nine conversations).}\label{fig:overlap}
+\end{figure*}
+
 \subsection{Final Experiment}\label{final-experiment}
 
-The five-condition study is planned, and its results are pending.
+We ran the comparison of Section III.D on the 256 Kakao conversations. Each judge rated 5,623 stickers. All results in this section are model judgments by Sol and Terra from the sticker images, pooled over the two judges unless stated otherwise. No person has rated the final comparison. Each pooled row of Table~\ref{tab:final} combines three outputs per conversation and two judges, so it rests on 1,536 ratings (768 outputs $\times$ 2 judges). The per-judge, per-embedder, and per-subset numbers are in \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/results/chat/final-results.json}{final-results.json}. Fig.~\ref{fig:final} shows the label shares.
 
 \begin{table*}[t]
-\caption{Final comparison results pending}
+\caption{Final comparison results: model judgments by two GPT judges, pooled}\label{tab:final}
 \centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.4\linewidth}cccc@{}}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Method & Good rate & Bad rate & Mean rating & End-to-end latency \\
+Method & Good rate [95\% interval] & Bad rate & Mean rating & Output failures & Median time \\
 \midrule
-Random & --- & --- & --- & --- \\
-Reply-only embedding & --- & --- & --- & --- \\
-Context-aware embedding & --- & --- & --- & --- \\
-Generated query + embedding & --- & --- & --- & --- \\
-Generated query + embedding + SLM selection & --- & --- & --- & --- \\
+\multicolumn{6}{@{}l}{\emph{Context-sensitive Kakao conversations, 256 conversations (128 strong, 128 weak)}} \\
+Random & 14.5\% [12.2, 16.7] & 40.4\% & $-$0.26 & 0 & --- \\
+Reply-only embedding & 34.2\% [30.3, 37.9] & 37.1\% & $-$0.03 & 0 & 0.86 s \\
+Context-aware embedding & 26.8\% [23.6, 30.0] & 43.7\% & $-$0.17 & 0 & 0.85 s \\
+Generated query + embedding & 53.1\% [49.3, 56.7] & 13.5\% & +0.40 & 0 & 5.57 s \\
+Generated query + embedding + SLM selection & 55.8\% [52.2, 59.4] & 11.8\% & +0.44 & 0 & 7.86 s \\
+\emph{Additional:} Context-aware embedding + SLM selection & 38.7\% [35.0, 42.4] & 32.4\% & +0.06 & 0 & 2.71 s \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-The dashes indicate unmeasured results. The completed comparison will determine whether contextual input, generated queries, or selection improves final recommendations on the context-sensitive sample once it has been reviewed and fixed.
+Output failures count the requests, out of 768 per method, for which a method returned no sticker; there were none. Median time is per recommendation over each method's 768 requests, measured at the server through the hosted API; Random calls no model. Two ratings for reply-only embedding and two for generated query + embedding + SLM selection were assessment failures and are left out of those rates.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{fig9-final-ratings.png}
+\caption{Good, Neutral, and Bad shares for each method on the 256 Kakao conversations. Each bar shows the share of pooled model-judge labels (two GPT judges, not human ratings) for one method over the 256 conversations, with its Good rate, 95\% interval, and mean rating on the right.}\label{fig:final}
+\end{figure*}
+
+\subsubsection{What the comparison shows}
+
+Random choice sets the reference: 14.5\% of its stickers were rated Good and 40.4\% Bad. Every embedding method was rated Good more often than a random sticker, and no embedding method's Good-rate interval overlaps Random's. Retrieval over the annotation records finds stickers the judges accept more often than chance does. The Bad rate is a different matter: reply-only embedding (37.1\%) and context-aware embedding (43.7\%) are not distinguishable from Random there.
+
+Reply-only embedding, which matches the reply text alone, was rated Good for 34.2\% of its outputs.
+
+Adding the conversation to the query did not help. Context-aware embedding was rated Good for 26.8\% of its outputs, below reply-only embedding's 34.2\%. The pooled intervals ([23.6, 30.0] and [30.3, 37.9]) only just fail to overlap, and for one judge they do overlap (see the two judges below), so this difference is weaker than the others reported here. The lower rate appears with all three embedders, though within each embedder the two intervals overlap: BGE-M3 fell from 38.1\% to 29.7\%, multilingual E5-large from 23.1\% to 17.8\%, and Qwen3-Embedding-4B from 41.6\% to 33.0\%. We did not test why the added message lowered the rate.
+
+The generated query changed the picture. When the SLM wrote a sticker record to search with, 53.1\% of the outputs were rated Good and 13.5\% Bad, and with SLM selection 55.8\% and 11.8\%. Both methods' Good-rate intervals lie above those of reply-only and context-aware embedding, and their Bad-rate intervals below, with no overlap. The Good-rate intervals also separate in the same way for every embedder and for each judge alone. The mean rating rose from $-$0.03 for reply-only embedding to +0.40 and +0.44. The two generated-query methods are not distinguished from each other: their Good-rate intervals ([49.3, 56.7] and [52.2, 59.4]) and Bad-rate intervals ([11.1, 16.2] and [9.7, 14.0]) overlap. The generated query differs from the conversation text both in who interprets the conversation and in the form of the query, and we did not test which part of it is responsible.
+
+The additional condition, which lets the SLM choose among the ten stickers nearest to the conversation, was rated Good for 38.7\% and Bad for 32.4\% of its outputs. Its Good rate is above that of context-aware embedding, whose ten candidates it shares, and its Bad rate below, with intervals that do not overlap. It is not distinguishable from reply-only embedding, and it stays below both generated-query methods in Good rate and above them in Bad rate, again without overlap.
+
+\subsubsection{By embedder}
+
+In Good rate (Fig.~\ref{fig:embedder}), the embedders differ only with the two methods that embed the raw text. BGE-M3 and Qwen3-Embedding-4B are indistinguishable for every method. Multilingual E5-large was rated Good less often with reply-only and context-aware embedding: 23.1\% and 17.8\%, against 38.1\% and 29.7\% with BGE-M3 and 41.6\% and 33.0\% with Qwen3-Embedding-4B, and these intervals do not overlap. With the three methods that involve the SLM, the three embedders' Good rates are indistinguishable: 51.4\% to 54.5\% Good for generated query + embedding, 54.1\% to 57.8\% with selection, and 33.2\% to 42.6\% for the additional condition. We did not test why multilingual E5-large differs on raw text.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{fig10-by-embedder.png}
+\caption{Good rate per method and embedder against the random reference. Each dot is the pooled Good rate of one method with one embedder, rated by two model judges over 256 conversations, and the dashed line marks Random.}\label{fig:embedder}
+\end{figure*}
+
+\subsubsection{Context: screening labels}
+
+Split by screening label, each subset has 128 conversations (Fig.~\ref{fig:context}). For every method the Good-rate intervals of the strong and weak cases overlap, as do the Bad-rate intervals. The largest Good-rate gap is for generated query + embedding, at 49.7\% on strong and 56.4\% on weak cases. We do not interpret the subset differences.
+
+Within each subset, context-aware and reply-only embedding are not distinguished: 27.2\% against 35.0\% Good on strong cases and 26.4\% against 33.4\% on weak, with overlapping intervals. Adding the message to the query left the top sticker unchanged in 53, 56, and 60 of the 256 conversations with BGE-M3, multilingual E5-large, and Qwen3-Embedding-4B. The generated record led elsewhere: its nearest sticker was the same as the conversation's nearest in only 10, 2, and 9 conversations. A different sticker is not by itself a better one; the ratings above are what compare them.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{fig11-context.png}
+\caption{Good rate by screening label for each method. Each pair of bars shows one method's pooled Good rate on the 128 strong and the 128 weak conversations, rated by two model judges.}\label{fig:context}
+\end{figure*}
+
+\subsubsection{What selection did}
+
+Selection changed the sticker in most conversations (Fig.~\ref{fig:selection}): the SLM kept the nearest candidate of the generated-query list in 38, 42, and 59 of the 256 conversations with BGE-M3, multilingual E5-large, and Qwen3-Embedding-4B, and changed it in the other 218, 214, and 197. We compared the two stickers by the mean of the two judges' labels (Good +1, Neutral 0, Bad $-$1). The selected sticker was rated higher than the nearest candidate in 73, 77, and 73 conversations, the same in 83, 74, and 57, and lower in 62, 63, and 67. Selection helped somewhat more often than it hurt with every embedder, and the same holds for each judge alone, but the margin is small, which agrees with the overlapping intervals of the two generated-query methods.
+
+All ten BGE-M3 candidates of the generated-query list were rated, which shows whether a suitable sticker was available. Both judges rated at least one of the ten Good in 242 of the 256 conversations, and on average four of the ten were rated Good by both. The nearest candidate was rated Good by both judges in 111 conversations, and the SLM-selected candidate in 125. In the other 117 of the 242 conversations with a Good candidate, the SLM selected a sticker that the two judges did not both rate Good. Each judge alone shows the same pattern: a Good sticker among the ten in 244 conversations for Terra and 255 for Sol, the selected candidate Good in 133 and 163, and the nearest in 123 and 156. A suitable candidate was nearly always available and often not chosen.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{fig12-selection.png}
+\caption{What SLM selection changed, and whether a Good sticker was among the ten candidates. The left panel compares the selected sticker with the nearest candidate of the generated-query list for each embedder over the 256 conversations, using the mean of the two model judges' labels, and the right panel shows, for BGE-M3, how often both model judges rated a Good sticker among the ten, the nearest candidate, or the selected one.}\label{fig:selection}
+\end{figure*}
+
+\subsubsection{Output failures and time}
+
+There were no output failures. All 3,072 requests to the recommendation server returned an answer, none had to be sent again, and every method returned a sticker for every conversation.
+
+Times were measured at the recommendation server, with eight requests in flight per embedder and every embedding and SLM call made through OpenRouter. Reply-only and context-aware embedding took a median of 0.86 s and 0.85 s per recommendation (Fig.~\ref{fig:latency}), the additional condition 2.71 s, generated query + embedding 5.57 s, and the version with selection 7.86 s. The 95th percentiles were 5.80 s, 5.69 s, 12.90 s, 21.95 s, and 27.26 s. These are hosted-API latencies under that load, including network round trips and any retries, so they cannot be compared with the local prototype's times and do not show how fast the methods would run on local hardware.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth]{fig13-method-latency.png}
+\caption{Median and 95th-percentile time per method. Bars show the median and ticks the 95th percentile of server-side time per recommendation, over 768 requests per method (256 conversations $\times$ 3 embedders), with every model called through the hosted API and eight requests in flight per embedder.}\label{fig:latency}
+\end{figure*}
+
+\subsubsection{The two judges}
+
+The judges gave the same label to 75.2\% of the 5,620 stickers that both assessed (Cohen's kappa 0.62). Direct conflicts were rare: one judge said Good and the other Bad for 92 stickers. Most disagreements involved Neutral, and most of those went one way: Terra said Neutral where Sol said Good for 629 stickers, against 171 the other way round. As a result, Sol's Good rates are higher for every method, for example 57.6\% against 48.6\% for generated query + embedding and 37.0\% against 31.4\% for reply-only embedding.
+
+We therefore rest conclusions on comparisons that hold for both judges. Each judge alone gives the same picture as the pooled view on the main points. Both rate every embedding method Good more often than Random, with intervals that do not overlap. Both put the two generated-query methods above reply-only and context-aware embedding in Good rate and below them in Bad rate, again without overlap: Terra 48.6\% and 51.1\% Good against 31.4\% and 24.5\%, Sol 57.6\% and 60.5\% against 37.0\% and 29.2\%. For neither judge are the two generated-query methods distinguishable from each other. The one comparison that depends on the judge is context-aware against reply-only embedding: Sol's intervals do not overlap ([25.7, 32.7] against [33.0, 40.9]), while Terra's do ([21.2, 28.0] against [27.3, 35.2]).
 
 \subsection{Limitations}\label{limitations}
 
@@ -539,7 +706,15 @@ One person rated the results for 20 chats. We used those ratings to spot common 
 
 The context-sensitive pool is also model-screened. A strong label does not prove that a human reader would agree that the intended reaction changed.
 
-Finally, generated queries and model-based judges may share difficulties with the original annotation model. Human review remains necessary when evaluating community-specific or nonliteral meanings.
+The final comparison has further limits. All of its ratings are model judgments from two GPT-family models served by one provider. They saw three frames of each animation, and they may share blind spots with each other, with the annotation model, and with the SLM, such as community-specific or ironic uses of a sticker. The two judges' absolute rates also differ, since Sol gives Good more often than Terra, so conclusions should rest on comparisons that hold for both. No person has rated the final comparison. The rating page and scorer for people are ready (Section III.E), but until people use them, the results show what two model judges accept, not what users would choose.
+
+The 256 conversations were not sampled at random. A language model screened and then chose them, keeping clearly connected pairs whose reply carries a reaction a sticker could express, and no person reviewed them. They show how the methods behave on clear, context-dependent exchanges; they are not a held-out benchmark and do not represent Kakao chat in general. Each has only two turns, so the context is a single message, and longer conversations remain untested. The Kakao text cannot be redistributed, so this report shows no final-comparison conversation, and readers cannot inspect the cases behind the numbers.
+
+Two of the hosted models differ from the ones planned. The SLM is Qwen3.5-9B, not the Qwen3.5-4B of the specification and the local prototype, and the third embedder is Qwen3-Embedding-4B, not the Qwen3-Embedding-0.6B selected in Section IV.C. The hosted multilingual E5-large truncates each record at 512 tokens while the other two hosted embedders read the whole record, so the embedders did not see the same amount of text. The final comparison searched the record index, while the development evaluation searched the example index, rated five stickers per query, and had one human rater. The final numbers therefore cannot be compared directly with the development leaderboard. We also used one prompt per step and one run at temperature zero, and we did not measure how much the outputs vary between runs.
+
+The timings are hosted-API latencies with eight requests in flight per embedder. They include network round trips and any retries, and they do not show how fast the methods would run locally or for a single user.
+
+Finally, every method searches annotation records that a model wrote, and the generated queries and the model judges may share that model's difficulties. Human review remains necessary when evaluating community-specific or nonliteral meanings.
 
 \section{Related Work}\label{related-work}
 
@@ -551,53 +726,83 @@ STICKERCONV uses collaborative agents to construct multimodal empathetic dialogu
 
 PerSRV combines offline sticker semantic understanding with online retrieval and personalized ranking. It also identifies difficulties general-purpose vision-language models face when interpreting sticker semantics. This is closely related to the annotation problems observed in our project, although our current study focuses on conversational suitability and does not evaluate personalization \cite{persrv}.
 
+The final comparison draws on two ideas from retrieval research. HyDE has a language model write a hypothetical document that is embedded in place of the query \cite{hyde}, and Query2doc expands the query with a generated pseudo-document \cite{query2doc}. Our generated query follows this idea, with the SLM writing a structured sticker record in the same format as the catalog annotations, so that the query and the documents share one schema. RankGPT lets a large language model reorder retrieved candidates \cite{rankgpt}; our selection step asks a small language model to choose one sticker from ten candidates and to state a reason.
+
 \smallskip\noindent\textbf{Project tools.}\par\nopagebreak[4]
 
-The crawler uses Python and Pillow, and the raw snapshot is hosted on Cloudflare R2. The pilots used sentence embeddings and FAISS. The main dense search scored normalized vectors directly, and the local recommendation prototype serves its SLM through llama.cpp. The \href{https://github.com/yeodakyum/dccon-experiments/tree/main/experiments}{experiment guide} links to the configurations and scripts.
+The crawler uses Python and Pillow, and the raw snapshot is hosted on Cloudflare R2. The pilots used sentence embeddings and FAISS. The main dense search scored normalized vectors directly. For the final comparison, the SLM, the embedders, and the two model judges were called through the \href{https://openrouter.ai}{OpenRouter} API. The local prototype behind the demo page runs the SLM on the llama.cpp \cite{llamacpp} server and computes the embeddings with PyTorch. \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/scripts/chat_server.py}{chat\_server.py} serves the demo page and its API, \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/chat/run_cases.py}{run\_cases.py} sends the conversations and saves every answer, and \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/chat/evaluate.py}{evaluate.py} draws the rating sheets, sends them to the model judges, writes the rating page for people, and scores the ratings. \href{https://github.com/yeodakyum/dccon-experiments/blob/main/docs/blog/make_figures.py}{make\_figures.py} draws the figures as HTML and renders them with headless Chrome and Pillow. The scores are in \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/results/chat/final-results.json}{final-results.json}. The server's answers for the final comparison repeat the Kakao text and are not published; \href{https://github.com/yeodakyum/dccon-experiments/tree/main/experiments/results/chat}{experiments/results/chat} holds the answers for the prompt-development conversations and for the earlier, unreported pass. The \href{https://github.com/yeodakyum/dccon-experiments/tree/main/experiments}{experiment guide} links to the configurations and scripts.
 
 \section{Conclusion: Discussion}\label{conclusion-discussion}
 
 We started with a raw sticker collection and ran five pilots to figure out how to make it searchable. Those pilots shaped the annotation format, from how we sampled GIF frames to how we wrote examples from the sender's point of view. A local vision language model annotated 6,504 stickers and generated 65,040 example messages for the catalog.
 
-The completed embedding comparison showed that suitable candidates could be retrieved, but many recommendations remained inappropriate. These results motivated a context-sensitive conversation pool and a five-condition experiment that separates direct retrieval, contextual input, generated queries, and SLM selection. Its results will determine whether those additional stages improve the final recommendation.
+The completed embedding comparison showed that suitable candidates could be retrieved, but many recommendations remained inappropriate. These results motivated a context-sensitive conversation pool and a five-condition experiment that separates direct retrieval, contextual input, generated queries, and SLM selection. We ran it on 256 Kakao conversations that a language model chose from that pool, with a hosted Qwen3.5-9B as the SLM, and two GPT models judged the returned stickers from their images. In their judgment every search method was rated Good more often than random choice, and adding the raw conversation to the query did not help: context-aware embedding was rated Good for 27\% of its outputs against 34\% for reply-only embedding, a gap whose intervals separate in the pooled view and for one judge but not for the other. Letting the SLM write a sticker record to search with raised the Good rate from 34\% to 53\% and lowered the Bad rate from 37\% to 14\%, and letting it then choose among the ten nearest stickers gave 56\% and 12\%, which cannot be told apart from the generated query alone. A sticker that both judges rated Good was among BGE-M3's ten candidates in 242 of the 256 conversations, but the SLM selected one in only 125. These are model judgments on a curated set, not human ratings, and they come from a 9B SLM in place of the specified 4B model and from a third embedder that the development work did not select.
 
 Community-specific meme knowledge is one possible explanation for the difficulty. A sticker's conventional use may depend on references, irony, or shared practices that are not visible in the image. Changing conventions may also make general model knowledge insufficient. However, this project does not measure training-data coverage, knowledge recency, or differences between Korean and Western meme understanding. Those remain hypotheses.
 
 The observed failures also have more immediate explanations: incorrect OCR, visual hallucination, unsupported emotion labels, sender-direction errors, and repetitive examples. Improving these representations may be as important as adding a more capable model after retrieval.
 
-Future work should review image observations and usage interpretations separately, incorporate verified community usage examples, improve animation inputs, and evaluate with multiple human reviewers. A reviewed context-sensitive set should be kept separate from development examples, while ordinary conversations should remain available to show how the system behaves outside deliberately ambiguous cases.
+The first next steps are to have people rate the final comparison on the rating page that is already prepared, to compare their labels with the two model judges, and to review the 256 conversations. The comparison should also be repeated with the models of the original specification, Qwen3.5-4B and Qwen3-Embedding-0.6B, and on conversations longer than two turns. Future work should then review image observations and usage interpretations separately, incorporate verified community usage examples, improve animation inputs, improve how the SLM chooses among retrieved candidates, and evaluate with multiple human reviewers. A reviewed context-sensitive set should be kept separate from development examples, while ordinary conversations should remain available to show how the system behaves outside deliberately ambiguous cases.
 
 The central lesson is that building a searchable catalog does not by itself establish a reliable recommender. The representation must preserve the reaction a person intends to convey, and the evaluation must check whether the recommended sticker expresses that reaction in context.
 
 \phantomsection\label{references}
-\begin{thebibliography}{7}
+\begin{thebibliography}{14}
 \bibitem{sc117}
-SC117, “Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF.”
+SC117, ``Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF.''
 \href{https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF}{Model card}.
 
 \bibitem{kakao}
-Ludobico, “KakaoChatData.”
+Ludobico, ``KakaoChatData.''
 \href{https://github.com/Ludobico/KakaoChatData}{Source repository}.
 
+\bibitem{bgem3}
+J.~Chen et al., ``M3-Embedding: Multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation,'' in \emph{Findings of ACL}, 2024.
+\href{https://arxiv.org/abs/2402.03216}{Paper}.
+
+\bibitem{me5}
+L.~Wang et al., ``Multilingual E5 text embeddings: A technical report,'' arXiv:2402.05672, 2024.
+\href{https://arxiv.org/abs/2402.05672}{Paper}.
+
+\bibitem{qwen3emb}
+Y.~Zhang et al., ``Qwen3 Embedding: Advancing text embedding and reranking through foundation models,'' arXiv:2506.05176, 2025.
+\href{https://arxiv.org/abs/2506.05176}{Paper}.
+
+\bibitem{llamacpp}
+ggml-org, ``llama.cpp.''
+\href{https://github.com/ggml-org/llama.cpp}{Source repository}.
+
 \bibitem{dcinside}
-DCInside, “2026 advertising product guide,” p.~6, 2026.
+DCInside, ``2026 advertising product guide,'' p.~6, 2026.
 \href{https://nstatic.dcinside.com/ad/2026/pptfile/2026_dcinside_ad.pdf#page=6}{Audience report}.
 
 \bibitem{srs}
-S.~Gao, X.~Chen, C.~Liu, L.~Liu, D.~Zhao, and R.~Yan, “Learning to respond with stickers: A framework of unifying multi-modality in multi-turn dialog,” in \emph{Proc. Web Conf.}, 2020.
+S.~Gao, X.~Chen, C.~Liu, L.~Liu, D.~Zhao, and R.~Yan, ``Learning to respond with stickers: A framework of unifying multi-modality in multi-turn dialog,'' in \emph{Proc. Web Conf.}, 2020.
 \href{https://arxiv.org/abs/2003.04679}{Paper}.
 
 \bibitem{pepe}
-X.~Wang and D.~Jurgens, “An animated picture says at least a thousand words: Selecting GIF-based replies in multimodal dialog,” in \emph{Findings of EMNLP}, 2021.
+X.~Wang and D.~Jurgens, ``An animated picture says at least a thousand words: Selecting GIF-based replies in multimodal dialog,'' in \emph{Findings of EMNLP}, 2021.
 \href{https://aclanthology.org/2021.findings-emnlp.276/}{Paper}.
 
 \bibitem{stickerconv}
-Y.~Zhang et al., “STICKERCONV: Generating multimodal empathetic responses from scratch,” in \emph{Proc. ACL}, 2024.
+Y.~Zhang et al., ``STICKERCONV: Generating multimodal empathetic responses from scratch,'' in \emph{Proc. ACL}, 2024.
 \href{https://aclanthology.org/2024.acl-long.417/}{Paper}.
 
 \bibitem{persrv}
-H.~E.~M.~Chee, J.~Wang, Z.~Guo, W.~Ma, and M.~Zhang, “PerSRV: Personalized sticker retrieval with vision-language model,” in \emph{Proc. Web Conf.}, 2025.
+H.~E.~M.~Chee, J.~Wang, Z.~Guo, W.~Ma, and M.~Zhang, ``PerSRV: Personalized sticker retrieval with vision-language model,'' in \emph{Proc. Web Conf.}, 2025.
 \href{https://arxiv.org/abs/2410.21801}{Paper}.
+
+\bibitem{hyde}
+L.~Gao et al., ``Precise zero-shot dense retrieval without relevance labels,'' in \emph{Proc. ACL}, 2023.
+\href{https://arxiv.org/abs/2212.10496}{Paper}.
+
+\bibitem{query2doc}
+L.~Wang et al., ``Query2doc: Query expansion with large language models,'' in \emph{Proc. EMNLP}, 2023.
+\href{https://arxiv.org/abs/2303.07678}{Paper}.
+
+\bibitem{rankgpt}
+W.~Sun et al., ``Is ChatGPT good at search? Investigating large language models as re-ranking agents,'' in \emph{Proc. EMNLP}, 2023.
+\href{https://arxiv.org/abs/2304.09542}{Paper}.
 \end{thebibliography}
 
 \appendices

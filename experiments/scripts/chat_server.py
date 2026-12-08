@@ -164,18 +164,22 @@ class Recommender:
                 return {"provider": {"data_collection": "deny", **({"only": [name]} if name else {}), **more}}
             self.key, self.slm_url = os.environ["OPENROUTER_API_KEY"], args.hosted.rstrip("/")
             self.hosted = {"reasoning": {"enabled": False}, **routing(args.provider, require_parameters=True)}
-            self.encode = hosted_encoder(config, self.slm_url, args.embed_model, self.key, routing(args.embed_provider))
-        else:
+        local = not args.hosted or args.local_embedder
+        if local:
+            if args.hosted:  # like the hosted embedders, read the whole record rather than the first 512 tokens
+                config = {**config, "max_tokens": 8192}
             self.encode, _ = embed.load_single_vector(config, self.common, args.device)
+        else:
+            self.encode = hosted_encoder(config, self.slm_url, args.embed_model, self.key, routing(args.embed_provider))
         # One local encode at a time (requests arrive on several threads); hosted calls can overlap.
-        self.lock = threading.Semaphore(64 if args.hosted else 1)
+        self.lock = threading.Semaphore(1 if local else 64)
 
         texts = [record_text(row) for row in self.rows]
         # ponytail: the name carries a hash of the texts, so a changed layout or snapshot is
         # embedded again; files from earlier layouts stay on disk until someone deletes them.
         digest = hashlib.sha1("\0".join(texts).encode()).hexdigest()[:8]
         path = (ROOT / "runs" / "embeddings" / args.snapshot.name / args.embedder
-                / f"record-{digest}{'-hosted' if args.hosted else ''}.npy")  # hosted vectors are kept apart from local ones
+                / f"record-{digest}{'' if local else '-hosted'}.npy")  # hosted vectors are kept apart from local ones
         if not path.exists():
             print(f"embedding {len(texts)} sticker records (first start only) ...")
             started, chunks = time.perf_counter(), []
@@ -330,6 +334,8 @@ def main():
     parser.add_argument("--embed-model", default="", help="with --hosted: the embedder's name at that API")
     parser.add_argument("--provider", default="", help="with --hosted: the one OpenRouter provider to use for the SLM")
     parser.add_argument("--embed-provider", default="", help="with --hosted: the one OpenRouter provider to use for the embedder")
+    parser.add_argument("--local-embedder", action="store_true", help="with --hosted: run the embedder here "
+                        "(--device) and call only the SLM, for an embedder OpenRouter does not serve")
     parser.add_argument("--host", default="127.0.0.1", help="0.0.0.0 inside a container")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--check", action="store_true", help="run both modes on one conversation and exit")
