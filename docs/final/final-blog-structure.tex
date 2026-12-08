@@ -279,7 +279,7 @@ We first used a small random sample for model selection. We later screened the s
 
 \section{Methodology}\label{methodology}
 
-\subsection{Embedding Models and Representations}\label{embedding-models-and-representations}
+\subsection{Embedding Models}\label{embedding-models}
 
 We compared nine embedding models:
 
@@ -306,26 +306,9 @@ We compared nine embedding models:
 
 The models were used without task-specific fine-tuning. Eight followed a single-vector retrieval route, while KURE-v2 used token-level late interaction.
 
-We prepared two document representations. The example representation indexed each distinct synthetic message separately and assigned a sticker the score of its best-matching example. The reaction representation created one document per sticker from sender intent, suitable contexts, tone, and emotion labels.
+Every model searched the example representation, which indexed each distinct synthetic message separately and assigned a sticker the score of its best-matching example. The query was the preceding message followed by the reply.
 
 Model-specific prefixes and pooling were preserved. The pipeline used a 512-token limit and stored float16 vectors. Dense retrieval used normalized vectors and inner-product scoring.
-
-The initial search conditions were:
-
-\begin{table}[t]
-\caption{Development retrieval conditions}
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{.38\linewidth}>{\raggedright\arraybackslash}X@{}}
-\toprule
-Condition & Query & Document \\
-\midrule
-A & Reply only & Examples \\
-B & Preceding message and reply & Examples \\
-C & Preceding message and reply & Reaction document \\
-\bottomrule
-\end{tabularx}
-\end{table}
 
 We also included BM25 using reply text against the examples grouped under each sticker.
 
@@ -333,7 +316,7 @@ We also included BM25 using reply text against the examples grouped under each s
 
 The initial sample contained 20 conversation pairs selected with seed 1113. Eligible replies contained between two and 40 characters and did not include the slash delimiter used in some source rows.
 
-Each system returned five stickers from the full annotated catalog. The completed main evaluation covered condition B for all nine embedding models and the reply-only BM25 baseline.
+All nine embedding models and the reply-only BM25 baseline each returned five stickers from the full annotated catalog.
 
 A local blind evaluator displayed the conversation and original sticker images. Model identities, similarity scores, generated descriptions, and synthetic examples were hidden during rating. GIFs could be played before judgment.
 
@@ -522,8 +505,6 @@ The most useful observation is the difference between candidate availability and
 A system can therefore find something usable while still presenting a poor recommendation list. This motivated examining both query interpretation and final candidate selection.
 
 The smaller Qwen embedder also outperformed the larger Qwen embedder in this sample. Model size alone did not determine suitability. The close scores among the leading systems should be interpreted cautiously given the sample size and single evaluator.
-
-Ratings for the other retrieval conditions remain incomplete, so the development results do not yet establish whether adding context or changing document representation improves quality.
 
 \subsection{Final Experiment}\label{final-experiment}
 

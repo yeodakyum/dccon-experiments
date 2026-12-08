@@ -348,9 +348,7 @@ def embedding_agreement(d):
         for row in rows:
             if row["round"] == 1:
                 demo[name, row["mode"]][row["case"]] = [candidate["id"] for candidate in row["candidates"]]
-    groups = [(t("Reply → examples", "답장 → 예시"), t("stage 1, top 5", "1단계, 상위 5"), saved, "A"),
-              (t("Dialogue → examples", "대화 → 예시"), t("stage 1, top 5", "1단계, 상위 5"), saved, "B"),
-              (t("Dialogue → reaction", "대화 → 반응"), t("stage 1, top 5", "1단계, 상위 5"), saved, "C"),
+    groups = [(t("Dialogue → examples", "대화 → 예시"), t("stage 1, top 5", "1단계, 상위 5"), saved, "B"),
               (t("Generated record → record", "생성 레코드 → 레코드"), t("workflow 1, top 5", "워크플로 1, 상위 5"), demo, "features"),
               (t("Dialogue → record", "대화 → 레코드"), t("workflow 2, top 10", "워크플로 2, 상위 10"), demo, "pick")]
     values = [[overlap(source[a, key], source[b, key]) for a, b in PAIRS] for _, _, source, key in groups if (PAIRS[0][0], key) in source and (PAIRS[0][1], key) in source and (PAIRS[1][1], key) in source]

@@ -1,0 +1,121 @@
+{
+  "inspected_on": "2026-12-07",
+  "source_filename": "labels.jsonl",
+  "source_sha256": "e98e9654aaf47b7ca043aed4e9783da1fdbb8d36030f85d24b8731fe78334795",
+  "source_bytes": 44561481,
+  "parsed_rows": 62923,
+  "unique_source_ids": 60744,
+  "configurations": [
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "effort": null,
+      "prompt": "c13251f6",
+      "rows": 60,
+      "unique_ids": 60,
+      "labels": {
+        "weak": 11,
+        "same": 36,
+        "none": 11,
+        "strong": 2
+      }
+    },
+    {
+      "model": "~z-ai/glm-flash-latest",
+      "effort": "low",
+      "prompt": "75516be1",
+      "rows": 2000,
+      "unique_ids": 2000,
+      "labels": {
+        "same": 1334,
+        "none": 599,
+        "weak": 54,
+        "strong": 13
+      }
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "effort": null,
+      "prompt": "75516be1",
+      "rows": 60,
+      "unique_ids": 60,
+      "labels": {
+        "same": 32,
+        "none": 15,
+        "weak": 11,
+        "strong": 2
+      }
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "effort": "none",
+      "prompt": "75516be1",
+      "rows": 59,
+      "unique_ids": 59,
+      "labels": {
+        "same": 40,
+        "weak": 9,
+        "none": 8,
+        "strong": 2
+      }
+    },
+    {
+      "model": "anthropic/claude-haiku-5.5",
+      "effort": "none",
+      "prompt": "503b9fef",
+      "rows": 60744,
+      "unique_ids": 60744,
+      "labels": {
+        "same": 38840,
+        "weak": 6885,
+        "none": 14266,
+        "strong": 753
+      }
+    }
+  ],
+  "final_screening": {
+    "model": "anthropic/claude-haiku-5.5",
+    "effort": "none",
+    "prompt": "503b9fef",
+    "rows": 60744,
+    "unique_ids": 60744,
+    "labels": {
+      "same": 38840,
+      "weak": 6885,
+      "none": 14266,
+      "strong": 753
+    },
+    "retained_labels": [
+      "strong",
+      "weak"
+    ],
+    "retained": 7638,
+    "retention_fraction": 0.12574081390754643,
+    "distinct_retained_reply_strings_nfc_trimmed": 7590,
+    "reply_strings_recurring_in_retained_rows": 16,
+    "retained_rows_with_recurring_reply_string": 64,
+    "exact_message_reply_duplicate_pairs": 0,
+    "retained_overlap_with_original_20_query_ids": [
+      "kakao-17889",
+      "kakao-61293"
+    ],
+    "retained_overlap_with_calibration_ids": [
+      "kakao-24876",
+      "kakao-55906"
+    ]
+  },
+  "validation": {
+    "all_final_rows_meet_reply_length_and_slash_filter": true,
+    "all_retained_rows_have_interpretations_and_reason": true,
+    "all_retained_labels_follow_stored_majority_rule": true,
+    "ids_with_conflicting_source_text_across_cache_versions": 0,
+    "original_20_query_text_matches": 20,
+    "human_review_acceptance_field_present": false
+  },
+  "interpretation": [
+    "The supplied file is a multi-run screening cache; the pruned pool is the strong/weak subset of the final configuration.",
+    "Comparing reply-only and with-context readings targets contextual interpretation; this does not by itself supply matched counterfactual contexts for the same reply.",
+    "Stored labels and rationales are model judgments. No human acceptance artifact is present in this file.",
+    "A small qualitative inspection found questionable retained cases; no dataset-wide validity rate was measured.",
+    "No conversation text is copied into this summary; the original file was read without modification."
+  ]
+}
