@@ -4,7 +4,7 @@
 # experiments/results/logs/<check>.log, ending with "Elapsed seconds: N".
 #
 #   bash experiments/scripts/env_check.sh environment
-#   bash experiments/scripts/env_check.sh smoke-main | smoke-vllm | smoke-pylate
+#   bash experiments/scripts/env_check.sh smoke-main | smoke-pylate
 set -uo pipefail
 
 HOST="${DCCON_HOST:-snu-gpu}"
@@ -43,9 +43,8 @@ run() {
   case "$check" in
     environment)  environment ;;
     smoke-main)   smoke main 1 ;;
-    smoke-vllm)   smoke vllm 1 ;;
     smoke-pylate) smoke pylate 1 ;;
-    *) echo "usage: $0 environment|smoke-main|smoke-vllm|smoke-pylate" >&2; return 2 ;;
+    *) echo "usage: $0 environment|smoke-main|smoke-pylate" >&2; return 2 ;;
   esac
 }
 

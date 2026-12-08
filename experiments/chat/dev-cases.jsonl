@@ -1,0 +1,9 @@
+{"id": "breakup", "turns": [{"who": "상대", "text": "걔가 또 바람폈더라"}, {"who": "상대", "text": "그래서 어제 헤어졌어"}, {"who": "나", "text": "잘됐네"}], "turns_en": ["They cheated on me again", "So we broke up yesterday", "Good for you"]}
+{"id": "failed-exam", "turns": [{"who": "상대", "text": "나 이번에도 떨어졌어.."}, {"who": "나", "text": "괜찮아 다음에 붙으면 되지"}], "turns_en": ["I failed again..", "It's okay, you'll pass next time"]}
+{"id": "company-dinner", "turns": [{"who": "상대", "text": "오늘 회식 3차까지 간대"}, {"who": "나", "text": "살려줘"}], "turns_en": ["Tonight's company dinner goes to a third round", "Save me"]}
+{"id": "drunk-call", "turns": [{"who": "상대", "text": "너 어제 술 먹고 나한테 전화해서 노래 불렀어"}, {"who": "나", "text": "내가?"}], "turns_en": ["You called me drunk last night and sang", "I did?"]}
+{"id": "lottery", "turns": [{"who": "상대", "text": "야 나 로또 3등 됐다"}, {"who": "나", "text": "밥 사라"}], "turns_en": ["Hey, I won third prize in the lottery", "Buy me a meal"]}
+{"id": "cancelled-again", "turns": [{"who": "상대", "text": "미안 오늘 약속 못 갈 것 같아"}, {"who": "나", "text": "벌써 세 번째네"}, {"who": "상대", "text": "진짜 미안.."}, {"who": "나", "text": "그래 알았어"}], "turns_en": ["Sorry, I can't make it today", "That's the third time already", "Really sorry..", "Okay, fine"]}
+{"id": "good-night", "turns": [{"who": "상대", "text": "이제 자야겠다"}, {"who": "나", "text": "잘 자"}], "turns_en": ["I should go to sleep now", "Sleep well"]}
+{"id": "praise-after-boasting", "turns": [{"who": "상대", "text": "나 또 1등함"}, {"who": "상대", "text": "이번에도 공부 하나도 안 했는데"}, {"who": "나", "text": "와 대단하다"}], "turns_en": ["I came first again", "And I didn't study at all this time either", "Wow, impressive"]}
+{"id": "praise-after-good-news", "turns": [{"who": "상대", "text": "나 드디어 취업했어!!"}, {"who": "나", "text": "와 대단하다"}], "turns_en": ["I finally got a job!!", "Wow, impressive"]}

@@ -1,4 +1,5 @@
-# Stage 2 SLMs for reaction extraction. All run in the vllm venv.
+# Stage 2 SLMs for reaction extraction. hub_id is the original model; llama.cpp serves a GGUF
+# build of it (chat/serve.sh, MODEL=<repo>:<quant>). Only qwen3.5-4b has been served this way.
 #   chat_template_kwargs: passed to the chat template to keep thinking off.
 #   Checked against the Hub on 2026-11-24.
 

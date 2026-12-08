@@ -1,7 +1,6 @@
-"""Chat page for trying the two ways a small language model (SLM) can help pick a sticker.
+"""Chat page and API for trying the ways a small language model (SLM) can help pick a sticker.
 
-    llama-server -hf ggml-org/Qwen3.5-4B-GGUF:Q4_K_M --no-mmproj --reasoning off --port 8081 -c 8192 -np 2 --alias qwen3.5-4b
-    python experiments/scripts/chat_server.py            # then open http://127.0.0.1:8000
+    bash experiments/chat/serve.sh up                     # GPU server: the SLM and this server in Docker
     python experiments/scripts/chat_server.py --check    # run both modes on one conversation and exit
 
 Every sticker's annotation record (datasets/<snapshot>/annotations.jsonl) is embedded as one
@@ -12,17 +11,23 @@ text (record_text). Both modes search that one index:
               stickers and the nearest sticker is returned
     pick      the conversation itself is embedded, and the SLM picks one of the 10 nearest stickers
 
-The first start embeds all records (about 30 minutes for 6,504 on an M4) and saves the vectors
-under runs/embeddings/<snapshot>/<embedder>/. Needs numpy, torch, sentence-transformers, and
-pyyaml, the sticker images (data/week/images/), and an OpenAI-compatible SLM server (--slm-url).
-The page is experiments/chat/index.html.
+The page shows those two. The comparison in experiments/chat/run_cases.py also uses:
 
-POST /api/recommend {"mode": "features" | "pick", "turns": [{"who": "상대" | "나", "text": ...}]}
+    text      the conversation itself is embedded and the nearest sticker is returned (no SLM)
+    generate  features, then the SLM picks one of the 10 stickers nearest to the record it wrote;
+              candidates[0] is what features alone would return
+
+The first start embeds all records and saves the vectors under
+runs/embeddings/<snapshot>/<embedder>/. Needs numpy, torch, sentence-transformers, and pyyaml,
+and an OpenAI-compatible SLM server that takes a JSON schema and has thinking turned off
+(--slm-url; serve.sh starts llama.cpp). The page is experiments/chat/index.html; it loads the
+sticker images from the snapshot's public URLs.
+
+POST /api/recommend {"mode": "features" | "pick" | "text" | "generate", "turns": [{"who": "상대" | "나", "text": ...}]}
 """
 import argparse
 import hashlib
 import json
-import mimetypes
 import threading
 import time
 import urllib.parse
@@ -38,8 +43,7 @@ import embed  # same directory: the model loader the other embedding scripts use
 ROOT = Path(__file__).resolve().parents[2]
 CONFIGS = ROOT / "experiments" / "configs"
 PAGE = ROOT / "experiments" / "chat" / "index.html"
-IMAGES = ROOT / "data" / "week" / "images"
-TOP = {"features": 5, "pick": 10}  # stickers returned; in pick mode, the SLM chooses among them
+TOP = {"features": 5, "pick": 10, "text": 10, "generate": 10}  # stickers returned; the SLM picks among 10
 SPEAKERS = ("상대", "나")
 
 RECORD_PROMPT = """카카오톡 1:1 대화를 받습니다. 마지막 메시지를 보낸 '나'가 그 메시지에 붙일 이모티콘을 찾고 있습니다.
@@ -157,7 +161,7 @@ class Recommender:
 
     def sticker(self, index, score):
         row = self.rows[index]
-        return {"id": row["id"], "image": "/" + row["image_path"], "package_title": row["package_title"],
+        return {"id": row["id"], "image": row["image_url"], "package_title": row["package_title"],
                 "intent": row["usage"]["sender_intent"], "tone": row["usage"]["tone"],
                 "emotions": row["kote_emotions"], "image_text": row["image_text"], "score": round(float(score), 4)}
 
@@ -180,47 +184,60 @@ class Recommender:
                     break
         return found, scores, round((time.perf_counter() - started) * 1000)
 
+    def write_record(self, dialogue):
+        """The SLM's record of a sticker that would fit the conversation, and the milliseconds it took."""
+        answer, ms = self.ask(RECORD_PROMPT, f"대화:\n{dialogue}", self.record_schema, 1024)
+        # The annotation's key order; kote_emotions repeats the emotion labels, as it does in every annotation.
+        return {"image_text": answer["image_text"], "visual": answer["visual"], "reactions": answer["reactions"],
+                "emotions": answer["emotions"], "kote_emotions": [e["label"] for e in answer["emotions"]],
+                "usage": answer["usage"], "examples": answer["examples"]}, ms
+
+    def choose(self, dialogue, found):
+        """The SLM's {reason, choice} among the found stickers, and the milliseconds it took."""
+        listing = "\n".join(
+            f"{number}. 뜻: {row['usage']['sender_intent']} / 상황: {'; '.join(row['usage']['suitable_contexts'])}"
+            f" / 톤: {', '.join(row['usage']['tone'])} / 감정: {', '.join(row['kote_emotions'])}"
+            + (f" / 글자: {' '.join(row['image_text'])}" if row["image_text"] else "")
+            for number, row in enumerate((self.rows[index] for index in found), 1))
+        schema = fields(reason=STRING, choice={"enum": list(range(1, len(found) + 1))})
+        return self.ask(PICK_PROMPT, f"대화:\n{dialogue}\n\n후보:\n{listing}", schema, 256)
+
     def recommend(self, mode, turns):
         started = time.perf_counter()
         turns = [(turn["who"], " ".join(turn["text"].split())) for turn in turns if turn["text"].strip()]
         if mode not in TOP or not turns or any(who not in SPEAKERS for who, _ in turns):
-            raise ValueError("mode는 features 또는 pick, turns는 who가 '상대' 또는 '나'인 메시지 목록이어야 합니다.")
+            raise ValueError(f"mode는 {', '.join(TOP)} 중 하나, turns는 who가 '상대' 또는 '나'인 메시지 목록이어야 합니다.")
         dialogue = "\n".join(f"{who}: {text}" for who, text in turns[-self.common["slm"]["context_turns"]:])
-        if mode == "features":
-            answer, slm_ms = self.ask(RECORD_PROMPT, f"대화:\n{dialogue}", self.record_schema, 1024)
-            # The annotation's key order; kote_emotions repeats the emotion labels, as it does in every annotation.
-            slm = {"image_text": answer["image_text"], "visual": answer["visual"], "reactions": answer["reactions"],
-                   "emotions": answer["emotions"], "kote_emotions": [e["label"] for e in answer["emotions"]],
-                   "usage": answer["usage"], "examples": answer["examples"]}
-            query = record_text(slm)
-            found, scores, search_ms = self.search(query, None, TOP[mode])
-            chosen = found[0]
+        slm, ms = None, {}
+        if mode in ("features", "generate"):
+            slm, ms["slm"] = self.write_record(dialogue)
+            query, task = record_text(slm), None
         else:
-            query = dialogue
-            found, scores, search_ms = self.search(query, self.common["retrieval_tasks"]["dialogue"], TOP[mode])
-            listing = "\n".join(
-                f"{number}. 뜻: {row['usage']['sender_intent']} / 상황: {'; '.join(row['usage']['suitable_contexts'])}"
-                f" / 톤: {', '.join(row['usage']['tone'])} / 감정: {', '.join(row['kote_emotions'])}"
-                + (f" / 글자: {' '.join(row['image_text'])}" if row["image_text"] else "")
-                for number, row in enumerate((self.rows[index] for index in found), 1))
-            schema = fields(reason=STRING, choice={"enum": list(range(1, len(found) + 1))})
-            slm, slm_ms = self.ask(PICK_PROMPT, f"대화:\n{dialogue}\n\n후보:\n{listing}", schema, 256)
-            chosen = found[slm["choice"] - 1]
+            query, task = dialogue, self.common["retrieval_tasks"]["dialogue"]
+        found, scores, ms["search"] = self.search(query, task, TOP[mode])
+        chosen = found[0]
+        if mode in ("pick", "generate"):
+            choice, pick_ms = self.choose(dialogue, found)
+            chosen = found[choice["choice"] - 1]
+            if mode == "pick":
+                slm, ms["slm"] = choice, pick_ms
+            else:
+                slm, ms["pick"] = {"record": slm, **choice}, pick_ms
         return {"mode": mode, "sticker": self.sticker(chosen, scores[chosen]),
                 "candidates": [self.sticker(index, scores[index]) for index in found], "query": query, "slm": slm,
-                "ms": {"slm": slm_ms, "search": search_ms, "total": round((time.perf_counter() - started) * 1000)}}
+                "ms": {**ms, "total": round((time.perf_counter() - started) * 1000)}}
 
 
 class Handler(BaseHTTPRequestHandler):
     recommender = None
 
-    def reply(self, status, body, kind="application/json; charset=utf-8", cache="no-store"):
+    def reply(self, status, body, kind="application/json; charset=utf-8"):
         if not isinstance(body, bytes):
             body = json.dumps(body, ensure_ascii=False).encode()
         self.send_response(status)
         self.send_header("Content-Type", kind)
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Cache-Control", cache)
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(body)
 
@@ -231,11 +248,6 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/info":
             r = self.recommender
             return self.reply(200, {"slm": r.slm_model, "embedder": r.embedder, "stickers": len(r.rows)})
-        if path.startswith("/images/"):
-            file = (IMAGES / path[len("/images/"):]).resolve()
-            if file.is_relative_to(IMAGES) and file.is_file():  # nothing outside the image folder
-                kind = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
-                return self.reply(200, file.read_bytes(), kind, "max-age=86400")
         self.reply(404, {"error": "없는 주소입니다."})
 
     def do_POST(self):
@@ -249,18 +261,15 @@ class Handler(BaseHTTPRequestHandler):
         except RuntimeError as error:  # the SLM server is down or answered badly
             self.reply(502, {"error": str(error)})
 
-    def log_message(self, format, *args):
-        if not self.path.startswith("/images/"):  # image requests would drown out the rest
-            super().log_message(format, *args)
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--embedder", default="bge-m3", help="single-vector model in embedders.yaml")
     parser.add_argument("--snapshot", type=Path, default=ROOT / "datasets" / "strata-2026-11-30")
-    parser.add_argument("--device", default="mps", help="mps (Mac), cuda, or cpu")
+    parser.add_argument("--device", default="cuda", help="cuda, mps (Mac), or cpu")
     parser.add_argument("--slm-url", default="http://127.0.0.1:8081", help="OpenAI-compatible server running the SLM")
     parser.add_argument("--slm-model", default="qwen3.5-4b", help="model name sent to the SLM server")
+    parser.add_argument("--host", default="127.0.0.1", help="0.0.0.0 inside a container")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--check", action="store_true", help="run both modes on one conversation and exit")
     args = parser.parse_args()
@@ -269,7 +278,7 @@ def main():
     print(f"{len(recommender.rows)} stickers, embedder {args.embedder} on {args.device}, SLM {args.slm_model} at {args.slm_url}")
     if args.check:
         turns = [{"who": "상대", "text": "나 어제 헤어졌어"}, {"who": "나", "text": "잘됐네"}]
-        for mode in TOP:
+        for mode in ("features", "pick"):
             result = recommender.recommend(mode, turns)
             print(f"\n[{mode}] {result['ms']}\n  SLM: {json.dumps(result['slm'], ensure_ascii=False)}\n"
                   f"  추천: {result['sticker']['id']} ({result['sticker']['score']}) {result['sticker']['intent']}")
@@ -277,8 +286,8 @@ def main():
                 print(f"   {rank}. {candidate['id']} {candidate['score']} {candidate['intent'][:60]}")
         return
     Handler.recommender = recommender
-    print(f"http://127.0.0.1:{args.port}")
-    ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
+    print(f"serving on {args.host}:{args.port}", flush=True)
+    ThreadingHTTPServer((args.host, args.port), Handler).serve_forever()
 
 
 if __name__ == "__main__":

@@ -31,7 +31,7 @@ slm:
   max_new_tokens: 128
   thinking: false
   use_chat_template: true
-  structured_output: vllm_guided_json     # fall back to one retry; record retries
+  structured_output: json_schema          # enforced by the SLM server; one retry on failure, retries recorded
   max_retries: 1
   context_turns: 6
 

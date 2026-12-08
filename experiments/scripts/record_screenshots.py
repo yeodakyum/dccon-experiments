@@ -12,7 +12,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "experiments" / "results"
 SHOTS = RESULTS / "vscode-screenshots"
-CHECKS = ("environment", "smoke-main", "smoke-vllm", "smoke-pylate")
+CHECKS = ("environment", "smoke-main", "smoke-pylate")
 
 
 def sha256(path):

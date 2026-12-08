@@ -6,7 +6,7 @@ Code is written on the Mac and run on the GPU server (`snu-gpu`) in Docker. Imag
 |---|---|---|
 | Mac | Snapshot images, gated models, test-set generation (OpenRouter, Claude Haiku) | `~/.local/share/venvs/dccon` (`requirements.txt` + `experiments/env/requirements-local.txt`), `.env` |
 | Server | Embedders, BM25, FAISS, rerankers | image `dccon-main` |
-| Server | SLM reaction extraction | image `dccon-vllm` (vLLM v0.32.0, CUDA 12.9) |
+| Server | SLM (Qwen3.5-4B) for the chat demo | image `ghcr.io/ggml-org/llama.cpp:server-cuda`, started by `chat/serve.sh` |
 | Server | KURE-v2 late interaction | image `dccon-pylate` |
 
 Model-specific prefixes, pooling, and thinking-mode switches are in `configs/`. Shared rules (512 tokens, fp16, IndexFlatIP, temperature 0, ...) are in `configs/common.yaml`.
@@ -27,7 +27,6 @@ bash experiments/env/docker.sh build
 bash experiments/env/docker.sh run main python3 experiments/scripts/download_snapshot.py --manifests-only
 bash experiments/env/docker.sh run main python3 experiments/scripts/download_models.py --skip-gated
 bash experiments/env/docker.sh run main   python3 experiments/scripts/smoke_test.py main
-bash experiments/env/docker.sh run vllm   python3 experiments/scripts/smoke_test.py vllm
 bash experiments/env/docker.sh run pylate python3 experiments/scripts/smoke_test.py pylate
 ```
 

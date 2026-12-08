@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Build and run the experiment images on the GPU server (rootless Docker).
 #
-#   bash experiments/env/docker.sh build [main vllm pylate]
+#   bash experiments/env/docker.sh build [main pylate]
 #   bash experiments/env/docker.sh run main python3 experiments/scripts/smoke_test.py main
-#   GPU=2 bash experiments/env/docker.sh run vllm python3 ...
+#   GPU=2 bash experiments/env/docker.sh run pylate python3 ...
 #   OFFLINE=1 bash experiments/env/docker.sh run main python3 ...   # no Hub access
 #
 # GPUs are attached through CDI (nvidia.com/gpu=gpuN from make_cdi_spec.sh) because
@@ -17,13 +17,13 @@ HERE="$ROOT/experiments/env"
 HF_CACHE="${HF_CACHE:-/mnt/main/nsu102/hf}"
 GPU="${GPU:-1}"
 
-usage() { echo "usage: $0 build [main|vllm|pylate ...] | run <main|vllm|pylate> <command...>" >&2; exit 2; }
+usage() { echo "usage: $0 build [main|pylate ...] | run <main|pylate> <command...>" >&2; exit 2; }
 
 case "${1:-}" in
   build)
     shift
     targets=("$@")
-    [[ ${#targets[@]} -eq 0 ]] && targets=(main vllm pylate)
+    [[ ${#targets[@]} -eq 0 ]] && targets=(main pylate)
     for name in "${targets[@]}"; do
       docker build -f "$HERE/docker/Dockerfile.$name" -t "dccon-$name" "$HERE"
     done

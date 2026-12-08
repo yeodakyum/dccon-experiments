@@ -1,10 +1,8 @@
 """Check that a server venv can load a small model and run one step on the GPU.
 
     python experiments/scripts/smoke_test.py main    # sentence-transformers + FAISS + BM25
-    python experiments/scripts/smoke_test.py vllm    # vLLM structured JSON output
     python experiments/scripts/smoke_test.py pylate  # KURE-v2 MaxSim
 """
-import json
 import sys
 import time
 
@@ -45,26 +43,6 @@ def check_main():
     report("bm25s", started)
 
 
-def check_vllm():
-    from vllm import LLM, SamplingParams
-    from vllm.sampling_params import StructuredOutputsParams
-
-    schema = {"type": "object",
-              "properties": {"emotion": {"type": "string"}, "intent": {"type": "string"},
-                             "tone": {"type": "string"}, "summary": {"type": "string"}},
-              "required": ["emotion", "intent", "tone", "summary"]}
-    started = time.perf_counter()
-    llm = LLM("Qwen/Qwen3.5-0.8B", dtype="float16", max_model_len=2048,
-              gpu_memory_utilization=0.4, limit_mm_per_prompt={"image": 0, "video": 0})
-    params = SamplingParams(temperature=0, max_tokens=128,
-                            structured_outputs=StructuredOutputsParams(json=schema))
-    messages = [{"role": "user", "content": f"다음 답장에 필요한 감정, 의도, 톤을 JSON으로: {DOCS[1]}"}]
-    output = llm.chat(messages, params, chat_template_kwargs={"enable_thinking": False})
-    text = output[0].outputs[0].text
-    print(json.loads(text))
-    report("vLLM Qwen3.5-0.8B structured JSON", started)
-
-
 def check_pylate():
     from pylate import models, rank
 
@@ -79,4 +57,4 @@ def check_pylate():
 
 
 if __name__ == "__main__":
-    {"main": check_main, "vllm": check_vllm, "pylate": check_pylate}[sys.argv[1]]()
+    {"main": check_main, "pylate": check_pylate}[sys.argv[1]]()

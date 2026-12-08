@@ -1,3 +1,0 @@
-0.00.026.530 I srv  llama_server: initializing ...
-0.07.986.199 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
-0.07.990.437 W srv  llama_server: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
