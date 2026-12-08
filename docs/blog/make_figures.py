@@ -571,8 +571,8 @@ def context_effect(d):
 
 
 def selection(d):
-    outcomes = [("kept nearest", t("kept the nearest sticker", "1순위 유지"), "#d5d5d0", "#191919"), ("better", t("changed: rated higher", "변경: 평점 상승"), SERIES[0], "#fff"),
-                ("same rating", t("changed: same rating", "변경: 평점 동일"), "#a9c8ee", "#191919"), ("worse", t("changed: rated lower", "변경: 평점 하락"), SERIES[1], "#fff"),
+    outcomes = [("kept nearest", t("kept nearest", "1순위 유지"), "#d5d5d0", "#191919"), ("better", t("changed, rated higher", "변경, 평점 상승"), SERIES[0], "#fff"),
+                ("same rating", t("changed, same rating", "변경, 평점 동일"), "#a9c8ee", "#191919"), ("worse", t("changed, rated lower", "변경, 평점 하락"), SERIES[1], "#fff"),
                 ("no output", t("no output", "출력 실패"), "#8a8a85", "#fff")]
     counts = {embedder: collections.Counter() for embedder in EMBEDDERS}
     ten = collections.Counter()
@@ -589,7 +589,7 @@ def selection(d):
                            f'font-weight:600;border-radius:3px;overflow:hidden">{counts[embedder][key] if counts[embedder][key] / total >= .05 else ""}</div>'
                            for key, _, color, ink in outcomes if counts[embedder][key]) + "</div></div>")
     left = (f'<div class="card" style="flex:1.25"><h2>{t("What SLM selection did to the generated-query result", "SLM 선택이 생성 질의 결과를 어떻게 바꿨는가")}</h2>'
-            + legend([(label, color) for _, label, color, _ in outcomes[:4]]) + rows
+            + legend([(label, color) for key, label, color, _ in outcomes if any(counts[embedder][key] for embedder in EMBEDDERS)]) + rows
             + f'<div class="dim" style="font-size:13.5px;margin-top:10px">{t(f"Conversations (both sets, {sum(counts[TOP].values())} per embedder).", f"대화 수 (두 표본 합계, 임베더당 {sum(counts[TOP].values())}개).")}</div></div>')
     bars = "".join(
         f'<div style="margin:9px 0"><div style="font-size:14px">{label}</div><div style="display:flex;align-items:center"><div style="width:{ten[key] / ten["cases"] * 300:.0f}px;height:14px;'

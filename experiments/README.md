@@ -95,6 +95,36 @@ first_chat_vector = vectors[dialogue_rows[0]]
 
 Per-model metadata records immutable model revisions, query prefixes, pooling, token limits/truncation counts, checksums, timings, and package versions. Chunk checkpoints permit resuming with the same command; input or configuration changes require a fresh `--out` directory. `--limit` is for smoke tests in a separate output directory. Existing sticker-document embeddings under `runs/embeddings/strata-2026-11-30/` are retained and can be searched with these query vectors. Human feedback is preserved separately; this script does not fine-tune models or generate relevance labels for ungraded chats.
 
+## SLM chat demo and the final comparison
+
+`scripts/chat_server.py` serves a chat page and an API that recommend one sticker for a conversation. It keeps one vector per sticker (the whole annotation record as text) for the chosen embedder and calls Qwen3.5-4B through llama.cpp. `chat/serve.sh` starts both on the GPU server:
+
+```bash
+# Server: SLM (llama.cpp, Qwen3.5-4B Q8_0) + chat server; EMBEDDER is bge-m3, me5-large or qwen3-emb-0.6b
+EMBEDDER=bge-m3 bash experiments/chat/serve.sh up
+# Mac: open the page through a tunnel, then http://127.0.0.1:8000
+ssh -N -L 8000:127.0.0.1:18000 snu-gpu
+```
+
+The page shows two workflows: `features` (the SLM writes a sticker record, the record is embedded, the nearest sticker is returned) and `pick` (the conversation is embedded, the SLM selects one of the ten nearest). The API has two more modes for the comparison: `text` (embed the conversation, no SLM) and `generate` (`features`, then the SLM selects among the ten stickers nearest to its record).
+
+The final comparison sends two sets of conversations through those modes for each of the three embedders, has blind judges rate every returned sticker from its image, and scores the ratings:
+
+```bash
+# Server, inside the chat container (repeat per embedder after `serve.sh up`)
+python3 experiments/chat/run_cases.py experiments/chat/test-cases.jsonl --modes reply,context,pick,generate
+python3 experiments/chat/run_cases.py data/kakao/final-cases.jsonl --modes reply,context,pick,generate --out data/kakao/runs
+python3 experiments/chat/run_cases.py experiments/chat/dev-cases.jsonl --rounds 3
+# Mac, after copying the result files back
+python experiments/chat/evaluate.py sheets test     # numbered rating sheets, runs/chat/sheets/
+python experiments/chat/evaluate.py sheets kakao    # data/kakao/rating/sheets/
+python experiments/chat/evaluate.py prompt          # the judge's instructions
+python experiments/chat/evaluate.py score           # results/chat/final-results.json
+python docs/blog/make_figures.py                    # docs/blog/{en,ko}/fig*.png
+```
+
+`chat/test-cases.jsonl` holds 48 constructed conversations (16 contrast pairs that put one reply after two opposite contexts, and 16 singles), written by a model that saw neither the prompts nor any output. `chat/dev-cases.jsonl` holds the nine conversations used while the prompts were written. `data/kakao/final-cases.jsonl` (not committed) is a seeded sample of 20 strong and 20 weak pairs from the context-sensitive Kakao pool; its text, sheets and ratings stay under `data/kakao/`. Methods, the rating protocol and the output format are in the docstring of `chat/evaluate.py`.
+
 ## Saved experiment records
 
 Compact records from the completed local runs are committed under `results/`:
@@ -102,6 +132,8 @@ Compact records from the completed local runs are committed under `results/`:
 - [Human evaluation](results/human-eval/queries-20/top3-selection.json): the nine-model leaderboard and selected top three; `human-feedback.json` contains the exported ratings and negative feedback.
 - [Embedding inspection](results/inspection/strata-2026-11-30/audit.json): corpus, split, image, and vector checks, with the 20 queries saved alongside it.
 - [Full Kakao embeddings](results/kakao-embeddings/full/summary.json): source provenance, configuration, pinned model metadata, validation, and numerical retrieval regression for all 73,384 rows.
+
+- [Final comparison](results/chat/final-results.json): counts, rates, bootstrap intervals, judge agreement and timings for the five planned methods and one additional method on both conversation sets, with per-conversation labels and no conversation text. The same folder has every server answer for the constructed and development conversations (`test-cases-*.jsonl`, `dev-cases-*.jsonl`) and the judges' ratings of the constructed set (`rating/`).
 
 These are copies of run records, not regenerated measurements. Large vector arrays, model caches, and SQLite databases remain local under ignored `runs/`. To reuse the saved shortlist on a fresh checkout, copy `results/human-eval/queries-20/top3-selection.json` to `runs/human-eval/queries-20/top3-selection.json` before running `scripts/embed_kakao.py`. The source CSV must also be available at the documented input path. The saved search results are tracked at `runs/search/queries-20/results.jsonl`.
 
