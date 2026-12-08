@@ -37,7 +37,7 @@ LANG = "en"
 
 CSS = """
 *{box-sizing:border-box} body{margin:0;background:%s;color:#191919;
-  font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+  font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
 .fig{width:%dpx;padding:28px 32px 32px} .row{display:flex;gap:20px} .row>*{flex:1;min-width:0}
 .card{background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(11,11,11,.10);padding:20px 22px}
 h2{font-size:17px;margin:0 0 12px;font-weight:700} .dim{color:#666} small{display:block;color:#666;font-size:13px}
@@ -471,7 +471,7 @@ def judges_note(d):
 
 def legend(items):
     return '<div class="dim" style="font-size:14px;margin-bottom:14px">' + "".join(
-        f'<span class="swatch" style="background:{color}"></span>{label}' for label, color in items) + "</div>"
+        f'<span style="white-space:nowrap;margin-right:14px"><span class="swatch" style="background:{color}"></span>{label}</span> ' for label, color in items) + "</div>"
 
 
 def stacked(row, height=26):
@@ -538,7 +538,7 @@ def by_embedder(d):
 
 
 def context_effect(d):
-    width = 190
+    width = 160
     def bars(row_sets):
         return "".join(f'<div style="display:flex;align-items:center;height:17px"><div style="width:{max(row["good_rate"] * width, 1):.0f}px;height:12px;background:{color};'
                        f'border-radius:0 4px 4px 0"></div><div style="padding-left:6px;font-size:13px;font-variant-numeric:tabular-nums">{row["good_rate"]:.0%}</div></div>'
@@ -547,8 +547,8 @@ def context_effect(d):
         found, sizes = judged(d, name), d["results"]["sets"][name]["subsets"]
         rows = ""
         for method in METHODS:
-            rows += (f'<div style="display:flex;align-items:center;margin:6px 0"><div style="width:210px;font-size:14px;padding-right:10px;line-height:1.25">{t(*METHODS[method]).replace(" (additional)", "*").replace(" (추가 조건)", "*")}</div>'
-                     f'<div style="width:{width + 50}px">{bars([(found["methods"][method][subset], color) for (subset, _), color in zip(subsets, (SERIES[0], SERIES[2]))])}</div>'
+            rows += (f'<div style="display:flex;align-items:center;margin:6px 0"><div style="flex:none;width:200px;font-size:14px;padding-right:10px;line-height:1.25">{t(*METHODS[method]).replace(" (additional)", "*").replace(" (추가 조건)", "*")}</div>'
+                     f'<div style="flex:none;width:{width + 50}px">{bars([(found["methods"][method][subset], color) for (subset, _), color in zip(subsets, (SERIES[0], SERIES[2]))])}</div>'
                      + (extra(found, method) if extra else "") + "</div>")
         key = legend([(f"{label} (n = {sizes[subset]})", color) for (subset, label), color in zip(subsets, (SERIES[0], SERIES[2]))])
         return f'<div class="card"><h2>{title}</h2>{key}{rows}</div>'
@@ -616,17 +616,17 @@ def method_latency(d):
                  f'background:{SERIES[0]};border-radius:0 4px 4px 0"></div><div style="position:absolute;left:{row["p95_ms"] / 1000 / limit * track - 1:.1f}px;top:5px;width:2px;height:22px;background:#191919"></div>'
                  f'<div style="position:absolute;left:{row["p95_ms"] / 1000 / limit * track + 8:.1f}px;top:5px;font-size:13.5px;white-space:nowrap;font-variant-numeric:tabular-nums">'
                  f'{row["median_ms"] / 1000:.2f} s <span class="dim">(p95 {row["p95_ms"] / 1000:.2f})</span></div></div></div>')
-    count = timing["reply:all"]["n"]
+    count, done = timing["reply:all"]["n"], timing["generated:all"]["n"]
     return (f'<div class="card"><h2>{t("End-to-end time per recommendation", "추천 한 건의 전체 소요 시간")}</h2>'
             f'<div style="position:relative;padding-bottom:6px"><div style="position:absolute;left:340px;width:{track}px;top:0;bottom:6px">{axis}</div><div style="position:relative">{rows}</div></div>'
             f'<div class="dim" style="font-size:13.5px;margin-top:30px">'
-            + t(f"seconds · bar: median, tick: 95th percentile, over {count} requests per method (88 conversations × three embedders) · server-side, requests sent one at a time · "
+            + t(f"seconds · bar: median, tick: 95th percentile, over {count} requests per method (88 conversations × three embedders; {done} for the two generated-query methods, whose failed requests have no time) · server-side, requests sent one at a time · "
                 "Qwen3.5-4B Q8_0 and the embedder on one RTX A6000. Random needs no model call.",
-                f"초 · 막대는 중앙값, 세로선은 95백분위수, 방법당 요청 {count}건(대화 88개 × 임베더 3종) · 서버 측 시간, 요청은 한 번에 하나씩 · "
+                f"초 · 막대는 중앙값, 세로선은 95백분위수, 방법당 요청 {count}건(대화 88개 × 임베더 3종; 생성 질의를 쓰는 두 방법은 출력 실패를 뺀 {done}건) · 서버 측 시간, 요청은 한 번에 하나씩 · "
                 "RTX A6000 한 장에서 Qwen3.5-4B Q8_0과 임베더 실행. 무작위는 모델 호출이 없다.") + "</div></div>")
 
 
-EXAMPLE_PAIRS = ["P01", "P05", "P08"]   # set after reading the results; see the README for why these three
+EXAMPLE_PAIRS = ["P10", "P06", "P01"]   # one pair where the generated-query methods fit both contexts, one where reply-only does, one where selection fails
 TOP = "bge-m3"
 
 
@@ -655,7 +655,7 @@ def examples(d):
                 badges = "".join(f'<span style="display:inline-block;border-radius:999px;padding:0 8px;margin:4px 2px 0;font-size:12.5px;font-weight:600;'
                                  f'background:{tone[label][0]};color:{tone[label][1]}">{label.capitalize()}</span>' for label in labels[case["id"]][f"{method}:{TOP}"].split("/"))
                 cells += f'<td style="{cell};text-align:center"><div style="display:inline-block">{thumb(records[sticker], 96)}</div><div>{badges}</div></td>'
-            body += f'<tr><td style="{cell}"><span class="dim" style="font-size:13px">{case["id"]} · {esc(t(case["intended_en"], case["intended"]))}</span>{lines}</td>{cells}</tr>'
+            body += f'<tr><td style="{cell}"><span class="dim" style="display:block;font-size:13px;line-height:1.35;margin-bottom:3px">{case["id"]} · {esc(t(case["intended_en"], case["intended"]))}</span>{lines}</td>{cells}</tr>'
     return (f'<div class="card"><table style="border-collapse:collapse;width:100%">{head}{body}</table></div>'
             f'<div class="dim" style="font-size:13.5px;margin-top:12px">'
             + t(f"Embedder: {EMBEDDERS[TOP]}. First frame of each sticker. Badges: one label per model judge. The line after the id is the reaction the conversation's author intended; judges did not see it.",
