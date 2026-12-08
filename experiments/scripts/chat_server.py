@@ -2,6 +2,9 @@
 
     bash experiments/chat/serve.sh up                     # GPU server: the SLM and this server in Docker
     python experiments/scripts/chat_server.py --check    # run both modes on one conversation and exit
+    OPENROUTER_API_KEY=... python experiments/scripts/chat_server.py --hosted https://openrouter.ai/api \
+        --slm-model qwen/qwen3.5-9b --provider PrimeIntellect --embedder bge-m3 --embed-model baai/bge-m3 --embed-provider DeepInfra
+                                                          # no local model: the SLM and the embedder are hosted
 
 Every sticker's annotation record (datasets/<snapshot>/annotations.jsonl) is embedded as one
 text (record_text). Both modes search that one index:
@@ -20,7 +23,9 @@ The page shows those two. The comparison in experiments/chat/run_cases.py also u
 The first start embeds all records and saves the vectors under
 runs/embeddings/<snapshot>/<embedder>/. Needs numpy, torch, sentence-transformers, and pyyaml,
 and an OpenAI-compatible SLM server that takes a JSON schema and has thinking turned off
-(--slm-url; serve.sh starts llama.cpp). The page is experiments/chat/index.html; it loads the
+(--slm-url; serve.sh starts llama.cpp). With --hosted, both the SLM and the embedder are called
+through that OpenAI-compatible API (key in OPENROUTER_API_KEY) and only numpy and pyyaml are
+needed; hosted embedders take the whole text up to their own limit, not the first 512 tokens. The page is experiments/chat/index.html; it loads the
 sticker images from the snapshot's public URLs.
 
 POST /api/recommend {"mode": "features" | "pick" | "text" | "generate", "turns": [{"who": "상대" | "나", "text": ...}]}
@@ -28,8 +33,10 @@ POST /api/recommend {"mode": "features" | "pick" | "text" | "generate", "turns":
 import argparse
 import hashlib
 import json
+import os
 import threading
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -38,7 +45,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-import embed  # same directory: the model loader the other embedding scripts use
+import embed  # same directory: the model loader the other embedding scripts use (imports torch only when called)
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIGS = ROOT / "experiments" / "configs"
@@ -104,6 +111,42 @@ def record_text(record):
     return "\n".join(f"{name}: {value}" for name, value in lines if value)
 
 
+def post_json(url, body, key=None):
+    """POST `body` as JSON and return the parsed answer; an HTTP error carries the server's message."""
+    headers = {"Content-Type": "application/json", **({"Authorization": f"Bearer {key}"} if key else {})}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, json.dumps(body).encode(), headers), timeout=180) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as error:
+        raise OSError(f"HTTP {error.code}: {error.read().decode(errors='replace')[:300]}") from None
+
+
+def hosted_encoder(config, url, model, key, routing):
+    """embed.load_single_vector's encode(), through an OpenAI-compatible embeddings API."""
+    def embed_batch(batch, tries=3):
+        try:
+            data = post_json(url + "/v1/embeddings", {"model": model, "input": batch, **routing}, key)["data"]
+            return [row["embedding"] for row in sorted(data, key=lambda row: row["index"])]
+        except (OSError, KeyError, ValueError):
+            # ponytail: one request may not hold more tokens than the model's context (OpenRouter answers 404),
+            # so a failed batch is sent again as two halves; a single text is tried again a few times.
+            if len(batch) > 1:
+                return embed_batch(batch[:len(batch) // 2]) + embed_batch(batch[len(batch) // 2:])
+            if not tries:
+                raise
+            time.sleep(3)
+            return embed_batch(batch, tries - 1)
+
+    def encode(texts, query_task=None):
+        prefix = config["doc_prefix"] if query_task is None else config["query_prefix"].replace("{task}", query_task)
+        rows = []
+        for start in range(0, len(texts), 16):
+            rows += embed_batch([prefix + text for text in texts[start:start + 16]])
+        vectors = np.asarray(rows, dtype=np.float32)
+        return vectors / np.linalg.norm(vectors, axis=1, keepdims=True), None
+    return encode
+
+
 class Recommender:
     def __init__(self, args):
         self.common = yaml.safe_load((CONFIGS / "common.yaml").read_text(encoding="utf-8"))
@@ -114,14 +157,25 @@ class Recommender:
         self.embedder, self.slm_url, self.slm_model = args.embedder, args.slm_url.rstrip("/"), args.slm_model
         with (args.snapshot / "annotations.jsonl").open(encoding="utf-8") as stream:
             self.rows = [json.loads(line) for line in stream]
-        self.encode, _ = embed.load_single_vector(config, self.common, args.device)
-        self.lock = threading.Lock()  # one encode at a time; requests arrive on several threads
+        self.key, self.hosted = None, {}
+        if args.hosted:
+            # Only providers that keep no prompts; naming one pins it, so every request meets the same weights.
+            def routing(name, **more):
+                return {"provider": {"data_collection": "deny", **({"only": [name]} if name else {}), **more}}
+            self.key, self.slm_url = os.environ["OPENROUTER_API_KEY"], args.hosted.rstrip("/")
+            self.hosted = {"reasoning": {"enabled": False}, **routing(args.provider, require_parameters=True)}
+            self.encode = hosted_encoder(config, self.slm_url, args.embed_model, self.key, routing(args.embed_provider))
+        else:
+            self.encode, _ = embed.load_single_vector(config, self.common, args.device)
+        # One local encode at a time (requests arrive on several threads); hosted calls can overlap.
+        self.lock = threading.Semaphore(64 if args.hosted else 1)
 
         texts = [record_text(row) for row in self.rows]
         # ponytail: the name carries a hash of the texts, so a changed layout or snapshot is
         # embedded again; files from earlier layouts stay on disk until someone deletes them.
         digest = hashlib.sha1("\0".join(texts).encode()).hexdigest()[:8]
-        path = ROOT / "runs" / "embeddings" / args.snapshot.name / args.embedder / f"record-{digest}.npy"
+        path = (ROOT / "runs" / "embeddings" / args.snapshot.name / args.embedder
+                / f"record-{digest}{'-hosted' if args.hosted else ''}.npy")  # hosted vectors are kept apart from local ones
         if not path.exists():
             print(f"embedding {len(texts)} sticker records (first start only) ...")
             started, chunks = time.perf_counter(), []
@@ -145,19 +199,21 @@ class Recommender:
 
     def ask(self, system, user, schema, max_tokens):
         """The SLM's JSON answer, constrained to `schema`, and the milliseconds it took."""
-        body = json.dumps({
+        body = {
             "model": self.slm_model, "temperature": self.common["slm"]["temperature"], "max_tokens": max_tokens,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "response_format": {"type": "json_schema", "json_schema": {"name": "answer", "strict": True, "schema": schema}},
-        }).encode()
+            **self.hosted,
+        }
         started = time.perf_counter()
-        request = urllib.request.Request(self.slm_url + "/v1/chat/completions", body, {"Content-Type": "application/json"})
-        try:
-            with urllib.request.urlopen(request, timeout=180) as response:
-                content = json.load(response)["choices"][0]["message"]["content"]
-            return json.loads(content), round((time.perf_counter() - started) * 1000)
-        except (OSError, KeyError, ValueError) as error:
-            raise RuntimeError(f"SLM 서버({self.slm_url}) 호출에 실패했습니다: {error}") from error
+        for attempt in range(5 if self.hosted else 1):  # a hosted API is tried again; the time includes the retries
+            try:
+                content = post_json(self.slm_url + "/v1/chat/completions", body, self.key)["choices"][0]["message"]["content"]
+                return json.loads(content), round((time.perf_counter() - started) * 1000)
+            except (OSError, KeyError, ValueError, TypeError) as error:
+                failure = error
+                time.sleep(2 * attempt)
+        raise RuntimeError(f"SLM 서버({self.slm_url}) 호출에 실패했습니다: {failure}") from failure
 
     def sticker(self, index, score):
         row = self.rows[index]
@@ -269,13 +325,19 @@ def main():
     parser.add_argument("--device", default="cuda", help="cuda, mps (Mac), or cpu")
     parser.add_argument("--slm-url", default="http://127.0.0.1:8081", help="OpenAI-compatible server running the SLM")
     parser.add_argument("--slm-model", default="qwen3.5-4b", help="model name sent to the SLM server")
+    parser.add_argument("--hosted", default="", help="OpenAI-compatible API for both the SLM and the embedder, "
+                        "for example https://openrouter.ai/api (key in OPENROUTER_API_KEY); nothing is loaded here")
+    parser.add_argument("--embed-model", default="", help="with --hosted: the embedder's name at that API")
+    parser.add_argument("--provider", default="", help="with --hosted: the one OpenRouter provider to use for the SLM")
+    parser.add_argument("--embed-provider", default="", help="with --hosted: the one OpenRouter provider to use for the embedder")
     parser.add_argument("--host", default="127.0.0.1", help="0.0.0.0 inside a container")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--check", action="store_true", help="run both modes on one conversation and exit")
     args = parser.parse_args()
 
     recommender = Recommender(args)
-    print(f"{len(recommender.rows)} stickers, embedder {args.embedder} on {args.device}, SLM {args.slm_model} at {args.slm_url}")
+    print(f"{len(recommender.rows)} stickers, embedder {args.embedder} on {args.hosted or args.device}, "
+          f"SLM {args.slm_model} at {recommender.slm_url}")
     if args.check:
         turns = [{"who": "상대", "text": "나 어제 헤어졌어"}, {"who": "나", "text": "잘됐네"}]
         for mode in ("features", "pick"):

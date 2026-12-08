@@ -29,7 +29,8 @@ from PIL import Image, ImageChops
 ROOT = Path(__file__).resolve().parents[2]
 SNAPSHOT = ROOT / "datasets" / "strata-2026-11-30"
 CATALOG = {"packages": 100, "rows": 8245, "images": 8218}   # data/week/summary.json, 2026-11-12 crawl
-EMBEDDERS = {"bge-m3": "BGE-M3", "me5-large": "mE5-large", "qwen3-emb-0.6b": "Qwen3-Emb-0.6B"}
+EMBEDDERS = {"bge-m3": "BGE-M3", "me5-large": "mE5-large", "qwen3-emb-0.6b": "Qwen3-Emb-0.6B"}   # figures 6-8: the development runs
+FINAL_EMBEDDERS = {"bge-m3": "BGE-M3", "me5-large": "mE5-large", "qwen3-emb-4b": "Qwen3-Emb-4B"}  # figures 9-13: the final comparison (hosted)
 PAIRS = list(itertools.combinations(EMBEDDERS, 2))
 SERIES = ["#257de0", "#f47230", "#00b894"]                   # validated: dataviz palette slots 1-3
 WIDTH, SCALE, BACKGROUND = 1200, 2, "#fbfbf9"
@@ -75,8 +76,8 @@ def load():
     search = jsonl(ROOT / "runs" / "search" / "queries-20" / "results.jsonl")
     chat = ROOT / "experiments" / "results" / "chat"
     return {"records": records, "summary": summary, "search": search,
-            "cases": {stem: jsonl(ROOT / "experiments" / "chat" / f"{stem}.jsonl") for stem in ("dev-cases", "test-cases")},
-            "runs": {stem: {name: jsonl(chat / f"{stem}-{name}.jsonl") for name in EMBEDDERS} for stem in ("dev-cases", "test-cases")},
+            "cases": {stem: jsonl(ROOT / "experiments" / "chat" / f"{stem}.jsonl") for stem in ("dev-cases",)},
+            "runs": {stem: {name: jsonl(chat / f"{stem}-{name}.jsonl") for name in EMBEDDERS} for stem in ("dev-cases",)},
             "results": json.loads((chat / "final-results.json").read_text())}
 
 
@@ -156,9 +157,9 @@ def progression(d):
          t("Valid in structure; meaning is unreviewed.", "구조는 유효하지만 의미는 검수되지 않았다.")),
         (t("Embedding comparison", "임베딩 비교"), t("Which model retrieves usable stickers?", "어떤 모델이 쓸 만한 스티커를 찾는가?"),
          [t(f"{models - 1} embedders + BM25, 20 chats, human-rated", f"임베더 {models - 1}종 + BM25, 대화 20개, 사람 평가"),
-          t(f"{len(EMBEDDERS)} carried forward", f"그중 {len(EMBEDDERS)}종 사용")],
+          t(f"{len(EMBEDDERS)} selected", f"그중 {len(EMBEDDERS)}종 선정")],
          t("A usable sticker is often among the five, yet most suggestions are rated Bad.", "다섯 개 안에 쓸 만한 스티커가 있는 경우는 많지만, 추천 대부분은 Bad로 평가된다.")),
-        (t("Final comparison", "최종 비교"), t("Qwen3.5-4B + three embedders", "Qwen3.5-4B + 임베더 3종"),
+        (t("Final comparison", "최종 비교"), t("Qwen3.5-9B + three embedders", "Qwen3.5-9B + 임베더 3종"),
          [t("random, reply, context, generated query, SLM selection", "무작위, 답장, 맥락, 생성 질의, SLM 선택"),
           t(f"{sum(found['cases'] for found in d['results']['sets'].values())} conversations, blind model judges", f"대화 {sum(found['cases'] for found in d['results']['sets'].values())}개, 블라인드 모델 판정")],
          t("Does context, a generated query, or SLM selection improve the one sticker returned?", "맥락, 생성 질의, SLM 선택이 최종 스티커 하나를 개선하는가?")),
@@ -325,8 +326,8 @@ def workflows(d):
           f'{t(f"{len(records):,} stickers,<br>one vector each", f"스티커 {len(records):,}개,<br>스티커당 벡터 1개")}</div></div>'
         + "</div>")
     legend = (f'<div class="dim" style="font-size:14px;margin-top:16px"><span class="swatch" style="background:#f47230"></span>'
-              f'{t("SLM step (Qwen3.5-4B)", "SLM 단계 (Qwen3.5-4B)")}<span class="swatch" style="background:#257de0"></span>'
-              f'{t("embedding step (BGE-M3, mE5-large or Qwen3-Emb-0.6B; one index per embedder)", "임베딩 단계 (BGE-M3, mE5-large, Qwen3-Emb-0.6B 중 하나; 임베더마다 색인 하나)")}'
+              f'{t("SLM step (Qwen3.5-9B)", "SLM 단계 (Qwen3.5-9B)")}<span class="swatch" style="background:#257de0"></span>'
+              f'{t("embedding step (BGE-M3, mE5-large or Qwen3-Emb-4B; one index per embedder)", "임베딩 단계 (BGE-M3, mE5-large, Qwen3-Emb-4B 중 하나; 임베더마다 색인 하나)")}'
               f'<div style="margin-top:6px">{t("① Random draws a sticker from the same catalog with a fixed seed and calls no model. ④ and ⑤ share one generated record and its ten candidates; ③ and ＋ share theirs. ＋ is the demo&#39;s second workflow, reported as an additional condition.", "① 무작위는 같은 카탈로그에서 고정 시드로 스티커를 뽑으며 모델을 호출하지 않는다. ④와 ⑤는 생성 레코드 하나와 그 후보 10개를, ③과 ＋는 같은 후보를 공유한다. ＋는 데모의 두 번째 워크플로로, 추가 조건으로 보고한다.")}</div></div>')
     return f'<div class="card">{grid}{legend}</div>'
 
@@ -445,7 +446,8 @@ def latency(d):
             + "</div></div>")
 
 
-# ---- Figures 9-14: the final comparison (experiments/results/chat/final-results.json) ----
+# ---- Figures 9-13: the final comparison (experiments/results/chat/final-results.json) ----
+# The conversations are Kakao pairs that are not redistributed, so no figure shows a conversation.
 
 METHODS = {"random": ("Random", "무작위"), "reply": ("Reply-only embedding", "답장만 임베딩"),
            "context": ("Context-aware embedding", "대화 맥락 임베딩"), "generated": ("Generated query + embedding", "생성 질의 + 임베딩"),
@@ -453,7 +455,7 @@ METHODS = {"random": ("Random", "무작위"), "reply": ("Reply-only embedding", 
            "pick": ("Context-aware embedding + SLM selection (additional)", "대화 맥락 임베딩 + SLM 선택 (추가 조건)")}
 RATING = [("good", "Good", "#257de0", "#fff"), ("neutral", "Neutral", "#d5d5d0", "#191919"), ("bad", "Bad", "#f47230", "#fff"),
           ("no_output", "No output", "#8a8a85", "#fff")]                 # blue/orange validated as a pair; gray is the midpoint
-SETS = {"kakao": ("Context-sensitive Kakao sample", "맥락 의존 카카오 표본"), "test": ("Constructed conversations", "구성한 대화")}
+SETS = {"kakao": ("Context-sensitive Kakao sample", "맥락 의존 카카오 표본")}
 
 
 def judged(d, name):
@@ -463,7 +465,7 @@ def judged(d, name):
 
 
 def judges_note(d):
-    count = len(d["results"]["sets"]["test"]["judges"]) - 1 or 1
+    count = len(d["results"]["sets"]["kakao"]["judges"]) - 1 or 1
     return t(f"{count} model judges, labels pooled" if count > 1 else "one model judge", f"모델 판정자 {count}명의 라벨을 합침" if count > 1 else "모델 판정자 1명")
 
 
@@ -484,9 +486,7 @@ def stacked(row, height=26):
 def final_ratings(d):
     def card(name):
         found, sizes = judged(d, name)["methods"], d["results"]["sets"][name]["subsets"]
-        detail = (t(f"{sizes['all']} conversations: {sizes['strong']} strong, {sizes['weak']} weak", f"대화 {sizes['all']}개: strong {sizes['strong']}개, weak {sizes['weak']}개")
-                  if name == "kakao" else
-                  t(f"{sizes['all']} conversations: {sizes['paired'] // 2} contrast pairs, {sizes['single']} singles", f"대화 {sizes['all']}개: 대조 쌍 {sizes['paired'] // 2}개, 단독 {sizes['single']}개"))
+        detail = t(f"{sizes['all']} conversations: {sizes['strong']} strong, {sizes['weak']} weak", f"대화 {sizes['all']}개: strong {sizes['strong']}개, weak {sizes['weak']}개")
         rows = (f'<div style="display:flex;font-size:13px;color:#666"><div style="width:372px"></div><div style="flex:1">{t("share of ratings", "평가 비율")}</div>'
                 f'<div style="width:236px;padding-left:14px;white-space:nowrap">{t("Good rate [95% interval] · mean", "Good 비율 [95% 구간] · 평균 평점")}</div></div>')
         for method, names in METHODS.items():
@@ -502,7 +502,7 @@ def final_ratings(d):
                 f"Ratings are model judgments of the sticker image ({judges_note(d)}), not human ratings. Interval: bootstrap over conversations.",
                 f"각 방법은 대화마다 스티커 하나를 낸다. 임베딩 방법은 임베더 세 종을 합쳤고, 무작위는 시드 고정 추출 {d['results']['random_draws']}회다. "
                 f"평점은 스티커 이미지를 본 모델 판정({judges_note(d)})이며 사람의 평가가 아니다. 구간은 대화 단위 부트스트랩이다.") + "</div>")
-    return legend([(t(en, {"Good": "Good(적합)", "Neutral": "Neutral(중립)", "Bad": "Bad(부적합)", "No output": "출력 실패"}[en]), color) for _, en, color, _ in RATING]) + card("kakao") + card("test") + note
+    return legend([(t(en, {"Good": "Good(적합)", "Neutral": "Neutral(중립)", "Bad": "Bad(부적합)", "No output": "출력 실패"}[en]), color) for _, en, color, _ in RATING]) + card("kakao") + note
 
 
 def by_embedder(d):
@@ -510,7 +510,7 @@ def by_embedder(d):
     def card(name):
         found = judged(d, name)
         base = found["methods"]["random"]["all"]["good_rate"]
-        rates = {(method, embedder): found["systems"][f"{method}:{embedder}"]["all"]["good_rate"] for method in list(METHODS)[1:] for embedder in EMBEDDERS}
+        rates = {(method, embedder): found["systems"][f"{method}:{embedder}"]["all"]["good_rate"] for method in list(METHODS)[1:] for embedder in FINAL_EMBEDDERS}
         limit = max(0.3, -(-max([base, *rates.values()]) // 0.1) * 0.1)
         axis = "".join(f'<div style="position:absolute;left:{step / limit * track}px;top:0;bottom:0;border-left:1px solid {"#c2c2c2" if step == 0 else "#e7e7e7"}">'
                        f'<span style="position:absolute;bottom:-22px;left:-20px;width:40px;text-align:center;font-size:13px;color:#666">{step:.0%}</span></div>'
@@ -520,8 +520,8 @@ def by_embedder(d):
         rows = ""
         for method in list(METHODS)[1:]:
             dots = "".join(f'<div style="position:absolute;left:{rates[method, embedder] / limit * track - 7:.1f}px;top:8px;width:14px;height:14px;border-radius:50%;'
-                           f'background:{color};box-shadow:0 0 0 2px #fff"></div>' for embedder, color in zip(EMBEDDERS, SERIES))
-            values = "".join(f'<span class="swatch" style="background:{color};margin-left:10px"></span>{rates[method, embedder]:.0%}' for embedder, color in zip(EMBEDDERS, SERIES))
+                           f'background:{color};box-shadow:0 0 0 2px #fff"></div>' for embedder, color in zip(FINAL_EMBEDDERS, SERIES))
+            values = "".join(f'<span class="swatch" style="background:{color};margin-left:10px"></span>{rates[method, embedder]:.0%}' for embedder, color in zip(FINAL_EMBEDDERS, SERIES))
             rows += (f'<div style="display:flex;align-items:center;height:30px"><div style="width:340px;font-size:14.5px;padding-right:12px;line-height:1.2">{t(*METHODS[method])}</div>'
                      f'<div style="position:relative;width:{track}px;height:30px">{dots}</div>'
                      f'<div style="font-size:13.5px;padding-left:10px;white-space:nowrap;font-variant-numeric:tabular-nums">{values}</div></div>')
@@ -529,83 +529,69 @@ def by_embedder(d):
                 f'n = {d["results"]["sets"][name]["cases"]} {t("conversations per dot", "(점 하나당 대화 수)")}</span></h2>'
                 f'<div style="position:relative;padding:18px 0 6px"><div style="position:absolute;left:340px;width:{track}px;top:18px;bottom:6px">{axis}</div>'
                 f'<div style="position:relative">{rows}</div></div><div style="height:22px"></div></div>')
-    return (legend([(label, color) for label, color in zip(EMBEDDERS.values(), SERIES)]) + card("kakao") + card("test")
+    return (legend([(label, color) for label, color in zip(FINAL_EMBEDDERS.values(), SERIES)]) + card("kakao")
             + f'<div class="dim" style="font-size:13.5px">{t("Model-judged", "모델 판정")} ({judges_note(d)}). '
             + t("With this many conversations a difference of a few points between two dots is within sampling noise.",
                 "대화 수가 이 정도일 때 두 점 사이의 몇 퍼센트포인트 차이는 표본 오차 범위 안이다.") + "</div>")
 
 
 def context_effect(d):
-    width = 160
-    def bars(row_sets):
-        return "".join(f'<div style="display:flex;align-items:center;height:17px"><div style="width:{max(row["good_rate"] * width, 1):.0f}px;height:12px;background:{color};'
-                       f'border-radius:0 4px 4px 0"></div><div style="padding-left:6px;font-size:13px;font-variant-numeric:tabular-nums">{row["good_rate"]:.0%}</div></div>'
-                       for row, color in row_sets)
-    def card(name, title, subsets, extra=None):
-        found, sizes = judged(d, name), d["results"]["sets"][name]["subsets"]
-        rows = ""
-        for method in METHODS:
-            rows += (f'<div style="display:flex;align-items:center;margin:6px 0"><div style="flex:none;width:200px;font-size:14px;padding-right:10px;line-height:1.25">{t(*METHODS[method]).replace(" (additional)", "*").replace(" (추가 조건)", "*")}</div>'
-                     f'<div style="flex:none;width:{width + 50}px">{bars([(found["methods"][method][subset], color) for (subset, _), color in zip(subsets, (SERIES[0], SERIES[2]))])}</div>'
-                     + (extra(found, method) if extra else "") + "</div>")
-        key = legend([(f"{label} (n = {sizes[subset]})", color) for (subset, label), color in zip(subsets, (SERIES[0], SERIES[2]))])
-        return f'<div class="card"><h2>{title}</h2>{key}{rows}</div>'
-    def pair_text(found, method):
-        if method == "random":
-            return ""
-        systems = [f"{method}:{embedder}" for embedder in EMBEDDERS]
-        total = d["results"]["sets"]["test"]["pairs"] * len(systems)
-        return (f'<div style="font-size:13px;line-height:1.35;padding-left:6px;white-space:nowrap">{t("both Good", "둘 다 Good")} {sum(found["pairs_both_good"][s] for s in systems)}/{total}<br>'
-                f'<span class="dim">{t("same sticker", "같은 스티커")} {sum(d["results"]["sets"]["test"]["pairs_same_sticker"][s] for s in systems)}/{total}</span></div>')
-    return ('<div class="row">'
-            + card("kakao", t("Kakao sample: Good rate by screening label", "카카오 표본: 선별 라벨별 Good 비율"),
-                   [("strong", t("strong: reply alone misleads", "strong: 답장만 보면 틀림")), ("weak", t("weak: context refines", "weak: 맥락이 구체화"))])
-            + card("test", t("Constructed set: Good rate, and the 16 contrast pairs", "구성한 대화: Good 비율과 대조 쌍 16개"),
-                   [("paired", t("contrast pairs", "대조 쌍")), ("single", t("singles", "단독"))], pair_text)
-            + "</div>" + f'<div class="dim" style="font-size:13.5px;margin-top:12px">'
-            + t(f"A contrast pair is the same final reply after two contexts that call for opposite reactions. \"Both Good\": pairs (× three embedders) whose two stickers were both rated Good by every judge; "
-                f"\"same sticker\": pairs that received one sticker for both contexts. * additional condition. Model-judged ({judges_note(d)}).",
-                f"대조 쌍은 같은 마지막 답장을 서로 반대의 반응이 필요한 두 맥락 뒤에 둔 것이다. \"둘 다 Good\"은 두 스티커 모두 모든 판정자가 Good으로 본 쌍(× 임베더 3종), "
-                f"\"같은 스티커\"는 두 맥락에 같은 스티커가 나온 쌍의 수다. * 추가 조건. 모델 판정({judges_note(d)}).") + "</div>")
+    width = 520
+    found, sizes = judged(d, "kakao"), d["results"]["sets"]["kakao"]["subsets"]
+    subsets = [("strong", t("strong: reply alone misleads", "strong: 답장만 보면 틀림"), SERIES[0]), ("weak", t("weak: context refines", "weak: 맥락이 구체화"), SERIES[2])]
+    rows = ""
+    for method in METHODS:
+        bars = "".join(f'<div style="display:flex;align-items:center;height:17px"><div style="width:{max(found["methods"][method][subset]["good_rate"] * width, 1):.0f}px;height:12px;background:{color};'
+                       f'border-radius:0 4px 4px 0"></div><div style="padding-left:6px;font-size:13px;font-variant-numeric:tabular-nums">{found["methods"][method][subset]["good_rate"]:.0%}</div></div>'
+                       for subset, _, color in subsets)
+        rows += (f'<div style="display:flex;align-items:center;margin:6px 0"><div style="flex:none;width:372px;font-size:14.5px;padding-right:12px;line-height:1.3">{t(*METHODS[method])}</div>'
+                 f'<div style="flex:1">{bars}</div></div>')
+    key = legend([(f"{label} (n = {sizes[subset]})", color) for subset, label, color in subsets])
+    return (f'<div class="card"><h2>{t("Good rate by screening label", "선별 라벨별 Good 비율")}</h2>{key}{rows}</div>'
+            f'<div class="dim" style="font-size:13.5px;margin-top:12px">'
+            + t(f"The screening label says how far the preceding message changes what the reply means. Model-judged ({judges_note(d)}).",
+                f"선별 라벨은 앞 메시지가 답장의 뜻을 얼마나 바꾸는지를 나타낸다. 모델 판정({judges_note(d)}).") + "</div>")
 
 
 def selection(d):
     outcomes = [("kept nearest", t("kept nearest", "1순위 유지"), "#d5d5d0", "#191919"), ("better", t("changed, rated higher", "변경, 평점 상승"), SERIES[0], "#fff"),
                 ("same rating", t("changed, same rating", "변경, 평점 동일"), "#a9c8ee", "#191919"), ("worse", t("changed, rated lower", "변경, 평점 하락"), SERIES[1], "#fff"),
                 ("no output", t("no output", "출력 실패"), "#8a8a85", "#fff")]
-    counts = {embedder: collections.Counter() for embedder in EMBEDDERS}
+    counts = {embedder: collections.Counter() for embedder in FINAL_EMBEDDERS}
     ten = collections.Counter()
     for name in SETS:
         found = judged(d, name)
-        for embedder in EMBEDDERS:
+        for embedder in FINAL_EMBEDDERS:
             counts[embedder].update(found["selection"][embedder])
         ten.update({key: value for key, value in found["top_ten"].items() if isinstance(value, int)})
     rows = ""
-    for embedder in EMBEDDERS:
+    for embedder in FINAL_EMBEDDERS:
         total = sum(counts[embedder].values())
-        rows += (f'<div style="display:flex;align-items:center;margin:7px 0"><div style="width:130px;font-size:14.5px">{EMBEDDERS[embedder]}</div><div style="flex:1;display:flex;gap:2px">'
+        rows += (f'<div style="display:flex;align-items:center;margin:7px 0"><div style="width:130px;font-size:14.5px">{FINAL_EMBEDDERS[embedder]}</div><div style="flex:1;display:flex;gap:2px">'
                  + "".join(f'<div style="flex:{counts[embedder][key]};min-width:0;background:{color};color:{ink};height:26px;line-height:26px;text-align:center;font-size:13px;'
                            f'font-weight:600;border-radius:3px;overflow:hidden">{counts[embedder][key] if counts[embedder][key] / total >= .05 else ""}</div>'
                            for key, _, color, ink in outcomes if counts[embedder][key]) + "</div></div>")
     left = (f'<div class="card" style="flex:1.25"><h2>{t("What SLM selection did to the generated-query result", "SLM 선택이 생성 질의 결과를 어떻게 바꿨는가")}</h2>'
-            + legend([(label, color) for key, label, color, _ in outcomes if any(counts[embedder][key] for embedder in EMBEDDERS)]) + rows
-            + f'<div class="dim" style="font-size:13.5px;margin-top:10px">{t(f"Conversations (both sets, {sum(counts[TOP].values())} per embedder).", f"대화 수 (두 표본 합계, 임베더당 {sum(counts[TOP].values())}개).")}</div></div>')
+            + legend([(label, color) for key, label, color, _ in outcomes if any(counts[embedder][key] for embedder in FINAL_EMBEDDERS)]) + rows
+            + f'<div class="dim" style="font-size:13.5px;margin-top:10px">{t(f"Conversations ({sum(counts[TOP].values())} per embedder).", f"대화 수 (임베더당 {sum(counts[TOP].values())}개).")}</div></div>')
     bars = "".join(
         f'<div style="margin:9px 0"><div style="font-size:14px">{label}</div><div style="display:flex;align-items:center"><div style="width:{ten[key] / ten["cases"] * 300:.0f}px;height:14px;'
         f'background:{color};border-radius:0 4px 4px 0"></div><div style="padding-left:8px;font-size:14px;font-variant-numeric:tabular-nums">{ten[key]}/{ten["cases"]} ({ten[key] / ten["cases"]:.0%})</div></div></div>'
         for key, label, color in (("with_a_good_sticker", t("a Good sticker among the ten candidates", "후보 10개 안에 Good 스티커가 있음"), "#8a8a85"),
                                   ("nearest_is_good", t("the nearest candidate is Good", "1순위 후보가 Good"), SERIES[0]),
                                   ("selected_is_good", t("the SLM-selected candidate is Good", "SLM이 고른 후보가 Good"), SERIES[0])))
-    right = (f'<div class="card"><h2>{t(f"Was a suitable sticker available? ({EMBEDDERS[TOP]})", f"적합한 스티커가 후보에 있었는가? ({EMBEDDERS[TOP]})")}</h2>{bars}'
+    right = (f'<div class="card"><h2>{t(f"Was a suitable sticker available? ({FINAL_EMBEDDERS[TOP]})", f"적합한 스티커가 후보에 있었는가? ({FINAL_EMBEDDERS[TOP]})")}</h2>{bars}'
              f'<div class="dim" style="font-size:13.5px;margin-top:10px">{t("All ten candidates were rated; Good means every judge said Good.", "후보 10개를 모두 평가했고, Good은 모든 판정자가 Good으로 본 경우다.")}</div></div>')
     return f'<div class="row">{left}{right}</div>'
 
 
 def method_latency(d):
     timing, track = d["results"]["timing"]["ms"], 620
+    seconds = lambda ms: f"{int(ms / 10 + 0.5) / 100:.2f}"  # halves round up, as in the text's tables
     limit = -(-max(timing[f"{method}:all"]["p95_ms"] for method in list(METHODS)[1:]) // 1000)
     axis = "".join(f'<div style="position:absolute;left:{step / limit * track}px;top:0;bottom:0;border-left:1px solid {"#c2c2c2" if step == 0 else "#e7e7e7"}">'
-                   f'<span style="position:absolute;bottom:-22px;left:-20px;width:40px;text-align:center;font-size:13px;color:#666">{step}</span></div>' for step in range(int(limit) + 1))
+                   f'<span style="position:absolute;bottom:-22px;left:-20px;width:40px;text-align:center;font-size:13px;color:#666">{step}</span></div>'
+                   for step in range(0, int(limit) + 1, 1 if limit <= 14 else 2))
     rows = ""
     for method in list(METHODS)[1:]:
         row = timing[f"{method}:all"]
@@ -613,58 +599,25 @@ def method_latency(d):
                  f'<div style="position:relative;width:{track}px;height:32px"><div style="position:absolute;left:0;top:9px;height:14px;width:{max(row["median_ms"] / 1000 / limit * track, 2):.1f}px;'
                  f'background:{SERIES[0]};border-radius:0 4px 4px 0"></div><div style="position:absolute;left:{row["p95_ms"] / 1000 / limit * track - 1:.1f}px;top:5px;width:2px;height:22px;background:#191919"></div>'
                  f'<div style="position:absolute;left:{row["p95_ms"] / 1000 / limit * track + 8:.1f}px;top:5px;font-size:13.5px;white-space:nowrap;font-variant-numeric:tabular-nums">'
-                 f'{row["median_ms"] / 1000:.2f} s <span class="dim">(p95 {row["p95_ms"] / 1000:.2f})</span></div></div></div>')
-    count, done = timing["reply:all"]["n"], timing["generated:all"]["n"]
+                 f'{seconds(row["median_ms"])} s <span class="dim">(p95 {seconds(row["p95_ms"])})</span></div></div></div>')
+    count, done, cases = timing["reply:all"]["n"], timing["generated:all"]["n"], d["results"]["sets"]["kakao"]["cases"]
+    failed = (t(f"; {done} for the two generated-query methods, whose failed requests have no time", f"; 생성 질의를 쓰는 두 방법은 출력 실패를 뺀 {done}건") if done != count else "")
     return (f'<div class="card"><h2>{t("End-to-end time per recommendation", "추천 한 건의 전체 소요 시간")}</h2>'
             f'<div style="position:relative;padding-bottom:6px"><div style="position:absolute;left:340px;width:{track}px;top:0;bottom:6px">{axis}</div><div style="position:relative">{rows}</div></div>'
             f'<div class="dim" style="font-size:13.5px;margin-top:30px">'
-            + t(f"seconds · bar: median, tick: 95th percentile, over {count} requests per method (88 conversations × three embedders; {done} for the two generated-query methods, whose failed requests have no time) · server-side, requests sent one at a time · "
-                "Qwen3.5-4B Q8_0 and the embedder on one RTX A6000. Random needs no model call.",
-                f"초 · 막대는 중앙값, 세로선은 95백분위수, 방법당 요청 {count}건(대화 88개 × 임베더 3종; 생성 질의를 쓰는 두 방법은 출력 실패를 뺀 {done}건) · 서버 측 시간, 요청은 한 번에 하나씩 · "
-                "RTX A6000 한 장에서 Qwen3.5-4B Q8_0과 임베더 실행. 무작위는 모델 호출이 없다.") + "</div></div>")
+            + t(f"seconds · bar: median, tick: 95th percentile, over {count} requests per method ({cases} conversations × three embedders{failed}) · measured at the recommendation server, "
+                "eight requests in flight per embedder; a call the provider rate-limited is retried within the time · Qwen3.5-9B and the embedders are called through a hosted API (OpenRouter), so every time includes the network. Random needs no model call.",
+                f"초 · 막대는 중앙값, 세로선은 95백분위수, 방법당 요청 {count}건(대화 {cases}개 × 임베더 3종{failed}) · 추천 서버에서 잰 시간, 임베더별로 요청 8건을 동시에 보냈고 제공자가 속도 제한으로 거절한 호출은 다시 시도한 시간까지 포함 · "
+                "Qwen3.5-9B와 임베더를 호스팅 API(OpenRouter)로 호출했으므로 모든 시간에 네트워크 왕복이 들어 있다. 무작위는 모델 호출이 없다.") + "</div></div>")
 
 
-EXAMPLE_PAIRS = ["P10", "P06", "P01"]   # one pair where the generated-query methods fit both contexts, one where reply-only does, one where selection fails
 TOP = "bge-m3"
-
-
-def examples(d):
-    records, cases = d["records"], {case["id"]: case for case in d["cases"]["test-cases"]}
-    labels = judged(d, "test")["per_case"]
-    answers = {(row["case"], row["mode"]): row for row in d["runs"]["test-cases"][TOP]}
-    columns = [("reply", "reply", 0), ("context", "context", 0), ("generated", "generate", 0), ("selected", "generate", None)]
-    tone = {"good": ("#257de0", "#fff"), "neutral": ("#d5d5d0", "#191919"), "bad": ("#f47230", "#fff")}
-    cell = "padding:10px 6px;border-top:1px solid #e7e7e7;vertical-align:top"
-    head = (f'<tr><th style="text-align:left;font-size:13px;color:#666;font-weight:400">{t("Conversation (the last line is the reply)", "대화 (마지막 줄이 답장)")}</th>'
-            + "".join(f'<th style="font-size:13px;font-weight:600;padding-bottom:6px;width:150px;line-height:1.25">{t(*METHODS[method]).replace(" + embedding", "").replace(" + 임베딩", "")}</th>' for method, _, _ in columns) + "</tr>")
-    body = ""
-    for pair in EXAMPLE_PAIRS:
-        for case in (case for case in cases.values() if case["pair"] == pair):
-            lines = "".join(f'<div style="{"font-weight:700" if index == len(case["turns"]) - 1 else "color:#555"};font-size:14px;line-height:1.35">'
-                            f'{t("Other" if turn["who"] == "상대" else "Me", turn["who"])}: {esc(turn["text"])}{f"<small>{esc(english)}</small>" if LANG == "en" else ""}</div>'
-                            for index, (turn, english) in enumerate(zip(case["turns"], case["turns_en"])))
-            cells = ""
-            for method, mode, rank in columns:
-                row = answers[case["id"], mode]
-                if "error" in row:
-                    cells += f'<td style="{cell};text-align:center" class="dim">{t("no output", "출력 실패")}</td>'
-                    continue
-                sticker = row["candidates"][rank]["id"] if rank is not None else row["sticker"]["id"]
-                badges = "".join(f'<span style="display:inline-block;border-radius:999px;padding:0 8px;margin:4px 2px 0;font-size:12.5px;font-weight:600;'
-                                 f'background:{tone[label][0]};color:{tone[label][1]}">{label.capitalize()}</span>' for label in labels[case["id"]][f"{method}:{TOP}"].split("/"))
-                cells += f'<td style="{cell};text-align:center"><div style="display:inline-block">{thumb(records[sticker], 96)}</div><div>{badges}</div></td>'
-            body += f'<tr><td style="{cell}"><span class="dim" style="display:block;font-size:13px;line-height:1.35;margin-bottom:3px">{case["id"]} · {esc(t(case["intended_en"], case["intended"]))}</span>{lines}</td>{cells}</tr>'
-    return (f'<div class="card"><table style="border-collapse:collapse;width:100%">{head}{body}</table></div>'
-            f'<div class="dim" style="font-size:13.5px;margin-top:12px">'
-            + t(f"Embedder: {EMBEDDERS[TOP]}. First frame of each sticker. Badges: one label per model judge. The line after the id is the reaction the conversation's author intended; judges did not see it.",
-                f"임베더: {EMBEDDERS[TOP]}. 스티커의 첫 프레임. 배지는 모델 판정자별 라벨이다. id 뒤의 문장은 대화 작성자가 의도한 반응이며 판정자에게는 보여 주지 않았다.") + "</div>")
 
 
 FIGURES = {"fig1-same-message": same_message, "fig2-progression": progression, "fig3-dataset": dataset, "fig4-record": record,
            "fig5-workflows": workflows, "fig6-embedding-agreement": embedding_agreement, "fig7-dev-cases": dev_cases,
            "fig8-latency": latency, "fig9-final-ratings": final_ratings, "fig10-by-embedder": by_embedder,
-           "fig11-context": context_effect, "fig12-selection": selection, "fig13-method-latency": method_latency,
-           "fig14-examples": examples}
+           "fig11-context": context_effect, "fig12-selection": selection, "fig13-method-latency": method_latency}
 
 if __name__ == "__main__":
     wanted = sys.argv[1] if len(sys.argv) > 1 else ""
