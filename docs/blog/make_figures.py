@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SNAPSHOT = ROOT / "datasets" / "strata-2026-11-30"
 CATALOG = {"packages": 100, "rows": 8245, "images": 8218}   # data/week/summary.json, 2026-11-12 crawl
 EMBEDDERS = {"bge-m3": "BGE-M3", "me5-large": "mE5-large", "qwen3-emb-0.6b": "Qwen3-Emb-0.6B"}   # figures 6-8: the development runs
-FINAL_EMBEDDERS = {"bge-m3": "BGE-M3", "me5-large": "mE5-large", "qwen3-emb-4b": "Qwen3-Emb-4B"}  # figures 9-13: the final comparison (hosted)
+FINAL_EMBEDDERS = {"bge-m3": "BGE-M3", "me5-large": "mE5-large", "qwen3-emb-0.6b": "Qwen3-Emb-0.6B"}  # figures 9-13: the final comparison
 PAIRS = list(itertools.combinations(EMBEDDERS, 2))
 SERIES = ["#257de0", "#f47230", "#00b894"]                   # validated: dataviz palette slots 1-3
 WIDTH, SCALE, BACKGROUND = 1200, 2, "#fbfbf9"
@@ -327,7 +327,7 @@ def workflows(d):
         + "</div>")
     legend = (f'<div class="dim" style="font-size:14px;margin-top:16px"><span class="swatch" style="background:#f47230"></span>'
               f'{t("SLM step (Qwen3.5-9B)", "SLM 단계 (Qwen3.5-9B)")}<span class="swatch" style="background:#257de0"></span>'
-              f'{t("embedding step (BGE-M3, mE5-large or Qwen3-Emb-4B; one index per embedder)", "임베딩 단계 (BGE-M3, mE5-large, Qwen3-Emb-4B 중 하나; 임베더마다 색인 하나)")}'
+              f'{t("embedding step (BGE-M3, mE5-large or Qwen3-Emb-0.6B; one index per embedder)", "임베딩 단계 (BGE-M3, mE5-large, Qwen3-Emb-0.6B 중 하나; 임베더마다 색인 하나)")}'
               f'<div style="margin-top:6px">{t("① Random draws a sticker from the same catalog with a fixed seed and calls no model. ④ and ⑤ share one generated record and its ten candidates; ③ and ＋ share theirs. ＋ is the demo&#39;s second workflow, reported as an additional condition.", "① 무작위는 같은 카탈로그에서 고정 시드로 스티커를 뽑으며 모델을 호출하지 않는다. ④와 ⑤는 생성 레코드 하나와 그 후보 10개를, ③과 ＋는 같은 후보를 공유한다. ＋는 데모의 두 번째 워크플로로, 추가 조건으로 보고한다.")}</div></div>')
     return f'<div class="card">{grid}{legend}</div>'
 
@@ -605,10 +605,11 @@ def method_latency(d):
     return (f'<div class="card"><h2>{t("End-to-end time per recommendation", "추천 한 건의 전체 소요 시간")}</h2>'
             f'<div style="position:relative;padding-bottom:6px"><div style="position:absolute;left:340px;width:{track}px;top:0;bottom:6px">{axis}</div><div style="position:relative">{rows}</div></div>'
             f'<div class="dim" style="font-size:13.5px;margin-top:30px">'
-            + t(f"seconds · bar: median, tick: 95th percentile, over {count} requests per method ({cases} conversations × three embedders{failed}) · measured at the recommendation server, "
-                "eight requests in flight per embedder; a call the provider rate-limited is retried within the time · Qwen3.5-9B and the embedders are called through a hosted API (OpenRouter), so every time includes the network. Random needs no model call.",
-                f"초 · 막대는 중앙값, 세로선은 95백분위수, 방법당 요청 {count}건(대화 {cases}개 × 임베더 3종{failed}) · 추천 서버에서 잰 시간, 임베더별로 요청 8건을 동시에 보냈고 제공자가 속도 제한으로 거절한 호출은 다시 시도한 시간까지 포함 · "
-                "Qwen3.5-9B와 임베더를 호스팅 API(OpenRouter)로 호출했으므로 모든 시간에 네트워크 왕복이 들어 있다. 무작위는 모델 호출이 없다.") + "</div></div>")
+            + t(f"seconds · bar: median, tick: 95th percentile, over {count} requests per method ({cases} conversations × BGE-M3 and mE5-large{failed}) · measured at the recommendation server, "
+                "eight requests in flight per embedder; a call the provider rate-limited is retried within the time · Qwen3.5-9B and these two embedders are called through a hosted API (OpenRouter), so every time includes the network. "
+                "Qwen3-Emb-0.6B ran on a laptop GPU and is not timed here. Random needs no model call.",
+                f"초 · 막대는 중앙값, 세로선은 95백분위수, 방법당 요청 {count}건(대화 {cases}개 × BGE-M3·mE5-large{failed}) · 추천 서버에서 잰 시간, 임베더별로 요청 8건을 동시에 보냈고 제공자가 속도 제한으로 거절한 호출은 다시 시도한 시간까지 포함 · "
+                "Qwen3.5-9B와 이 두 임베더를 호스팅 API(OpenRouter)로 호출했으므로 모든 시간에 네트워크 왕복이 들어 있다. Qwen3-Emb-0.6B는 노트북 GPU에서 돌려 여기서 빠졌다. 무작위는 모델 호출이 없다.") + "</div></div>")
 
 
 TOP = "bge-m3"

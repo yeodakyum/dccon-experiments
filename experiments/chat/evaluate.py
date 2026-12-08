@@ -1,8 +1,8 @@
 """Rate what each method recommended, blind to the method, and score the ratings.
 
-    python experiments/chat/evaluate.py sheets kakao        # numbered rating sheets and key.json
-    python experiments/chat/evaluate.py prompt              # the judge's instructions
-    python experiments/chat/evaluate.py judge NAME MODEL    # a model judge through OpenRouter (OPENROUTER_API_KEY)
+    python experiments/chat/evaluate.py sheets kakao [EMBEDDER]       # numbered rating sheets and key.json
+    python experiments/chat/evaluate.py prompt                        # the judge's instructions
+    python experiments/chat/evaluate.py judge NAME MODEL [EMBEDDER]   # a model judge through OpenRouter (OPENROUTER_API_KEY)
     python experiments/chat/evaluate.py human               # <rating>/human.html: the same sheets for people to rate
     python experiments/chat/evaluate.py score               # experiments/results/chat/final-results.json
 
@@ -25,7 +25,8 @@ TOP_TEN embedder all ten stickers the SLM selected from are rated too, to tell "
 retrieved" from "something suitable was retrieved and not selected".
 
 `sheets` draws each conversation with every sticker to rate, shuffled and numbered, PAGE per image;
-byte-identical images get one number. A judge sees only the sheets and writes
+byte-identical images get one number. With EMBEDDER (one of OWN_SHEETS) the sheets hold only that
+embedder's stickers, in <rating>-<EMBEDDER>/, and `score` takes its methods' labels from there. A judge sees only the sheets and writes
 <rating>/ratings-<judge>.json as {case: {number: {"label": ...}}}. `judge` sends each
 conversation's sheets to MODEL in one request (THREADS at once, answers kept per conversation under
 <rating>/NAME/ so a stopped run resumes). `human` writes a page on which a person rates the same sheets
@@ -58,7 +59,9 @@ SETS = {
     "kakao": {"cases": ROOT / "data" / "kakao" / "cases-256.jsonl", "runs": ROOT / "data" / "kakao" / "runs-256",
               "rating": ROOT / "data" / "kakao" / "rating-256", "sheets": ROOT / "data" / "kakao" / "rating-256" / "sheets"},
 }
-EMBEDDERS = ("bge-m3", "me5-large", "qwen3-emb-4b")
+EMBEDDERS = ("bge-m3", "me5-large", "qwen3-emb-0.6b")
+OWN_SHEETS = ("qwen3-emb-0.6b",)  # rated on sheets of its own (<rating>-<embedder>/), after the others were rated
+TIMED = ("bge-m3", "me5-large")   # the pooled times: hosted embedders (qwen3-emb-0.6b ran on a laptop GPU, one encode at a time)
 METHODS = ("random", "reply", "context", "generated", "selected", "pick")
 TOP_TEN = "bge-m3"       # the demo's embedder
 SEED, DRAWS = 1113, 3    # configs/common.yaml seed; random stickers per conversation
@@ -179,16 +182,22 @@ def screenshot(page_html, out, width=1120):
     shot.crop((0, 0, shot.width, min(shot.height, bottom + 16))).save(out, optimize=True)
 
 
-def sheets(name, records):
+def rating(name, embedder=None):
+    """Where the set's sheets, key and ratings are: one folder, and one more per OWN_SHEETS embedder."""
+    return SETS[name]["rating"] if embedder is None else SETS[name]["rating"].with_name(f"{SETS[name]['rating'].name}-{embedder}")
+
+
+def sheets(name, records, embedder=None):
     cases, systems, ten, _ = recommendations(name, records)
-    where = SETS[name]
+    where = {"rating": rating(name, embedder), "sheets": rating(name, embedder) / "sheets"}
     shutil.rmtree(where["sheets"], ignore_errors=True)
     where["sheets"].mkdir(parents=True)
-    where["rating"].mkdir(parents=True, exist_ok=True)
-    shuffle = random.Random(f"{SEED}-{name}-sheets")
+    shuffle = random.Random(f"{SEED}-{name}-sheets" if embedder is None else f"{SEED}-{name}-{embedder}-sheets")
+    mine = lambda system: system.split(":")[-1] == embedder if embedder else system.split(":")[-1] not in OWN_SHEETS
     key, pages = {}, []
     for case in cases:
-        stickers = sorted((set(systems[case["id"]].values()) | set(ten.get(case["id"], []))) - {None})
+        stickers = {sticker for system, sticker in systems[case["id"]].items() if mine(system)}
+        stickers = sorted((stickers | (set() if embedder else set(ten.get(case["id"], [])))) - {None})
         shuffle.shuffle(stickers)
         key[case["id"]] = {str(number): sticker for number, sticker in enumerate(stickers, 1)}
         turns = "".join(f"<div>{turn['who']}: {html.escape(turn['text'])}</div>" for turn in case["turns"][:-1])
@@ -210,9 +219,9 @@ def sheets(name, records):
     print(f"{name}: {len(cases)} conversations, {sum(map(len, key.values()))} stickers to rate, {len(pages)} sheets in {where['sheets']}")
 
 
-def judge(name, judge_name, model, effort=None):
+def judge(name, judge_name, model, embedder=None):
     """Rate every conversation's sheets with `model` through OpenRouter and write ratings-<judge_name>.json."""
-    where = SETS[name]
+    where = {"rating": rating(name, embedder), "sheets": rating(name, embedder) / "sheets"}
     key = json.loads((where["rating"] / "key.json").read_text())
     folder = where["rating"] / judge_name
     folder.mkdir(exist_ok=True)
@@ -231,7 +240,7 @@ def judge(name, judge_name, model, effort=None):
                                             'sheet(s). Return JSON: one object per number in "ratings", each with its "number".'}]
         content += [{"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(page.read_bytes()).decode(), "detail": "high"}}
                     for page in pages]
-        body = {"model": model, "messages": [{"role": "user", "content": content}], **({"reasoning": {"effort": effort}} if effort else {}),
+        body = {"model": model, "messages": [{"role": "user", "content": content}],
                 "response_format": {"type": "json_schema", "json_schema": {"name": "ratings", "strict": True, "schema": schema}},
                 "provider": {"data_collection": "deny", "require_parameters": True},  # no provider that keeps prompts for training
                 "usage": {"include": True}, "max_tokens": 8000}  # a bound: OpenRouter holds credit for the largest possible answer
@@ -377,14 +386,23 @@ def agreement(first, second):
 
 def score_set(name, records):
     cases, systems, all_ten, rows = recommendations(name, records)
-    where = SETS[name]
-    number = {case: {sticker: n for n, sticker in numbers.items()} for case, numbers in json.loads((where["rating"] / "key.json").read_text()).items()}
-    judges = {}
-    for path in sorted(where["rating"].glob("ratings-*.json")):
-        judge_name = path.stem.removeprefix("ratings-")  # a model's name may hold dots; people's files are human.<name>
-        mine = judges.setdefault("human" if judge_name.startswith("human") else judge_name, {})
-        for case, rated in json.loads(path.read_text()).items():
-            mine.setdefault(case, {}).update({n: answer["label"] for n, answer in rated.items()})
+    # An OWN_SHEETS embedder's stickers are read from its own sheets: its systems hold (embedder, sticker), its numbers "embedder/n".
+    for found in systems.values():
+        for system, sticker in found.items():
+            if system.split(":")[-1] in OWN_SHEETS and sticker:
+                found[system] = (system.split(":")[-1], sticker)
+    used = {case: set(found.values()) | set(all_ten.get(case, [])) for case, found in systems.items()}
+    number, judges = {}, {}
+    for embedder in (None, *OWN_SHEETS):
+        tag = lambda n: n if embedder is None else f"{embedder}/{n}"
+        for case, numbers in json.loads((rating(name, embedder) / "key.json").read_text()).items():
+            number.setdefault(case, {}).update({sticker if embedder is None else (embedder, sticker): tag(n) for n, sticker in numbers.items()
+                                                if (sticker if embedder is None else (embedder, sticker)) in used[case]})
+        for path in sorted(rating(name, embedder).glob("ratings-*.json")):
+            judge_name = path.stem.removeprefix("ratings-")  # a model's name may hold dots; people's files are human.<name>
+            mine = judges.setdefault("human" if judge_name.startswith("human") else judge_name, {})
+            for case, rated in json.loads(path.read_text()).items():
+                mine.setdefault(case, {}).update({tag(n): answer["label"] for n, answer in rated.items()})
     # A model judge rates every conversation. People ("human") may rate some: they are scored on the conversations they finished.
     covered = {judge: {case for case in number if all(n in rated.get(case, {}) for n in number[case].values())} for judge, rated in judges.items()}
     for judge in judges:
@@ -452,7 +470,7 @@ def timing(rows):
             if row["mode"] == "pick":
                 chose[f"pick:{embedder}"][row["slm"]["choice"]] += 1
     for method in METHODS[1:]:
-        took[method, "all"] = [value for embedder in EMBEDDERS for value in took[method, embedder]]
+        took[method, "all"] = [value for embedder in TIMED for value in took[method, embedder]]
     cut = lambda values: {"n": len(values), "median_ms": round(statistics.median(values)), "p95_ms": round(sorted(values)[int(len(values) * 0.95)])}
     return {"requests": len(rows), "failed": dict(failed), "ms": {f"{method}:{embedder}": cut(values) for (method, embedder), values in took.items()},
             "chosen_rank": {system: dict(sorted(ranks.items())) for system, ranks in chose.items()}}
@@ -479,11 +497,12 @@ if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else ""
     if command == "prompt":
         sys.exit(print(JUDGE_PROMPT))
-    if command == "judge" and len(sys.argv) in (4, 5):  # judge NAME MODEL [reasoning effort]
+    if command == "judge" and len(sys.argv) in (4, 5) and sys.argv[4:] in ([], *([e] for e in OWN_SHEETS)):  # judge NAME MODEL [EMBEDDER]
         sys.exit(judge("kakao", *sys.argv[2:]))
     if command == "human":
         sys.exit(human("kakao"))
-    if command not in ("sheets", "score") or (command == "sheets" and sys.argv[2:] not in ([name] for name in SETS)):
+    if command not in ("sheets", "score") or (command == "sheets" and (sys.argv[2:3] not in ([name] for name in SETS)
+                                                                    or sys.argv[3:] not in ([], *([e] for e in OWN_SHEETS)))):
         sys.exit(__doc__)
     annotations = {row["id"]: row for row in jsonl(ROOT / "datasets" / "strata-2026-11-30" / "annotations.jsonl")}
-    sheets(sys.argv[2], annotations) if command == "sheets" else score(annotations)
+    sheets(*sys.argv[2:3], annotations, *sys.argv[3:]) if command == "sheets" else score(annotations)

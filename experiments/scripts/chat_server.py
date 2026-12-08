@@ -151,8 +151,8 @@ class Recommender:
     def __init__(self, args):
         self.common = yaml.safe_load((CONFIGS / "common.yaml").read_text(encoding="utf-8"))
         config = yaml.safe_load((CONFIGS / "embedders.yaml").read_text(encoding="utf-8"))["models"][args.embedder]
-        if args.device != "cuda":  # a laptop: full precision (half is a GPU setting) and small batches
-            config = {**config, "dtype": "float32"}
+        if args.device != "cuda":  # a laptop: small batches, and full precision without a GPU (half suits a Mac's GPU too)
+            config = {**config, "dtype": "float32"} if args.device == "cpu" else config
             self.common["encoding"]["batch_size"] = 16
         self.embedder, self.slm_url, self.slm_model = args.embedder, args.slm_url.rstrip("/"), args.slm_model
         with (args.snapshot / "annotations.jsonl").open(encoding="utf-8") as stream:
@@ -355,6 +355,7 @@ def main():
         return
     Handler.recommender = recommender
     print(f"serving on {args.host}:{args.port}", flush=True)
+    ThreadingHTTPServer.request_queue_size = 64  # the default backlog of 5 resets connections when run_cases sends many at once
     ThreadingHTTPServer((args.host, args.port), Handler).serve_forever()
 
 
