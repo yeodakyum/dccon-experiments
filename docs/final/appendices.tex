@@ -45,7 +45,7 @@ For GIFs, the final input-description paragraph is replaced with:
 
 \subsection{Validation-feedback retries}\label{validation-feedback-retries}
 
-When validation fails, the reported error is appended and a complete replacement JSON object is requested, for example:
+When validation fails, the retry appends the reported error and asks for a complete replacement JSON object, for example:
 
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
 이전 응답의 검증 오류: Need exactly ten distinct single-line examples
@@ -65,6 +65,9 @@ When validation fails, the reported error is appended and a complete replacement
 Setting & Value \\
 \midrule
 Model & Qwen3.8-Flash-Next IQ3\_S \\
+GPU & NVIDIA RTX 3090 (24 GB VRAM) \\
+RAM & About 64 GB \\
+CPU & AMD Ryzen 9 5950X \\
 Temperature & 0 \\
 Maximum output tokens & 3,000 \\
 Thinking & Disabled \\
@@ -81,7 +84,7 @@ Validation checks JSON parsing and required field types, nonempty visual and sen
 
 \section{Context-Shift Screening Prompts}\label{context-shift-screening-prompts}
 
-Screening uses separate reply-only and context-aware calls, so the reply-only interpretation never receives the preceding message. The screening model is Claude Haiku 5.5 with reasoning effort none.
+Screening makes separate reply-only and context-aware calls to Claude Haiku 5.5 with reasoning effort none, so the reply-only interpretation never receives the preceding message.
 
 \subsection{Reply-only interpretation}\label{reply-only-interpretation}
 
@@ -146,8 +149,6 @@ A pair first judged same or none is not judged again, and any other pair receive
 
 \section{SLM Recommendation Prompts}\label{slm-recommendation-prompts}
 
-The SLM prompts of the final comparison are reproduced in their original Korean.
-
 \subsection{Generated-record prompt}\label{generated-record-prompt}
 
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
@@ -185,7 +186,7 @@ The output schema restricts the choice to an available candidate number.
 
 \subsection{Settings}\label{prototype-settings}
 
-Table~\ref{tab:slm-settings} lists the SLM settings. Measured time includes retries of failed calls.
+The SLM runs with the settings in Table~\ref{tab:slm-settings}, and measured time includes retries of failed calls.
 
 \begin{table}[t]
 \caption{SLM settings in the final comparison}\label{tab:slm-settings}
@@ -237,7 +238,7 @@ KURE-v2 & 128 per token & Late interaction \\
 
 \subsection{Final-comparison index and embedders}\label{final-comparison-index-and-embedders}
 
-Each record-index document is the whole annotation record as text, one line per field headed by a Korean field name, in this order: sender intent, suitable contexts, contexts to avoid, tone, reactions with their evidence, emotions with their evidence, example messages, text in the image, and visual description. Empty fields are left out, and a record written by the SLM is turned into text the same way. Search scores all 6,504 L2-normalized vectors by inner product and skips any sticker whose image is byte-identical to one already ranked, so the ten candidates are ten different images. Table~\ref{tab:hosted-embedders} lists the three embedders.
+Each record-index document is the whole annotation record as text, one line per field headed by a Korean field name, in this order: sender intent, suitable contexts, contexts to avoid, tone, reactions with their evidence, emotions with their evidence, example messages, text in the image, and visual description. Empty fields are left out, and a record written by the SLM is turned into text the same way. Search scores all 6,504 L2-normalized vectors of an embedder (Table~\ref{tab:hosted-embedders}) by inner product and skips any sticker whose image is byte-identical to one already ranked, so the ten candidates are ten different images.
 
 \begin{table}[t]
 \caption{Embedders in the final comparison}\label{tab:hosted-embedders}
@@ -258,7 +259,7 @@ Multilingual E5-large receives \texttt{query:} or \texttt{passage:}, each follow
 
 \subsection{Conversation sampling and selection}\label{conversation-sampling}
 
-The 256 conversations of the final comparison, 128 strong and 128 weak, are selected from the retained pool in four steps.
+The 256 conversations of the final comparison are selected from the retained pool in four steps.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -267,7 +268,7 @@ The 256 conversations of the final comparison, 128 strong and 128 weak, are sele
 \item
   Scoring. Claude Fable 5.2 scores all 753 eligible strong pairs and 1,000 weak pairs drawn at random (750 with seed 1113 and 250 with seed 1114), with the strong/weak label hidden. Each pair receives the four scores of Table~\ref{tab:case-screening}.
 \item
-  Gate. A pair passes when connected = 2, reaction = 2, clean = 1, and context $\geq 1$. Of the 1,753 scored pairs, 336 pass: 162 strong and 174 weak.
+  Filter. A pair passes when connected = 2, reaction = 2, clean = 1, and context $\geq 1$. Of the 1,753 scored pairs, 336 pass: 162 strong and 174 weak.
 \item
   Final choice. The same model reads every pair that passes and keeps 128 strong and 128 weak. It leaves out pairs about death, crime, disaster, or suicide, pairs whose link between message and reply is still ambiguous, and near-duplicates from the same conversation.
 \end{enumerate}
