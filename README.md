@@ -19,7 +19,9 @@
 - [Technical appendices](docs/final/appendices.tex)
 - [About the PDF](#about-the-pdf)
 
-[IEEE-format PDF](docs/submission/read-the-room.pdf) · [LaTeX source](docs/final/final-blog-structure.tex) · [Dataset access](docs/PUBLIC_DATASET_ACCESS.md) · Video: coming soon
+[IEEE-format PDF](docs/submission/read-the-room.pdf) · [LaTeX source](docs/final/final-blog-structure.tex) · [Dataset access](docs/PUBLIC_DATASET_ACCESS.md) · [Video](https://pub-f4a951017f0947809066cb604e7fdb81.r2.dev/dccon/dccon.mp4)
+
+<video src="https://pub-f4a951017f0947809066cb604e7fdb81.r2.dev/dccon/dccon.mp4" controls width="100%"></video>
 
 In online chats, a sticker often carries more of the reaction than the message next to it, and choosing one depends on what the sender means. We build a recommender for DCCON, the community-made meme stickers of DCInside, and test it on conversations where the earlier message changes what a reply means.
 
@@ -355,6 +357,8 @@ The main comparisons hold for each judge:
 **Different communities.** KakaoChatData replies come from women in their twenties ([KakaoChatData documentation](https://github.com/Ludobico/KakaoChatData#kakaodata)), while [DCInside’s 2026 audience report](https://nstatic.dcinside.com/ad/2026/pptfile/2026_dcinside_ad.pdf#page=6) gives a site-wide split of 55% men and 45% women that varies by forum. The chats and the sticker catalog may differ in slang, tone, and references.
 
 **Synthetic annotations.** The records contain semantic errors. Repeated messages and duplicate images also mean that record counts overstate the amount of independent content.
+
+**Meme knowledge.** The annotation model, the SLM, and the judges may lack community-specific meme knowledge. A sticker’s conventional use can depend on references, irony, and shared habits that aren’t visible in the image and that shift over time, and we didn’t test how much of this the models know (Section VI).
 
 **Curated two-turn data.** Language models screened and chose the 256 pairs, and concrete human evaluations were not performed. They are clear, context-dependent exchanges rather than a sample of Kakao chat in general, and each gives only one message of context.
 

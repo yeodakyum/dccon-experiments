@@ -79,7 +79,7 @@ sticker recommendation, Korean conversational context, synthetic annotations, em
 \end{IEEEkeywords}
 
 \noindent\href{https://github.com/yeodakyum/dccon-experiments}{Project code, data, and experiment records} \textperiodcentered{}
-\repo{docs/PUBLIC_DATASET_ACCESS.md}{Dataset access} \textperiodcentered{} Video: coming soon.
+\repo{docs/PUBLIC_DATASET_ACCESS.md}{Dataset access} \textperiodcentered{} \href{https://pub-f4a951017f0947809066cb604e7fdb81.r2.dev/dccon/dccon.mp4}{Video}.
 
 \section{Introduction}\label{introduction}
 
@@ -521,6 +521,8 @@ The main comparisons hold for each judge:
 \para{Different communities.} KakaoChatData replies come from women in their twenties~\cite{kakao}, while DCInside's 2026 audience report~\cite{dcinside} gives a site-wide split of 55\% men and 45\% women that varies by forum. The chats and the sticker catalog may differ in slang, tone, and references.
 
 \para{Synthetic annotations.} The records contain semantic errors. Repeated messages and duplicate images also mean that record counts overstate the amount of independent content.
+
+\para{Meme knowledge.} The annotation model, the SLM, and the judges may lack community-specific meme knowledge. A sticker's conventional use can depend on references, irony, and shared habits that aren't visible in the image and that shift over time, and we didn't test how much of this the models know (Section VI).
 
 \para{Curated two-turn data.} Language models screened and chose the 256 pairs, and concrete human evaluations were not performed. They are clear, context-dependent exchanges rather than a sample of Kakao chat in general, and each gives only one message of context.
 

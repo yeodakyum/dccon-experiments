@@ -19,7 +19,9 @@
 - [기술 부록](docs/final/appendices.tex)
 - [PDF 정보](#pdf-정보)
 
-[IEEE 형식 PDF](docs/submission/read-the-room.pdf) · [LaTeX 원본](docs/final/final-blog-structure.tex) · [데이터셋 접근](docs/PUBLIC_DATASET_ACCESS.md) · 영상: 준비 중
+[IEEE 형식 PDF](docs/submission/read-the-room.pdf) · [LaTeX 원본](docs/final/final-blog-structure.tex) · [데이터셋 접근](docs/PUBLIC_DATASET_ACCESS.md) · [영상](https://pub-f4a951017f0947809066cb604e7fdb81.r2.dev/dccon/dccon.mp4)
+
+<video src="https://pub-f4a951017f0947809066cb604e7fdb81.r2.dev/dccon/dccon.mp4" controls width="100%"></video>
 
 온라인 채팅에서 스티커는 옆의 메시지보다 많은 것을 전할 때가 많고, 어떤 스티커를 고를지는 보내는 사람의 뜻에 달려 있다. 본 연구는 DCInside 이용자들이 만드는 밈 스티커인 DCCON의 추천 시스템을 만들고, 앞 메시지가 답장의 의미를 바꾸는 대화에서 시험한다.
 
@@ -374,6 +376,8 @@ BGE-M3 후보 10개 전체의 평가를 보면, 검색은 대개 적합한 스�
 DCCON 스티커를 다른 환경의 대화로 시험했다. KakaoChatData의 답장은 20대 여성이 보낸 것이고([KakaoChatData 문서](https://github.com/Ludobico/KakaoChatData#kakaodata)), [DCInside 2026년 이용자 보고서](https://nstatic.dcinside.com/ad/2026/pptfile/2026_dcinside_ad.pdf#page=6)는 사이트 전체 성비를 남성 55%, 여성 45%로 제시하며 이 비율은 게시판마다 다르다. 채팅과 스티커 카탈로그는 은어, 어조, 참조 대상이 다를 수 있다.
 
 합성 주석에는 의미 오류가 있다. 반복된 메시지와 중복 이미지 때문에 레코드 수는 독립적인 내용의 양을 실제보다 크게 보이게 한다.
+
+주석 모델, SLM, 판정자 모두 커뮤니티 고유의 밈 지식이 부족할 수 있다. 스티커의 관습적 쓰임은 이미지에 보이지 않고 시간에 따라 바뀌는 참조, 반어, 공유된 습관에 달려 있을 수 있으며, 모델이 이를 얼마나 아는지는 시험하지 않았다(VI절).
 
 대화 256개는 언어 모델이 선별하고 골랐으며 사람이 검토하지 않았다. 이 쌍들은 분명하고 맥락에 의존하는 대화로, 카카오 대화 일반의 표본이 아니며 맥락은 앞 메시지 하나뿐이다. KakaoChatData는 재배포할 수 없어 쌍과 방법별 출력을 공개하지 않았으므로, 독자는 수치 뒤의 사례를 확인할 수 없다.
 
