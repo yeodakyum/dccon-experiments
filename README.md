@@ -171,12 +171,12 @@ The retained pool is 12.57% of the screened pairs. The labels are model judgment
 
 The final comparison runs six methods on the same conversations, and each returns one sticker per conversation. Context+Pick, the second workflow of the demo below, is reported as an extra condition.
 
-The test set is 256 two-turn pairs from the pool of Section III.C, 128 strong and 128 weak. Because many pooled pairs don’t connect, a language model selected them in four steps:
+The test set is 256 two-turn pairs—128 strong and 128 weak—selected from the Claude Haiku 5.5 pool of Section III.C. Because many pooled pairs don’t connect, we narrowed the pool and had Claude Fable 5.2 select the final 256 in four steps:
 
 1. Keep replies of 2 to 40 characters with no slash delimiter in either message: 753 strong and 6,883 weak pairs.
-2. Claude Fable 5.2 scored all 753 strong pairs and 1,000 random weak pairs on whether the reply clearly answers this message (connected, 0–2), whether it carries a reaction a sticker could express (reaction, 0–2), whether the message changes what it means (context, 0–2), and whether it is free of personal details, and broken text (clean, 0–1).
-3. A pair passes with connected 2, reaction 2, clean 1, and context at least 1: 336 of the 1,753 (162 strong, 174 weak).
-4. The same model read the 336 and kept 128 of each, leaving out pairs about death, crime, disaster, or suicide, links that were still ambiguous, and near-duplicates from one conversation.
+2. Have Claude Fable 5.2 score all 753 strong pairs and 1,000 random weak pairs on whether the reply clearly answers the previous message (connected, 0–2), carries a reaction a sticker could express (reaction, 0–2), changes meaning with context (context, 0–2), and is free of personal details and broken text (clean, 0–1).
+3. Keep pairs with connected 2, reaction 2, clean 1, and context at least 1: 336 of the 1,753 pairs (162 strong, 174 weak).
+4. Have Claude Fable 5.2 review the 336 passing pairs and select the final 128 strong and 128 weak pairs, leaving out pairs about death, crime, disaster, or suicide, links that were still ambiguous, and near-duplicates from the same conversation.
 
 All embedding methods search one index per embedder, with one document per sticker built from its whole record. The embedders are the three picked in Section IV.C: [BGE-M3](https://arxiv.org/abs/2402.03216), [multilingual E5-large](https://arxiv.org/abs/2402.05672), and [Qwen3-Embedding-0.6B](https://arxiv.org/abs/2506.05176). The SLM is Qwen3.5-9B, with reasoning off and temperature zero, and it sees the whole conversation.
 
