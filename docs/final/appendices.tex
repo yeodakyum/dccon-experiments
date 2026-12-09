@@ -1,8 +1,8 @@
 \section{Sticker Annotation Prompt}\label{sticker-annotation-prompt}
 
-The following is the initial static-image prompt preserved in the generated dataset's prompt archive. Prompts are reproduced in their original Korean. Retry requests could append validation feedback; those variants are preserved separately in the \href{https://github.com/yeodakyum/dccon-experiments/blob/main/datasets/strata-2026-11-30/prompts.jsonl}{exact prompt archive}.
+Prompts are reproduced in their original Korean.
 
-\subsection{Initial annotation prompt}\label{initial-annotation-prompt}
+\subsection{Static-image prompt}\label{initial-annotation-prompt}
 
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
 # 최종 주석 프롬프트 v1
@@ -36,131 +36,52 @@ The following is the initial static-image prompt preserved in the generated data
 
 \subsection{GIF input variation}\label{gif-input-variation}
 
-For GIFs, the final input-description paragraph was replaced with:
+For GIFs, the final input-description paragraph is replaced with:
 
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
 입력 설명:
 같은 GIF를 누적 재생 시간 0·25·50·75·100%에서 뽑은 PNG 스트립. 왼쪽부터 시간순이며 백분율은 자막이 아니다. 표본 사이 동작은 추측하지 않는다.
 \end{Verbatim}
 
-The original GIF was retained for display. The model received a sparse frame strip, so events occurring between sampled frames could be missed.
-
 \subsection{Validation-feedback retries}\label{validation-feedback-retries}
 
-When validation failed, the client appended the reported error and requested a complete replacement JSON object. One archived example is:
+When validation fails, the reported error is appended and a complete replacement JSON object is requested, for example:
 
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
 이전 응답의 검증 오류: Need exactly ten distinct single-line examples
 전체 JSON을 다시 작성하고 예문 10개와 허용 감정명을 점검하라.
 \end{Verbatim}
 
-The published archive contains 246 distinct prompt texts associated with saved records, including input variations and corrective requests.
-
 \section{Generation Settings, Validation, and Provenance}\label{generation-settings-validation-and-provenance}
 
-\subsection{Main Strata configuration}\label{main-strata-configuration}
+\subsection{Settings}\label{main-strata-configuration}
 
 \begin{table}[t]
-\caption{Local annotation settings}
+\caption{Annotation settings}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.44\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
-Setting & Recorded value \\
+Setting & Value \\
 \midrule
-Application & Strata desktop \\
-API & Local OpenAI-compatible chat completions \\
-Model ID & iq3\_s \\
-API-reported model & Qwen3.8-Flash-Next IQ3\_S \\
+Model & Qwen3.8-Flash-Next IQ3\_S \\
 Temperature & 0 \\
 Maximum output tokens & 3,000 \\
 Thinking & Disabled \\
-Reasoning effort & Explicitly none in later main runs \\
-Streaming & Disabled \\
-Concurrency & One image request at a time \\
 Maximum attempts & Three per image \\
-Sampling seed & 42 for early image selection \\
-Inference seed & Not explicitly set \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The later main-run request settings were:
+GIF frames are placed left to right, the last being the final frame before the loop restarts. The model receives only the image, without package titles.
 
-\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
-{
-  "model": "iq3_s",
-  "temperature": 0,
-  "max_tokens": 3000,
-  "stream": false,
-  "chat_template_kwargs": {
-    "enable_thinking": false
-  },
-  "reasoning_effort": "none"
-}
-\end{Verbatim}
+\subsection{Validation and provenance}\label{structural-validation}
 
-The first 1,000-image run explicitly disabled thinking but omitted reasoning\_effort. The saved successful responses report zero reasoning tokens.
-
-The generation machine used Windows 11, an AMD Ryzen 9 5950X, approximately 64 GB RAM, and an RTX 3090 with 24 GB VRAM. Generation ended early because of an unexpected hardware failure, leaving the fixed experimental catalog of 6,504 successfully annotated records.
-
-Exact setting variants are preserved in \href{https://github.com/yeodakyum/dccon-experiments/blob/main/datasets/strata-2026-11-30/model-settings.json}{model-settings.json}.
-
-\subsection{Image preparation}\label{image-preparation}
-
-Static images were decoded, composited onto white where transparent, and converted to RGB PNG inputs. Original image bytes were preserved.
-
-GIF frames were selected by cumulative playback time at 0\%, 25\%, 50\%, 75\%, and 100\%, then arranged left to right. The final sample corresponded to the last frame before loop wrap. Original-image and model-input hashes were recorded separately.
-
-Package titles and earlier annotations were not supplied as visual evidence.
-
-\subsection{Structural validation}\label{structural-validation}
-
-Validation checked:
-
-\begin{itemize}
-\item
-  JSON parsing and required field types.
-\item
-  Nonempty visual and sender-intent descriptions.
-\item
-  Reaction and emotion entry limits.
-\item
-  Permitted emotion labels and duplicate labels.
-\item
-  Usage-array limits.
-\item
-  Exactly ten single-line examples.
-\item
-  Duplicate examples after text normalization.
-\item
-  Excessive repetition of sufficiently long image captions.
-\end{itemize}
-
-These checks could reject malformed or repetitive outputs. They did not verify OCR accuracy, visual grounding, semantic diversity, or conversational suitability.
-
-\subsection{Saved provenance}\label{saved-provenance}
-
-Each annotation retained source identifiers and image hashes, together with generation information linking it to its prompt and request settings. Raw local generation artifacts also preserved requests, responses, and derived image inputs.
-
-In the portable snapshot:
-
-\begin{itemize}
-\item
-  generation.prompt\_sha256 identifies the text in prompts.jsonl.
-\item
-  generation.settings\_sha256 identifies the settings in model-settings.json.
-\item
-  image\_sha256 identifies the original source bytes.
-\item
-  Review-status fields distinguish generated records from reviewed labels.
-\end{itemize}
+Validation checks JSON parsing and required field types, nonempty visual and sender-intent descriptions, limits on reaction, emotion, and usage entries, permitted and non-duplicated emotion labels, exactly ten single-line examples with no duplicates after text normalization, and excessive repetition of long image captions. Each record keeps its source identifiers, the SHA-256 of the original image, hashes of the prompt and settings that produced it, and a review status that separates generated records from reviewed labels.
 
 \section{Context-Shift Screening Prompts}\label{context-shift-screening-prompts}
 
-The screening procedure used separate reply-only and context-aware calls. This prevented the reply-only interpretation from directly receiving the preceding message.
-
-The current instruction prompts and constructed few-shot examples match the final screening fingerprint 503b9fef recorded in the supplied labels file. The final run used anthropic/claude-haiku-5.5 with effort none.
+Screening uses separate reply-only and context-aware calls, so the reply-only interpretation never receives the preceding message. The screening model is Claude Haiku 5.5 with reasoning effort none.
 
 \subsection{Reply-only interpretation}\label{reply-only-interpretation}
 
@@ -197,7 +118,7 @@ JSON 배열 하나만 출력합니다. 받은 번호를 빠짐없이 순서대�
 
 \subsection{Constructed few-shot examples}\label{constructed-few-shot-examples}
 
-The calls included eight invented examples, rather than examples taken from KakaoData.
+The calls include eight constructed examples, not taken from KakaoChatData, each with reply-only and context-aware readings and a rationale.
 
 \begin{table}[t]
 \caption{Constructed screening examples}
@@ -219,19 +140,13 @@ Previous message & Reply & Demonstrated label \\
 \end{tabularx}
 \end{table}
 
-Each example also included reply-only and context-aware readings and a rationale.
-
 \subsection{Voting and selection}\label{voting-and-selection}
 
-Cases initially judged same or none stopped after the first judgment. Potential retained cases received two further judgments.
-
-A pair was retained when at least two of three votes were strong or weak. It received the final label strong when at least two votes were strong; otherwise, a retained pair received weak.
-
-The final run screened 60,744 pairs and retained 7,638. Screening labels and explanations were kept separate from the later recommendation-quality judgments.
+A pair first judged same or none is not judged again, and any other pair receives two further judgments. A pair is retained when at least two of its three votes are strong or weak, and it is labelled strong when at least two votes are strong, otherwise weak.
 
 \section{SLM Recommendation Prompts}\label{slm-recommendation-prompts}
 
-These are the prompts of the final comparison's SLM, Qwen3.5-9B (settings below). They are distinct from the vision-model prompt used to annotate actual images.
+The SLM prompts of the final comparison are reproduced in their original Korean.
 
 \subsection{Generated-record prompt}\label{generated-record-prompt}
 
@@ -257,8 +172,6 @@ These are the prompts of the final comparison's SLM, Qwen3.5-9B (settings below)
 답: {"usage": {"sender_intent": "믿기지 않을 만큼 좋은 소식에 크게 놀라며 함께 기뻐한다.", "suitable_contexts": ["친구가 합격이나 당첨 소식을 전할 때", "기다리던 일이 잘 풀렸다는 말을 들었을 때"], "avoid_contexts": ["상대가 안 좋은 일을 겪었을 때"], "tone": ["흥분", "유쾌함", "과장됨"]}, "visual": "캐릭터가 눈을 크게 뜨고 입을 벌린 채 두 팔을 번쩍 들고 있다. 주변에 반짝이는 효과가 그려져 있다.", "image_text": ["대박"], "reactions": [{"intent": "놀라며 축하함", "evidence": "크게 뜬 눈과 벌린 입, 번쩍 든 두 팔"}], "emotions": [{"label": "놀람", "evidence": "크게 뜬 눈과 벌린 입"}, {"label": "기쁨", "evidence": "번쩍 든 두 팔과 반짝이는 효과"}], "examples": ["헐 대박 진짜?", "와 미쳤다 축하해", "이게 되네 ㅋㅋㅋ", "방금 소리 질렀어"]}
 \end{Verbatim}
 
-The generated record describes an imagined appropriate sticker. Its visual and caption fields are search specifications, rather than observations of an existing image. The production annotation prompt requested ten examples, while this runtime prompt requests three to five.
-
 \subsection{Candidate-selection prompt}\label{candidate-selection-prompt}
 
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
@@ -268,13 +181,11 @@ The generated record describes an imagined appropriate sticker. Its visual and c
 JSON으로 답합니다. reason에 고른 이유를 한 문장으로 쓰고, choice에 후보 번호를 씁니다.
 \end{Verbatim}
 
-The selector receives textual candidate information, rather than candidate image pixels. Its output schema restricts choice to an available candidate number.
-
-For the fifth condition, this selection stage received the same generated-query candidates used by the fourth condition.
+The output schema restricts the choice to an available candidate number.
 
 \subsection{Settings}\label{prototype-settings}
 
-Table~\ref{tab:slm-settings} lists the SLM settings of the final comparison. Retries of failed calls count toward the measured time.
+Table~\ref{tab:slm-settings} lists the SLM settings. Measured time includes retries of failed calls.
 
 \begin{table}[t]
 \caption{SLM settings in the final comparison}\label{tab:slm-settings}
@@ -284,7 +195,7 @@ Table~\ref{tab:slm-settings} lists the SLM settings of the final comparison. Ret
 \toprule
 Setting & Value \\
 \midrule
-SLM & Qwen3.5-9B (\texttt{qwen/qwen3.5-9b}) \\
+SLM & Qwen3.5-9B \\
 Reasoning & Off \\
 Temperature & 0 \\
 Generated-record token budget & 1,024 \\
@@ -299,16 +210,12 @@ Final recommendation & One sticker \\
 
 \section{Embedding and Evaluation Details}\label{embedding-and-evaluation-details}
 
-\subsection{Completed embedding representations}\label{completed-embedding-representations}
+\subsection{Development embedding configurations}\label{completed-embedding-representations}
 
-The development experiment indexed 46,999 distinct example messages, linked back to their parent stickers.
-
-For example retrieval, a sticker received the maximum score among its associated examples. This differs from the sum-based aggregation explored in some earlier pilots.
-
-Dense retrieval exhaustively scored normalized vectors using inner products. KURE-v2 used token-level late-interaction scoring.
+Each development model uses its own prefixes, pooling, and instructions.
 
 \begin{table}[t]
-\caption{Completed embedding configurations}
+\caption{Development embedding configurations}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrl@{}}
@@ -328,13 +235,9 @@ KURE-v2 & 128 per token & Late interaction \\
 \end{tabularx}
 \end{table}
 
-Each model used its own prefixes, pooling, and instructions. The main encoding configuration used a 512-token limit.
-
 \subsection{Final-comparison index and embedders}\label{final-comparison-index-and-embedders}
 
-The final comparison used neither of the two representations above. Every embedding method searched one record index, with one document for each of the 6,504 stickers. Each document is the whole annotation record as text, one line per field headed by a Korean field name, in this order: sender intent, suitable contexts, contexts to avoid, tone, reactions with their evidence, emotions with their evidence, example messages, text in the image, and visual description. Empty fields are left out. A record written by the SLM is turned into text the same way. The index was built once per embedder. Search scores all 6,504 vectors by inner product and skips any sticker whose image is byte-identical to one already ranked, so the ten candidates are ten different images.
-
-The three embedders are those selected in Section IV.C (Table~\ref{tab:hosted-embedders}).
+Each record-index document is the whole annotation record as text, one line per field headed by a Korean field name, in this order: sender intent, suitable contexts, contexts to avoid, tone, reactions with their evidence, emotions with their evidence, example messages, text in the image, and visual description. Empty fields are left out, and a record written by the SLM is turned into text the same way. Search scores all 6,504 L2-normalized vectors by inner product and skips any sticker whose image is byte-identical to one already ranked, so the ten candidates are ten different images. Table~\ref{tab:hosted-embedders} lists the three embedders.
 
 \begin{table}[t]
 \caption{Embedders in the final comparison}\label{tab:hosted-embedders}
@@ -351,28 +254,22 @@ Qwen3-Embedding-0.6B & \texttt{Qwen/\allowbreak Qwen3-Embedding-0.6B} & 1,024 \\
 \end{tabularx}
 \end{table}
 
-Prefixes and instructions are added to the text before encoding. Multilingual E5-large receives \texttt{query:} or \texttt{passage:}, each followed by a space. A Qwen3-Embedding-0.6B query receives the instruction form \texttt{Instruct:} followed by a task sentence, with \texttt{Query:} on the next line. The task sentence is ``Given a Korean chat conversation, retrieve example conversations where the same sticker reaction would fit''. BGE-M3 texts and Qwen3-Embedding-0.6B documents receive no prefix. A conversation is encoded as a query with its speaker labels; for reply-only embedding the query is the last turn alone. A sticker record, from the catalog or written by the SLM, is encoded as a document. Vectors are L2-normalized.
-
-Truncation differs from Section III.A, where every text was cut at 512 tokens. BGE-M3 and Qwen3-Embedding-0.6B (up to 8,192 tokens) read the whole record, while multilingual E5-large reads only its first 512 tokens. Because the visual description comes last in a record, truncation removes it first.
+Multilingual E5-large receives \texttt{query:} or \texttt{passage:}, each followed by a space. A Qwen3-Embedding-0.6B query receives the instruction form \texttt{Instruct:} followed by a task sentence, with \texttt{Query:} on the next line. The task sentence is ``Given a Korean chat conversation, retrieve example conversations where the same sticker reaction would fit''. BGE-M3 texts and Qwen3-Embedding-0.6B documents receive no prefix. A conversation is encoded as a query with its speaker labels; for reply-only embedding the query is the last turn alone. A sticker record, from the catalog or written by the SLM, is encoded as a document.
 
 \subsection{Conversation sampling and selection}\label{conversation-sampling}
 
-The initial development sample used seed 1113. Eligible replies contained two to 40 characters and did not contain /. Twenty source pairs were selected, while the retrieval catalog remained all 6,504 annotated sticker records.
-
-This random sample was used for model selection. The later context-sensitive pool of Section III.C was built separately, and the final comparison's conversations were chosen from that pool.
-
-The final comparison uses one set of 256 two-turn Kakao message--reply pairs from the retained pool: the other person's message and the user's reply. Of these, 128 are labelled strong and 128 weak. They were chosen by reading, not drawn at random. Inspection of the retained pool had found many disconnected message--reply pairs (Section III.C), so a random draw from it would mostly have tested the screening errors. The selection had four steps.
+The 256 conversations of the final comparison, 128 strong and 128 weak, are selected from the retained pool in four steps.
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
-  Eligibility. Retained pairs whose reply has two to 40 characters and with no slash delimiter in either message: 753 strong and 6,883 weak, 7,636 pairs in all.
+  Eligibility. Retained pairs whose reply has two to 40 characters, with no slash delimiter in either message: 753 strong and 6,883 weak, 7,636 pairs in all.
 \item
-  Screening. All 753 eligible strong pairs and 1,000 weak pairs drawn at random (750 with seed 1113 and 250 more with seed 1114) were scored by Claude Fable 5.2 with the strong/weak label hidden. Each pair received the four scores of Table~\ref{tab:case-screening}.
+  Scoring. Claude Fable 5.2 scores all 753 eligible strong pairs and 1,000 weak pairs drawn at random (750 with seed 1113 and 250 with seed 1114), with the strong/weak label hidden. Each pair receives the four scores of Table~\ref{tab:case-screening}.
 \item
-  Gate. A pair passed when connected = 2, reaction = 2, clean = 1, and context $\geq 1$. Of the 1,753 screened pairs, 336 passed: 162 strong and 174 weak.
+  Gate. A pair passes when connected = 2, reaction = 2, clean = 1, and context $\geq 1$. Of the 1,753 scored pairs, 336 pass: 162 strong and 174 weak.
 \item
-  Final choice. The same model read every pair that passed and kept 128 strong and 128 weak. It left out pairs about death, crime, disaster, or suicide, pairs whose link between message and reply was still ambiguous, and near-duplicates from the same conversation.
+  Final choice. The same model reads every pair that passes and keeps 128 strong and 128 weak. It leaves out pairs about death, crime, disaster, or suicide, pairs whose link between message and reply is still ambiguous, and near-duplicates from the same conversation.
 \end{enumerate}
 
 \begin{table}[t]
@@ -391,7 +288,7 @@ Clean & 0--1 & No personal details, no sexual or hateful content, and no broken 
 \end{tabularx}
 \end{table}
 
-The selection used no recommendation output, candidate list, or rating, and the 256 replies are distinct. No person reviewed the 256 pairs, and their text is not published because the Kakao source carries no license for redistribution. The set is therefore curated by one language model toward pairs it judged connected and context-dependent. It is not a held-out benchmark and does not represent chat in general. The strong and weak subsets keep the screening labels of Section III.C. The nine prompt-development conversations are not part of the comparison.
+The 256 replies are distinct, and the strong and weak subsets keep the screening labels of Section III.C.
 
 \subsection{Human-rating rubric}\label{human-rating-rubric}
 
@@ -410,31 +307,13 @@ Bad & \ensuremath{-}1 & Awkward, conflicting, or inappropriate \\
 \end{tabularx}
 \end{table}
 
-Unrated items were excluded from provisional scores and were not treated as Neutral.
-
-A rating was keyed by normalized conversation text, original image SHA-256, and evaluator identity. Identical images retrieved by different systems could therefore reuse one human decision. Each retrieved position still contributed to the corresponding system's score.
+Identical images that different systems retrieve for the same conversation share one rating from the evaluator, and each retrieved position still counts toward its system's score.
 
 \subsection{Metrics}\label{metrics}
 
-Let $G$, $B$, and $N$ be the counts of Good ratings, Bad ratings, and rated positions. The mean rating is $(G-B)/N$, the Good rate is $G/N$, and the Bad rate is $B/N$.
-
-In the development evaluation, Success@5 is the fraction of fully rated conversations with at least one Good result in the five retrieved stickers.
-
-The five-condition comparison uses one final recommendation per method as its primary output. There, $N$ counts outputs: one per conversation and embedder for each embedding method, and three random draws per conversation for Random, so 768 outputs per method over the 256 conversations. A conversation for which a method returned no sticker stays in $N$ as neither Good nor Bad and counts as an output failure; none occurred. A sticker that a judge labelled assessment\_failure is left out of that judge's $N$. Rates are reported for all 256 conversations and for the strong and weak subsets of 128 each. The final comparison has no contrast-pair measure, because its conversations are not built in pairs.
-
-Each model judge is scored alone and in a pooled view, in which both judges' labels count once each, so a pooled row rests on 1,536 labels. Where a measure needs one verdict per sticker, pooled Good means that both judges said Good. The candidate-list measures, reported for BGE-M3 only, are whether a Good sticker was among the ten candidates of the generated-query list, whether the nearest and the selected candidates were Good, and the mean number of Good stickers among the ten. The selection measure compares, per conversation and embedder, the selected sticker with the nearest generated-query candidate. The outcome is one of: the SLM kept the nearest candidate, or its choice was rated higher, the same, or lower. The comparison uses the signed label ($+1$, 0, $-1$), averaged over the two judges in the pooled view.
-
-Agreement between the two judges is the share of ratings with the same label and Cohen's kappa, over the ratings that both judges made. The cases in which one judge said Good and the other Bad are also counted.
-
-The 95\% intervals are percentile bootstrap intervals over conversations, with 2,000 resamples and seed 1113. Each resample draws conversations with replacement and keeps all outputs of a drawn conversation.
-
-Time is measured at the recommendation server per request and reported as the median and 95th percentile per method and embedder. For generated query + embedding it is the SLM record time plus the search time; with selection it is the whole request, including the selection call. Random calls no model. Times are reported for BGE-M3 and multilingual E5-large; Qwen3-Embedding-0.6B is not timed.
-
-In the eight-chat Pilot 2 trial, recorded median response times were 0.1 seconds for direct retrieval, 4.5 seconds for query generation, and 8.3 seconds for candidate selection. These measurements describe that small pilot configuration and are not comparable to the times of the final comparison in Section IV.D.
+Let $G$, $B$, and $N$ be the counts of Good ratings, Bad ratings, and rated positions. The mean rating is $(G-B)/N$, the Good rate is $G/N$, and the Bad rate is $B/N$. In the final comparison, $N$ counts a method's outputs. A conversation for which a method returned no sticker stays in $N$ as neither Good nor Bad and counts as an output failure, and a sticker that a judge labelled assessment\_failure is left out of that judge's $N$. Each bootstrap resample draws conversations with replacement and keeps all outputs of a drawn conversation.
 
 \section{Final Recommendation-Judge Prompt}\label{proposed-final-recommendation-judge-prompt}
-
-Status: used for the final comparison. It is the prompt proposed before the experiment, changed only to describe the rating sheets: several numbered stickers per conversation and three frames per animation. It was not used to produce the development human-evaluation results, the context-shift labels, or the screening scores of the final conversations.
 
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
 You are evaluating whether a sticker naturally fits a Korean conversation.
@@ -478,10 +357,4 @@ Each request appends one line, with the number of stickers in place of \texttt{<
 This conversation has stickers numbered 1 to <N> on <S> sheet(s). Return JSON: one object per number in "ratings", each with its "number".
 \end{Verbatim}
 
-The judges were \texttt{openai/\allowbreak gpt-6.2-sol} and \texttt{openai/\allowbreak gpt-6.1-terra}, two GPT-family models. A request holds the prompt, the added line, and sheets of one conversation as PNG images at high detail. No temperature or reasoning-effort parameter was set, so the models' defaults applied; output was capped at 8,000 tokens and constrained by a strict JSON schema: an array \texttt{ratings} of objects with \texttt{number}, \texttt{label} (good, neutral, bad, or assessment\_failure), \texttt{reason}, \texttt{visual\_evidence}, and \texttt{uncertainty}. An answer was kept only if it rated exactly the numbers on its sheets; otherwise the request was sent again.
-
-Besides the prompt, a judge received only the sheet images. It did not receive the recommendation method, similarity score, annotation, screening label or scores, or screening rationale.
-
-\subsection{Human rating page}\label{human-rating-page}
-
-A rating page presents the same sheets to people, one conversation at a time, with Good, Neutral, and Bad buttons for each numbered sticker and the same rubric in Korean. Human ratings are scored separately from the model judges, outside the pooled view, together with their agreement with each judge. No person has rated the final comparison, so every final-comparison result in this paper is a model judgment.
+A request holds the prompt, the added line, and the sheets of one conversation as images at high detail. The models' default temperature and reasoning settings apply. Output is constrained by a strict JSON schema: an array \texttt{ratings} of objects with \texttt{number}, \texttt{label} (good, neutral, bad, or assessment\_failure), \texttt{reason}, \texttt{visual\_evidence}, and \texttt{uncertainty}. An answer counts only if it rates exactly the numbers on its sheets.
