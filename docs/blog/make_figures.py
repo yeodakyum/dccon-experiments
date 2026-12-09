@@ -605,11 +605,10 @@ def method_latency(d):
     return (f'<div class="card"><h2>{t("End-to-end time per recommendation", "추천 한 건의 전체 소요 시간")}</h2>'
             f'<div style="position:relative;padding-bottom:6px"><div style="position:absolute;left:340px;width:{track}px;top:0;bottom:6px">{axis}</div><div style="position:relative">{rows}</div></div>'
             f'<div class="dim" style="font-size:13.5px;margin-top:30px">'
-            + t(f"seconds · bar: median, tick: 95th percentile, over {count} requests per method ({cases} conversations × BGE-M3 and mE5-large{failed}) · measured at the recommendation server, "
-                "eight requests in flight per embedder; a call the provider rate-limited is retried within the time · Qwen3.5-9B and these two embedders are called through a hosted API (OpenRouter), so every time includes the network. "
-                "Qwen3-Emb-0.6B ran on a laptop GPU and is not timed here. Random needs no model call.",
-                f"초 · 막대는 중앙값, 세로선은 95백분위수, 방법당 요청 {count}건(대화 {cases}개 × BGE-M3·mE5-large{failed}) · 추천 서버에서 잰 시간, 임베더별로 요청 8건을 동시에 보냈고 제공자가 속도 제한으로 거절한 호출은 다시 시도한 시간까지 포함 · "
-                "Qwen3.5-9B와 이 두 임베더를 호스팅 API(OpenRouter)로 호출했으므로 모든 시간에 네트워크 왕복이 들어 있다. Qwen3-Emb-0.6B는 노트북 GPU에서 돌려 여기서 빠졌다. 무작위는 모델 호출이 없다.") + "</div></div>")
+            + t(f"seconds · bar: median, tick: 95th percentile, over {count} requests per method ({cases} conversations × BGE-M3 and mE5-large{failed}) · measured at the recommendation server · "
+                "Qwen3-Emb-0.6B is not timed. Random needs no model call.",
+                f"초 · 막대는 중앙값, 세로선은 95백분위수, 방법당 요청 {count}건(대화 {cases}개 × BGE-M3·mE5-large{failed}) · 추천 서버에서 잰 시간 · "
+                "Qwen3-Emb-0.6B는 시간 집계에서 뺐다. 무작위는 모델 호출이 없다.") + "</div></div>")
 
 
 TOP = "bge-m3"

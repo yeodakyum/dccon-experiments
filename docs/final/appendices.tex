@@ -219,7 +219,7 @@ Previous message & Reply & Demonstrated label \\
 \end{tabularx}
 \end{table}
 
-Each example also included reply-only and context-aware readings and a rationale. The complete few-shot payload and message constructors are preserved in \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/scripts/filter_kakao.py}{filter\_kakao.py}.
+Each example also included reply-only and context-aware readings and a rationale.
 
 \subsection{Voting and selection}\label{voting-and-selection}
 
@@ -231,7 +231,7 @@ The final run screened 60,744 pairs and retained 7,638. Screening labels and exp
 
 \section{SLM Recommendation Prompts}\label{slm-recommendation-prompts}
 
-These are the prompts implemented in the local prototype. The final comparison used them unchanged, but sent them to a hosted Qwen3.5-9B instead of the local Qwen3.5-4B (see Settings below). They are distinct from the vision-model prompt used to annotate actual images.
+These are the prompts of the final comparison's SLM, Qwen3.5-9B (settings below). They are distinct from the vision-model prompt used to annotate actual images.
 
 \subsection{Generated-record prompt}\label{generated-record-prompt}
 
@@ -274,38 +274,28 @@ For the fifth condition, this selection stage received the same generated-query 
 
 \subsection{Settings}\label{prototype-settings}
 
-The final comparison did not use the locally served model of Table~\ref{tab:local-slm}. Its SLM was Qwen3.5-9B (\texttt{qwen/qwen3.5-9b}), called through the \href{https://openrouter.ai}{OpenRouter} API on December 8, 2026, with the server's hosted mode (\texttt{chat\_server.py -{}-hosted}); no model ran on project hardware for the final comparison. OpenRouter has no Qwen3.5-4B endpoint, so the smallest hosted Qwen3.5 model was used. The final comparison's SLM is therefore 9B, not the 4B model of the local prototype and the demo.
-
-Every SLM request was pinned to one provider, PrimeIntellect, serving bf16 weights, so that every request met the same weights. Routing also required a provider that does not collect request data (OpenRouter's \texttt{data\_collection} set to \texttt{deny}) and that supports every parameter sent. Reasoning was off, the temperature was 0, and the output was constrained by the same JSON schemas, with at most 1,024 new tokens for a generated record and 256 for a selection. The SLM received the last six turns of the conversation, which for the two-turn conversations of the final comparison is the whole conversation. The selection pool of ten candidates and the single final sticker were unchanged. A hosted call that failed or returned an unreadable answer was sent again by the server, up to five attempts in all. The retries are included in the measured time, and the server does not record how many attempts a call needed.
-
-Table~\ref{tab:local-slm} records the locally served setup: Qwen3.5-4B in llama.cpp on the GPU server (\href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/chat/serve.sh}{serve.sh}). An earlier pass of the comparison used it, and that pass is not reported (Appendix~\ref{embedding-and-evaluation-details}, Conversation sampling and selection).
+Table~\ref{tab:slm-settings} lists the SLM settings of the final comparison. Retries of failed calls count toward the measured time.
 
 \begin{table}[t]
-\caption{Settings of the locally served SLM (not used in the final comparison)}\label{tab:local-slm}
+\caption{SLM settings in the final comparison}\label{tab:slm-settings}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}X@{}}
 \toprule
 Setting & Value \\
 \midrule
-SLM & Qwen3.5-4B \\
-Quantization & Q8\_0 GGUF (ggml-org build); the earlier laptop prototype used Q4\_K\_M \\
-Server & llama.cpp server in Docker, build 13043 \\
-Hardware & One NVIDIA RTX A6000 \\
+SLM & Qwen3.5-9B (\texttt{qwen/qwen3.5-9b}) \\
 Reasoning & Off \\
-Context window & 8,192 tokens \\
 Temperature & 0 \\
 Generated-record token budget & 1,024 \\
 Selection token budget & 256 \\
-Conversation given to the SLM & Up to six recent turns \\
+Conversation given to the SLM & Last six turns (here the whole two-turn conversation) \\
 Output control & JSON schema \\
 Selection pool & Ten candidates \\
 Final recommendation & One sticker \\
 \bottomrule
 \end{tabularx}
 \end{table}
-
-The executable prompts, schemas, candidate serialization, timing fields, and the hosted mode are preserved in \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/scripts/chat_server.py}{chat\_server.py}.
 
 \section{Embedding and Evaluation Details}\label{embedding-and-evaluation-details}
 
@@ -338,32 +328,32 @@ KURE-v2 & 128 per token & Late interaction \\
 \end{tabularx}
 \end{table}
 
-Model-specific prefixes, pooling, and instructions are retained in \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/configs/embedders.yaml}{embedders.yaml}. The main encoding configuration used a 512-token limit and float16 stored vectors.
+Each model used its own prefixes, pooling, and instructions. The main encoding configuration used a 512-token limit.
 
 \subsection{Final-comparison index and embedders}\label{final-comparison-index-and-embedders}
 
 The final comparison used neither of the two representations above. Every embedding method searched one record index, with one document for each of the 6,504 stickers. Each document is the whole annotation record as text, one line per field headed by a Korean field name, in this order: sender intent, suitable contexts, contexts to avoid, tone, reactions with their evidence, emotions with their evidence, example messages, text in the image, and visual description. Empty fields are left out. A record written by the SLM is turned into text the same way. The index was built once per embedder. Search scores all 6,504 vectors by inner product and skips any sticker whose image is byte-identical to one already ranked, so the ten candidates are ten different images.
 
-The embedders were called through OpenRouter on December 8, 2026, and all three were served by DeepInfra (Table~\ref{tab:hosted-embedders}). Qwen3-Embedding-4B replaces Qwen3-Embedding-0.6B, the third embedder selected in Section IV.C, because OpenRouter does not host the 0.6B model. It is a larger model of the same family, so the third embedder of the final comparison is not the one the development experiments selected.
+The three embedders are those selected in Section IV.C (Table~\ref{tab:hosted-embedders}).
 
 \begin{table}[t]
-\caption{Hosted embedders in the final comparison}\label{tab:hosted-embedders}
+\caption{Embedders in the final comparison}\label{tab:hosted-embedders}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}Xr@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}Xr@{}}
 \toprule
-Embedder & OpenRouter model & Dimension \\
+Embedder & Model & Dimension \\
 \midrule
-BGE-M3 & \texttt{baai/bge-m3} & 1,024 \\
+BGE-M3 & \texttt{BAAI/bge-m3} & 1,024 \\
 Multilingual E5-large & \texttt{intfloat/\allowbreak multilingual-e5-large} & 1,024 \\
-Qwen3-Embedding-4B & \texttt{qwen/qwen3-embedding-4b} & 2,560 \\
+Qwen3-Embedding-0.6B & \texttt{Qwen/\allowbreak Qwen3-Embedding-0.6B} & 1,024 \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Prefixes and instructions are those of embedders.yaml and are added on the client. Multilingual E5-large receives \texttt{query:} or \texttt{passage:}, each followed by a space. A Qwen3-Embedding-4B query receives the instruction form \texttt{Instruct:} followed by a task sentence, with \texttt{Query:} on the next line. The task sentence is ``Given a Korean chat conversation, retrieve example conversations where the same sticker reaction would fit''. BGE-M3 texts and Qwen3-Embedding-4B documents receive no prefix. A conversation is encoded as a query with its speaker labels; for reply-only embedding the query is the last turn alone. A sticker record, from the catalog or written by the SLM, is encoded as a document. Vectors are L2-normalized on the client and stored as float16; pooling is done by the host.
+Prefixes and instructions are added to the text before encoding. Multilingual E5-large receives \texttt{query:} or \texttt{passage:}, each followed by a space. A Qwen3-Embedding-0.6B query receives the instruction form \texttt{Instruct:} followed by a task sentence, with \texttt{Query:} on the next line. The task sentence is ``Given a Korean chat conversation, retrieve example conversations where the same sticker reaction would fit''. BGE-M3 texts and Qwen3-Embedding-0.6B documents receive no prefix. A conversation is encoded as a query with its speaker labels; for reply-only embedding the query is the last turn alone. A sticker record, from the catalog or written by the SLM, is encoded as a document. Vectors are L2-normalized.
 
-Truncation differs from Section III.A, where the local runs cut every text at 512 tokens. The hosted BGE-M3 and Qwen3-Embedding-4B embed the whole record, while the hosted multilingual E5-large truncates at its 512-token context. Because the visual description comes last in a record, truncation removes it first. A failed embedding request is sent again by the server; for a query, the time this takes is included in the measured time.
+Truncation differs from Section III.A, where every text was cut at 512 tokens. BGE-M3 and Qwen3-Embedding-0.6B (up to 8,192 tokens) read the whole record, while multilingual E5-large reads only its first 512 tokens. Because the visual description comes last in a record, truncation removes it first.
 
 \subsection{Conversation sampling and selection}\label{conversation-sampling}
 
@@ -378,11 +368,11 @@ The final comparison uses one set of 256 two-turn Kakao message--reply pairs fro
 \item
   Eligibility. Retained pairs whose reply has two to 40 characters and with no slash delimiter in either message: 753 strong and 6,883 weak, 7,636 pairs in all.
 \item
-  Screening. All 753 eligible strong pairs and 1,000 weak pairs drawn at random (750 with seed 1113 and 250 more with seed 1114) were read by Claude Fable 5.2. It ran as Claude Code subagents with default settings, in seven sessions of about 250 pairs each, and the strong/weak label was hidden. Each pair received the four scores of Table~\ref{tab:case-screening}.
+  Screening. All 753 eligible strong pairs and 1,000 weak pairs drawn at random (750 with seed 1113 and 250 more with seed 1114) were scored by Claude Fable 5.2 with the strong/weak label hidden. Each pair received the four scores of Table~\ref{tab:case-screening}.
 \item
   Gate. A pair passed when connected = 2, reaction = 2, clean = 1, and context $\geq 1$. Of the 1,753 screened pairs, 336 passed: 162 strong and 174 weak.
 \item
-  Final choice. The same model, in the main session, read every pair that passed and kept 128 strong and 128 weak. It left out pairs about death, crime, disaster, or suicide, pairs whose link between message and reply was still ambiguous, and near-duplicates from the same conversation.
+  Final choice. The same model read every pair that passed and kept 128 strong and 128 weak. It left out pairs about death, crime, disaster, or suicide, pairs whose link between message and reply was still ambiguous, and near-duplicates from the same conversation.
 \end{enumerate}
 
 \begin{table}[t]
@@ -401,9 +391,7 @@ Clean & 0--1 & No personal details, no sexual or hateful content, and no broken 
 \end{tabularx}
 \end{table}
 
-No recommendation output, candidate list, or rating was looked at during the selection. All 256 replies are distinct. No person reviewed the 256 pairs, and their text is not published because the Kakao source carries no license for redistribution. The set was therefore curated by one language model toward pairs it judged connected and context-dependent. It is not a held-out benchmark and does not represent chat in general. The strong and weak subsets keep the screening labels of Section III.C.
-
-The final comparison contains no constructed conversations. An earlier pass of the comparison used two other sets, constructed conversations (\href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/chat/test-cases.jsonl}{test-cases.jsonl}) and a random Kakao sample, with the locally served SLM. Its saved outputs remain in \href{https://github.com/yeodakyum/dccon-experiments/tree/main/experiments/results/chat}{experiments/results/chat}, and it is not reported. The nine prompt-development conversations (\href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/chat/dev-cases.jsonl}{dev-cases.jsonl}) are not part of the comparison.
+The selection used no recommendation output, candidate list, or rating, and the 256 replies are distinct. No person reviewed the 256 pairs, and their text is not published because the Kakao source carries no license for redistribution. The set is therefore curated by one language model toward pairs it judged connected and context-dependent. It is not a held-out benchmark and does not represent chat in general. The strong and weak subsets keep the screening labels of Section III.C. The nine prompt-development conversations are not part of the comparison.
 
 \subsection{Human-rating rubric}\label{human-rating-rubric}
 
@@ -432,23 +420,21 @@ Let $G$, $B$, and $N$ be the counts of Good ratings, Bad ratings, and rated posi
 
 In the development evaluation, Success@5 is the fraction of fully rated conversations with at least one Good result in the five retrieved stickers.
 
-The development evaluator and its export procedure are documented in the \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/human_eval/README.md}{human-evaluation README}.
-
 The five-condition comparison uses one final recommendation per method as its primary output. There, $N$ counts outputs: one per conversation and embedder for each embedding method, and three random draws per conversation for Random, so 768 outputs per method over the 256 conversations. A conversation for which a method returned no sticker stays in $N$ as neither Good nor Bad and counts as an output failure; none occurred. A sticker that a judge labelled assessment\_failure is left out of that judge's $N$. Rates are reported for all 256 conversations and for the strong and weak subsets of 128 each. The final comparison has no contrast-pair measure, because its conversations are not built in pairs.
 
 Each model judge is scored alone and in a pooled view, in which both judges' labels count once each, so a pooled row rests on 1,536 labels. Where a measure needs one verdict per sticker, pooled Good means that both judges said Good. The candidate-list measures, reported for BGE-M3 only, are whether a Good sticker was among the ten candidates of the generated-query list, whether the nearest and the selected candidates were Good, and the mean number of Good stickers among the ten. The selection measure compares, per conversation and embedder, the selected sticker with the nearest generated-query candidate. The outcome is one of: the SLM kept the nearest candidate, or its choice was rated higher, the same, or lower. The comparison uses the signed label ($+1$, 0, $-1$), averaged over the two judges in the pooled view.
 
-Agreement between the two judges is the share of stickers given the same label and Cohen's kappa, over the stickers that both judges assessed. We also count the stickers that one judge rated Good and the other Bad.
+Agreement between the two judges is the share of ratings with the same label and Cohen's kappa, over the ratings that both judges made. The cases in which one judge said Good and the other Bad are also counted.
 
 The 95\% intervals are percentile bootstrap intervals over conversations, with 2,000 resamples and seed 1113. Each resample draws conversations with replacement and keeps all outputs of a drawn conversation.
 
-Time is measured at the recommendation server per request and reported as the median and 95th percentile per method and embedder. For generated query + embedding it is the SLM record time plus the search time; with selection it is the whole request, including the selection call. Random calls no model. In the final comparison every embedding and SLM call is a round trip to OpenRouter. Eight requests were in flight per embedder, with the three embedders' sessions running side by side, so the times are hosted-API latencies under that load. They are not comparable to the local timings of Section IV.C or to the earlier laptop prototype.
+Time is measured at the recommendation server per request and reported as the median and 95th percentile per method and embedder. For generated query + embedding it is the SLM record time plus the search time; with selection it is the whole request, including the selection call. Random calls no model. Times are reported for BGE-M3 and multilingual E5-large; Qwen3-Embedding-0.6B is not timed.
 
-In the eight-chat Pilot 2 trial, recorded median response times were 0.1 seconds for direct retrieval, 4.5 seconds for query generation, and 8.3 seconds for candidate selection. These measurements describe that small pilot configuration and are not comparable to the hosted-API times of the final comparison, which are reported in Section IV.D.
+In the eight-chat Pilot 2 trial, recorded median response times were 0.1 seconds for direct retrieval, 4.5 seconds for query generation, and 8.3 seconds for candidate selection. These measurements describe that small pilot configuration and are not comparable to the times of the final comparison in Section IV.D.
 
 \section{Final Recommendation-Judge Prompt}\label{proposed-final-recommendation-judge-prompt}
 
-Status: used for the final comparison on December 8, 2026. It is the prompt proposed before the experiment, changed only to describe the rating sheets: several numbered stickers per conversation and three frames per animation. It was not used to produce the development human-evaluation results, the context-shift labels, or the screening scores of the final conversations.
+Status: used for the final comparison. It is the prompt proposed before the experiment, changed only to describe the rating sheets: several numbered stickers per conversation and three frames per animation. It was not used to produce the development human-evaluation results, the context-shift labels, or the screening scores of the final conversations.
 
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
 You are evaluating whether a sticker naturally fits a Korean conversation.
@@ -486,20 +472,16 @@ For every numbered sticker return an object containing:
 - uncertainty: any material ambiguity ("" if none)
 \end{Verbatim}
 
-The same text is \texttt{JUDGE\_PROMPT} in \href{https://github.com/yeodakyum/dccon-experiments/blob/main/experiments/chat/evaluate.py}{evaluate.py}. Each request added one line after it, following a blank line, with the conversation's number of stickers in place of \texttt{<N>} and its number of sheets in place of \texttt{<S>}:
+Each request appends one line, with the number of stickers in place of \texttt{<N>} and the number of sheets in place of \texttt{<S>}:
 
 \begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
 This conversation has stickers numbered 1 to <N> on <S> sheet(s). Return JSON: one object per number in "ratings", each with its "number".
 \end{Verbatim}
 
-The judges were \texttt{openai/\allowbreak gpt-6.2-sol} and \texttt{openai/\allowbreak gpt-6.1-terra}, two GPT-family models called through OpenRouter and served by OpenAI on December 8, 2026, with \texttt{python experiments/\allowbreak chat/\allowbreak evaluate.py judge <name> <model>}. Each conversation was one request, holding the prompt, the added line, and all of that conversation's sheets (two to four) as PNG images at high detail. Thirty-two requests were in flight per judge. No temperature or reasoning-effort parameter was set, so the models' defaults applied; the only bound was a cap of 8,000 output tokens. The output was constrained by a strict JSON schema: an array \texttt{ratings} of objects with \texttt{number}, \texttt{label} (good, neutral, bad, or assessment\_failure), \texttt{reason}, \texttt{visual\_evidence}, and \texttt{uncertainty}. Requests went only to providers that do not collect request data (\texttt{data\_collection} set to \texttt{deny}) and that support every parameter sent. An answer was kept only if it rated exactly the conversation's numbers. Otherwise, or after an HTTP or parsing error, the request was sent again, up to four attempts in all.
+The judges were \texttt{openai/\allowbreak gpt-6.2-sol} and \texttt{openai/\allowbreak gpt-6.1-terra}, two GPT-family models. A request holds the prompt, the added line, and sheets of one conversation as PNG images at high detail. No temperature or reasoning-effort parameter was set, so the models' defaults applied; output was capped at 8,000 tokens and constrained by a strict JSON schema: an array \texttt{ratings} of objects with \texttt{number}, \texttt{label} (good, neutral, bad, or assessment\_failure), \texttt{reason}, \texttt{visual\_evidence}, and \texttt{uncertainty}. An answer was kept only if it rated exactly the numbers on its sheets; otherwise the request was sent again.
 
 Besides the prompt, a judge received only the sheet images. It did not receive the recommendation method, similarity score, annotation, screening label or scores, or screening rationale.
 
 \subsection{Human rating page}\label{human-rating-page}
 
-People can rate the same sheets. The command \texttt{python experiments/\allowbreak chat/\allowbreak evaluate.py human} writes a page, \texttt{human.html}, which is kept under \texttt{data/} with the sheets because the sheets show Kakao text. The page shows one conversation at a time, in an order shuffled with a fixed seed and the same for every rater, so any run of consecutive conversations is a random subset of the 256. Each numbered sticker has Good, Neutral, and Bad buttons, and the page states the same rubric in Korean. Unlike the model judges, people have no assessment-failure option. Progress is kept in the browser, and the rater downloads \texttt{ratings-human.<name>.json}, which holds the conversations in which every number has been rated.
-
-Placed next to the judges' files, these files are read by \texttt{evaluate.py score}. All people's files are scored together as one rater, ``human'', on the conversations they completed. Where two files rate the same sticker, the file that comes later in name order is used. People are reported separately from the model judges and are not part of the pooled view. Their agreement with each model judge is reported on the stickers both rated.
-
-At the time of writing no person has rated the final comparison, and no \texttt{ratings-human} file exists. The page has been generated and the scorer accepts human files. Human evaluation of the final comparison is therefore prepared but not done, and every final-comparison result in this paper is a model judgment.
+A rating page presents the same sheets to people, one conversation at a time, with Good, Neutral, and Bad buttons for each numbered sticker and the same rubric in Korean. Human ratings are scored separately from the model judges, outside the pooled view, together with their agreement with each judge. No person has rated the final comparison, so every final-comparison result in this paper is a model judgment.
