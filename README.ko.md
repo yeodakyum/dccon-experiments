@@ -427,7 +427,7 @@ SLM이 필요한 스티커를 먼저 묘사하고 그 묘사로 검색하자 Goo
 
 ## PDF 정보
 
-[IEEE 형식 PDF](docs/submission/read-the-room.pdf)는 최종 비교 이전의 판본이다.
+[IEEE 형식 PDF](docs/submission/read-the-room.pdf)는 영어판 README를 [LaTeX 원본](docs/final/final-blog-structure.tex)으로 조판한 것이며, 끝에 [기술 부록](docs/final/appendices.tex)이 붙어 있다.
 
 <details>
 <summary>PDF 빌드</summary>
@@ -437,6 +437,14 @@ XeLaTeX, IEEEtran, xeCJK, TeX Gyre 글꼴이 갖춰진 TeX 환경을 사용한�
 ```sh
 cd docs/final
 latexmk -xelatex final-blog-structure.tex
+```
+
+TeX 환경이 없으면 [Tectonic](https://tectonic-typesetting.github.io)으로 한 번에 빌드할 수 있다. 필요한 패키지는 자동으로 내려받는다.
+
+```sh
+cd docs/final
+tectonic final-blog-structure.tex
+cp final-blog-structure.pdf ../submission/read-the-room.pdf
 ```
 
 </details>

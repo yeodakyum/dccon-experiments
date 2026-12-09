@@ -64,7 +64,7 @@ Chat text can’t be matched against a picture directly, so a vision language mo
 
 Each record describes how a sticker is used as well as how it looks. For a character holding out its arms, the visual field records the open arms, the usage field records comforting a friend, and an example message might be “I’ll be here for you.”
 
-There is no dataset in which shows what DCCON people send after which messages, so the example messages are synthetic and show how the model expects each sticker to be used.
+There is no dataset that shows what DCCON people send after which messages, so the example messages are synthetic and show how the model expects each sticker to be used.
 
 ### C. Pilot tests
 
@@ -143,7 +143,7 @@ One author rated every sticker from the conversation and the sticker images alon
 
 The mean rating is the number of Good stickers minus the number of Bad ones, divided by the total, and runs from −1 (all Bad) to +1 (all Good). The Bad rate is the share of stickers rated Bad. Success@5 is the share of conversations where at least one of the five stickers was Good.
 
-This gives 1,000 human evaluated ratings to rank, and select models for next step.
+This gives 1,000 human-evaluated ratings to rank and select models for the next step.
 
 ### C. Finding conversations where context matters
 
@@ -221,7 +221,7 @@ In the pilots, stickers with textually similar records often didn’t fit the co
 
 Generated queries sometimes helped by spelling out the needed reaction, as when one found a hugging sticker for a comfort message that direct retrieval had missed. They also dropped intent, confused who was speaking, invented visual details, and copied the examples in the prompt. Candidate selection sometimes chose something inappropriate even though it was allowed to pick nothing.
 
-This sugguested careful design of image annotation, and highlited potential usefulness of SLM.
+This suggested careful design of image annotation, and highlighted the potential usefulness of an SLM.
 
 ### B. Annotation quality
 
@@ -350,13 +350,13 @@ The main comparisons hold for each judge:
 
 ### E. Limitations
 
-**Model judges.** Due to various limitations human ratings for final experiment was not possible. Its ratings come from two GPT-family models from the same developer, which saw three frames per animation and may share blind spots with the annotation model and the SLM, especially for community-specific or ironic uses. Human ratings exist only for the 20 development chats.
+**Model judges.** Due to various limitations, human ratings for the final experiment were not possible. Its ratings come from two GPT-family models from the same developer, which saw three frames per animation and may share blind spots with the annotation model and the SLM, especially for community-specific or ironic uses. Human ratings exist only for the 20 development chats.
 
 **Different communities.** KakaoChatData replies come from women in their twenties ([KakaoChatData documentation](https://github.com/Ludobico/KakaoChatData#kakaodata)), while [DCInside’s 2026 audience report](https://nstatic.dcinside.com/ad/2026/pptfile/2026_dcinside_ad.pdf#page=6) gives a site-wide split of 55% men and 45% women that varies by forum. The chats and the sticker catalog may differ in slang, tone, and references.
 
 **Synthetic annotations.** The records contain semantic errors. Repeated messages and duplicate images also mean that record counts overstate the amount of independent content.
 
-**Curated two-turn data.** Language models screened and chose the 256 pairs, and concrete human evaluations was not perfromed. They are clear, context-dependent exchanges rather than a sample of Kakao chat in general, and each gives only one message of context.
+**Curated two-turn data.** Language models screened and chose the 256 pairs, and concrete human evaluations were not performed. They are clear, context-dependent exchanges rather than a sample of Kakao chat in general, and each gives only one message of context.
 
 **One configuration.** Each step uses one prompt and one run at temperature zero; run-to-run variation is not measured.
 
@@ -378,7 +378,7 @@ HyDE has a language model write a hypothetical document that is embedded in plac
 
 Having the SLM describe the needed sticker before searching raised the Good rate from 34% to 52%. Letting it then pick among the ten nearest stickers added no measurable gain: a sticker both judges rated Good was among BGE-M3’s ten candidates in 242 of 256 conversations, but the SLM picked one in only 125.
 
-Community-specific meme knowledge may be one cause, as LLM might not have enough knowledge to understand images, though we didn’t test this. A sticker’s conventional use can depend on references, irony, and shared habits that aren’t visible in the image and that shift over time. The observed failures have more immediate causes: OCR mistakes, visual hallucinations, unsupported emotion labels, confusion about the sender’s direction, and repetitive examples. Fixing those records may matter as much as adding a stronger model after retrieval.
+Community-specific meme knowledge may be one cause, as LLMs might not have enough knowledge to understand images, though we didn’t test this. A sticker’s conventional use can depend on references, irony, and shared habits that aren’t visible in the image and that shift over time. The observed failures have more immediate causes: OCR mistakes, visual hallucinations, unsupported emotion labels, confusion about the sender’s direction, and repetitive examples. Fixing those records may matter as much as adding a stronger model after retrieval.
 
 ### References
 
@@ -397,7 +397,7 @@ Community-specific meme knowledge may be one cause, as LLM might not have enough
 
 ## About the PDF
 
-The [IEEE-format PDF](docs/submission/read-the-room.pdf) predates the final comparison.
+The [IEEE-format PDF](docs/submission/read-the-room.pdf) is this README typeset with [its LaTeX source](docs/final/final-blog-structure.tex), with the [technical appendices](docs/final/appendices.tex) at the end.
 
 <details>
 <summary>Build the PDF</summary>
@@ -407,6 +407,14 @@ Use a TeX installation with XeLaTeX, IEEEtran, xeCJK, and the TeX Gyre fonts. In
 ```sh
 cd docs/final
 latexmk -xelatex final-blog-structure.tex
+```
+
+Without a TeX installation, [Tectonic](https://tectonic-typesetting.github.io) builds it in one step and downloads the packages it needs:
+
+```sh
+cd docs/final
+tectonic final-blog-structure.tex
+cp final-blog-structure.pdf ../submission/read-the-room.pdf
 ```
 
 </details>
