@@ -64,11 +64,11 @@ Chat text can’t be matched against a picture directly, so a vision language mo
 
 Each record describes how a sticker is used as well as how it looks. For a character holding out its arms, the visual field records the open arms, the usage field records comforting a friend, and an example message might be “I’ll be here for you.”
 
-No data shows which DCCON people send after which messages, so the example messages are synthetic and show how the model expects each sticker to be used.
+There is no dataset in which shows what DCCON people send after which messages, so the example messages are synthetic and show how the model expects each sticker to be used.
 
 ### C. Pilot tests
 
-Five small pilots informed the record format. Each used its own subset and procedure, so their findings (Section IV.A) are exploratory.
+Five small pilots informed the record format. Each used its own subset and procedure, so the findings (Section IV.A) are exploratory, rather than end results.
 
 | Pilot | Data                                                 | Main investigation                                                                                 |
 | ----- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -143,7 +143,7 @@ One author rated every sticker from the conversation and the sticker images alon
 
 The mean rating is the number of Good stickers minus the number of Bad ones, divided by the total, and runs from −1 (all Bad) to +1 (all Good). The Bad rate is the share of stickers rated Bad. Success@5 is the share of conversations where at least one of the five stickers was Good.
 
-This gives 1,000 ratings. Because we used the same conversations to pick the models, the results are a development check.
+This gives 1,000 human evaluated ratings to rank, and select models for next step.
 
 ### C. Finding conversations where context matters
 
@@ -174,20 +174,20 @@ The final comparison runs six methods on the same conversations, and each return
 The test set is 256 two-turn pairs from the pool of Section III.C, 128 strong and 128 weak. Because many pooled pairs don’t connect, a language model selected them in four steps:
 
 1. Keep replies of 2 to 40 characters with no slash delimiter in either message: 753 strong and 6,883 weak pairs.
-2. Claude Fable 5.2 scored all 753 strong pairs and 1,000 random weak pairs on whether the reply clearly answers this message (connected, 0–2), whether it carries a reaction a sticker could express (reaction, 0–2), whether the message changes what it means (context, 0–2), and whether it is free of personal details, sexual or hateful content, and broken text (clean, 0–1).
+2. Claude Fable 5.2 scored all 753 strong pairs and 1,000 random weak pairs on whether the reply clearly answers this message (connected, 0–2), whether it carries a reaction a sticker could express (reaction, 0–2), whether the message changes what it means (context, 0–2), and whether it is free of personal details, and broken text (clean, 0–1).
 3. A pair passes with connected 2, reaction 2, clean 1, and context at least 1: 336 of the 1,753 (162 strong, 174 weak).
 4. The same model read the 336 and kept 128 of each, leaving out pairs about death, crime, disaster, or suicide, links that were still ambiguous, and near-duplicates from one conversation.
 
 All embedding methods search one index per embedder, with one document per sticker built from its whole record. The embedders are the three picked in Section IV.C: [BGE-M3](https://arxiv.org/abs/2402.03216), [multilingual E5-large](https://arxiv.org/abs/2402.05672), and [Qwen3-Embedding-0.6B](https://arxiv.org/abs/2506.05176). The SLM is Qwen3.5-9B, with reasoning off and temperature zero, and it sees the whole conversation.
 
-| Method                 | What it does                                                                                                                                  |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Random                 | Draws uniformly from the 6,504 stickers, three draws per conversation                                                                         |
-| Reply                  | Embeds only the user’s last message and returns the nearest sticker                                                                           |
-| Context                | Embeds the whole conversation, with speaker labels, and returns the nearest sticker                                                           |
+| Method                 | What it does                                                                                                                                |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Random                 | Draws uniformly from the 6,504 stickers, three draws per conversation                                                                       |
+| Reply                  | Embeds only the user’s last message and returns the nearest sticker                                                                         |
+| Context                | Embeds the whole conversation, with speaker labels, and returns the nearest sticker                                                         |
 | Gen                    | The SLM describes a sticker that would fit, in the same fields as a catalog record; we embed the description and return the nearest sticker |
-| Gen+Pick               | Uses the same description, then the SLM picks one of the ten nearest stickers                                                            |
-| Context+Pick _(extra)_ | The SLM picks one of the ten stickers nearest to the conversation                                                                             |
+| Gen+Pick               | Uses the same description, then the SLM picks one of the ten nearest stickers                                                               |
+| Context+Pick _(extra)_ | The SLM picks one of the ten stickers nearest to the conversation                                                                           |
 
 When the SLM picks, it sees the conversation plus a short profile of each candidate: what the sender means, where it fits, its tone, its emotions, and any text in the image.
 
@@ -220,6 +220,8 @@ For BGE-M3 the judges also rated all ten Gen candidates, which separates “noth
 In the pilots, stickers with textually similar records often didn’t fit the conversation. A message of surprised admiration retrieved an apology sticker first, and rewriting the query by hand as admiration and congratulations put a praising sticker on top, which suggested searching with a description of the intended reaction. Example search matched similar phrases from different situations. Emotion overlap promoted stickers whose situation was wrong: being sad yourself and comforting someone who is sad share vocabulary but call for different stickers.
 
 Generated queries sometimes helped by spelling out the needed reaction, as when one found a hugging sticker for a comfort message that direct retrieval had missed. They also dropped intent, confused who was speaking, invented visual details, and copied the examples in the prompt. Candidate selection sometimes chose something inappropriate even though it was allowed to pick nothing.
+
+This sugguested careful design of image annotation, and highlited potential usefulness of SLM.
 
 ### B. Annotation quality
 
@@ -272,12 +274,12 @@ Numbers are pooled over the two judges unless noted, so each row rests on 1,536 
 
 | Method                | Good rate [95% interval] | Bad rate | Mean rating | Output failures | Median time |
 | --------------------- | -----------------------: | -------: | ----------: | --------------: | ----------: |
-| Random                |      14.5% [12.2, 16.7] |    40.4% |       −0.26 |               0 |           — |
-| Reply                 |      34.4% [30.8, 38.0] |    39.1% |       −0.05 |               0 |      0.86 s |
-| Context               |      25.7% [22.7, 28.9] |    45.2% |       −0.20 |               0 |      0.85 s |
-| Gen                   |      52.3% [48.7, 56.1] |    13.7% |       +0.39 |               0 |      6.10 s |
-| Gen+Pick              |      55.9% [52.3, 59.6] |    12.5% |       +0.43 |               0 |      8.99 s |
-| _Extra:_ Context+Pick |      38.0% [34.6, 41.4] |    34.1% |       +0.04 |               0 |      2.76 s |
+| Random                |       14.5% [12.2, 16.7] |    40.4% |       −0.26 |               0 |           — |
+| Reply                 |       34.4% [30.8, 38.0] |    39.1% |       −0.05 |               0 |      0.86 s |
+| Context               |       25.7% [22.7, 28.9] |    45.2% |       −0.20 |               0 |      0.85 s |
+| Gen                   |       52.3% [48.7, 56.1] |    13.7% |       +0.39 |               0 |      6.10 s |
+| Gen+Pick              |       55.9% [52.3, 59.6] |    12.5% |       +0.43 |               0 |      8.99 s |
+| _Extra:_ Context+Pick |       38.0% [34.6, 41.4] |    34.1% |       +0.04 |               0 |      2.76 s |
 
 Median time is over BGE-M3 and multilingual E5-large. Two Gen+Pick ratings were marked “can’t judge” and are excluded.
 
@@ -348,13 +350,13 @@ The main comparisons hold for each judge:
 
 ### E. Limitations
 
-**Model judges.** No person rated the final comparison. Its ratings come from two GPT-family models from the same developer, which saw three frames per animation and may share blind spots with the annotation model and the SLM, especially for community-specific or ironic uses. Human ratings exist only for the 20 development chats.
+**Model judges.** Due to various limitations human ratings for final experiment was not possible. Its ratings come from two GPT-family models from the same developer, which saw three frames per animation and may share blind spots with the annotation model and the SLM, especially for community-specific or ironic uses. Human ratings exist only for the 20 development chats.
 
 **Different communities.** KakaoChatData replies come from women in their twenties ([KakaoChatData documentation](https://github.com/Ludobico/KakaoChatData#kakaodata)), while [DCInside’s 2026 audience report](https://nstatic.dcinside.com/ad/2026/pptfile/2026_dcinside_ad.pdf#page=6) gives a site-wide split of 55% men and 45% women that varies by forum. The chats and the sticker catalog may differ in slang, tone, and references.
 
 **Synthetic annotations.** The records contain semantic errors. Repeated messages and duplicate images also mean that record counts overstate the amount of independent content.
 
-**Curated two-turn data.** Language models screened and chose the 256 pairs, and no person has reviewed them. They are clear, context-dependent exchanges rather than a sample of Kakao chat in general, and each gives only one message of context. KakaoChatData can’t be redistributed, so the pairs and method outputs aren’t published and readers can’t inspect the cases behind the numbers.
+**Curated two-turn data.** Language models screened and chose the 256 pairs, and concrete human evaluations was not perfromed. They are clear, context-dependent exchanges rather than a sample of Kakao chat in general, and each gives only one message of context.
 
 **One configuration.** Each step uses one prompt and one run at temperature zero; run-to-run variation is not measured.
 
@@ -376,7 +378,7 @@ HyDE has a language model write a hypothetical document that is embedded in plac
 
 Having the SLM describe the needed sticker before searching raised the Good rate from 34% to 52%. Letting it then pick among the ten nearest stickers added no measurable gain: a sticker both judges rated Good was among BGE-M3’s ten candidates in 242 of 256 conversations, but the SLM picked one in only 125.
 
-Community-specific meme knowledge may be one cause, though we didn’t test this. A sticker’s conventional use can depend on references, irony, and shared habits that aren’t visible in the image and that shift over time. The observed failures have more immediate causes: OCR mistakes, visual hallucinations, unsupported emotion labels, confusion about the sender’s direction, and repetitive examples. Fixing those records may matter as much as adding a stronger model after retrieval.
+Community-specific meme knowledge may be one cause, as LLM might not have enough knowledge to understand images, though we didn’t test this. A sticker’s conventional use can depend on references, irony, and shared habits that aren’t visible in the image and that shift over time. The observed failures have more immediate causes: OCR mistakes, visual hallucinations, unsupported emotion labels, confusion about the sender’s direction, and repetitive examples. Fixing those records may matter as much as adding a stronger model after retrieval.
 
 ### References
 
