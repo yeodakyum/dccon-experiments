@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1920px; height: 1080px; background: transparent; overflow: hidden;
+  font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif; -webkit-font-smoothing: antialiased; color: #191919; }
+.caption { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); max-width: 1600px; width: max-content;
+  padding: 14px 32px 16px; border-radius: 18px; background: rgba(20, 20, 20, .84); color: #fff;
+  font-size: 34px; line-height: 1.36; font-weight: 600; text-align: center; letter-spacing: -0.005em; }
+.tag { position: absolute; left: 60px; top: 46px; font-size: 22px; font-weight: 600; color: #6b6a66; }
+.tag b { color: #257de0; margin-right: 12px; }
+.panel { position: absolute; top: 120px; width: 400px; padding: 28px 30px; border-radius: 24px; background: #fff;
+  border: 2px solid #e7e5df; box-shadow: 0 12px 30px rgba(0, 0, 0, .05); }
+.panel.left { left: 50px; } .panel.right { right: 50px; }
+.panel .k { font-size: 18px; font-weight: 800; letter-spacing: .08em; color: #a6a49e; text-transform: uppercase; margin-bottom: 12px; }
+.panel h3 { margin: 0 0 12px; font-size: 30px; line-height: 1.2; font-weight: 800; letter-spacing: -0.01em; }
+.panel p { margin: 0 0 12px; font-size: 23px; line-height: 1.45; color: #4d4c47; }
+.panel p b { color: #191919; }
+.msg { margin-bottom: 18px; }
+.msg .who { display: inline-block; font-size: 16px; font-weight: 800; padding: 2px 9px; border-radius: 7px; margin-bottom: 6px; }
+.msg .who.them { background: #efeeea; color: #55534e; } .msg .who.me { background: #1e5d55; color: #fff; }
+.msg .ko { font-size: 24px; font-weight: 600; }
+.msg .en { font-size: 22px; color: #6b6a66; line-height: 1.35; }
+.legend { margin-top: 18px; padding-top: 16px; border-top: 2px dashed #e7e5df; font-size: 21px; line-height: 1.7; color: #4d4c47; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 10px; vertical-align: -1px; }
+.note { position: absolute; left: 50px; bottom: 200px; width: 400px; font-size: 19px; line-height: 1.45; color: #8d8b85; }
+.callout { position: absolute; left: 60px; top: 34px; max-width: 1800px; padding: 18px 30px 20px; border-radius: 22px;
+  background: rgba(20, 20, 20, .9); color: #fff; }
+.callout .h { font-size: 32px; font-weight: 700; line-height: 1.3; }
+.callout .h b { color: #ffd84a; font-weight: 800; }
+.callout .b { margin-top: 6px; font-size: 25px; line-height: 1.4; color: #d9d7d2; }
+.callout.m1 { border-left: 10px solid #b4541a; } .callout.m2 { border-left: 10px solid #2d5c99; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+function render(spec) {
+  const root = document.getElementById("root");
+  let html = "";
+  for (const o of spec) {
+    if (o.type === "caption") html += `<div class="caption">${esc(o.text)}</div>`;
+    if (o.type === "tag") html += `<div class="tag"><b>08</b>Demo</div>`;
+    if (o.type === "note") html += `<div class="note">${o.html}</div>`;
+    if (o.type === "left") html += `<div class="panel left"><div class="k">${esc(o.k || "")}</div><h3>${esc(o.title)}</h3>${o.html}</div>`;
+    if (o.type === "right") {
+      const msgs = (o.msgs || []).map(([who, ko, en]) =>
+        `<div class="msg"><span class="who ${who === "나" ? "me" : "them"}">${who === "나" ? "나 · the user" : "상대 · the other person"}</span><div class="ko">${esc(ko)}</div><div class="en">${esc(en)}</div></div>`).join("");
+      html += `<div class="panel right"><div class="k">Translation</div>${msgs || '<p style="color:#a6a49e">No messages yet</p>'}
+        <div class="legend"><i style="background:#b4541a"></i>방식 1 = <b>Gen</b><br><i style="background:#2d5c99"></i>방식 2 = <b>Context + Pick</b></div></div>`;
+    }
+    if (o.type === "callout") html += `<div class="callout ${o.cls || ""}"><div class="h">${o.h}</div>${o.b ? `<div class="b">${o.b}</div>` : ""}</div>`;
+  }
+  root.innerHTML = html;
+  return document.fonts.ready;
+}
+window.render = render;
+</script>
+</body>
+</html>
